@@ -1,11 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { ApiConfigurationError, fetchItem, fetchList, type Catalog, type CatalogKind } from './catalogApi';
-import { mergeById, type CatalogError } from './catalogModel';
+import {
+  ApiConfigurationError,
+  fetchItem,
+  fetchList,
+  fetchRelatedServices,
+  type Catalog,
+  type CatalogKind,
+} from './catalogApi';
+import { mergeById, type CatalogError, type CatalogFilter, type Service } from './catalogModel';
 
 const toError = (cause: unknown): CatalogError =>
   cause instanceof ApiConfigurationError ? 'configuration' : 'unavailable';
 
-export function useCatalogList<K extends CatalogKind>(kind: K) {
+// The filter is read per request; remount the caller (React `key`) when it changes.
+export function useCatalogList<K extends CatalogKind>(kind: K, filter?: CatalogFilter) {
   const [page, setPage] = useState(1);
   const [revision, setRevision] = useState(0);
   const [items, setItems] = useState<Catalog[K][]>([]);
@@ -20,7 +28,7 @@ export function useCatalogList<K extends CatalogKind>(kind: K) {
     const controller = new AbortController();
     setLoading(true);
     setError(null);
-    fetchList(kind, page, controller.signal)
+    fetchList(kind, page, controller.signal, filter)
       .then((result) => {
         if (controller.signal.aborted) return;
         setItems((current) => mergeById(page === 1 ? [] : current, result.items));
@@ -86,4 +94,22 @@ export function useCatalogItem<K extends CatalogKind>(kind: K, id: unknown) {
   }, [kind, id, revision]);
 
   return { item, error, retry: () => setRevision((value) => value + 1) };
+}
+
+// Related items are optional: a failure leaves the section out and the detail stays usable.
+export function useRelatedServices(id: unknown) {
+  const [items, setItems] = useState<Service[]>([]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setItems([]);
+    fetchRelatedServices(id, controller.signal)
+      .then((result) => {
+        if (!controller.signal.aborted) setItems(result);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [id]);
+
+  return items;
 }

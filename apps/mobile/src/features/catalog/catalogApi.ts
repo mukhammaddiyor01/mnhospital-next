@@ -1,13 +1,14 @@
 import {
-  PAGE_SIZE,
+  buildInquiry,
   parseArticle,
   parseDoctor,
   parseId,
   parsePage,
-  parsePageNumber,
   parseService,
+  RELATED_SIZE,
   resolveAssetUrl,
   type Article,
+  type CatalogFilter,
   type Doctor,
   type Page,
   type Service,
@@ -123,12 +124,13 @@ export async function fetchList<K extends CatalogKind>(
   kind: K,
   page: number,
   signal: AbortSignal,
+  filter?: CatalogFilter,
 ): Promise<Page<Catalog[K]>> {
   const spec = specs[kind];
   const result = await publicQuery(
     spec.list,
     `query($input: ${spec.input}!) { ${spec.list}(input: $input) { list { ${spec.fields} } metaCounter { total } } }`,
-    { input: { page: parsePageNumber(page), limit: PAGE_SIZE, search: {} } },
+    { input: buildInquiry(kind, page, filter) },
     signal,
   );
   return parsePage(result, spec.parse);
@@ -147,4 +149,15 @@ export async function fetchItem<K extends CatalogKind>(
     signal,
   );
   return spec.parse(result);
+}
+
+export async function fetchRelatedServices(id: unknown, signal: AbortSignal): Promise<Service[]> {
+  const result = await publicQuery(
+    'getRecommendedServices',
+    `query($id: String!, $limit: Int) { getRecommendedServices(serviceId: $id, limit: $limit) {
+      list { ${SERVICE_FIELDS} } metaCounter { total } } }`,
+    { id: parseId(id), limit: RELATED_SIZE },
+    signal,
+  );
+  return parsePage(result, specs.services.parse, RELATED_SIZE).items;
 }

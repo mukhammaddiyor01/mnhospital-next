@@ -37,6 +37,14 @@ async function main() {
   const merged = model.mergeById([{ id: 'a', n: 1 }], [{ id: 'a', n: 2 }, { id: 'b', n: 3 }]);
   assert.deepEqual(merged, [{ id: 'a', n: 1 }, { id: 'b', n: 3 }]);
 
+  // Filters match each resolver's input shape
+  assert.deepEqual(model.buildInquiry('services', 1, { text: ' a(b ', category: 'THERAPY', discountedOnly: true }).search,
+    { text: 'a(b', serviceTypeList: ['THERAPY'], discountedOnly: true });
+  assert.equal(model.buildInquiry('doctors', 1, { category: 'SURGEON', text: 'a(' }).docSpecialty, 'SURGEON');
+  assert.equal(model.buildInquiry('doctors', 1, { text: 'a(' }).search.text, 'a\\(');
+  assert.deepEqual(model.buildInquiry('articles', 2, { category: 'bad value', text: '  ' }), { page: 2, limit: 10, search: {} });
+  assert.throws(() => model.buildInquiry('services', 1, { doctorId: 'nope' }));
+
   // URL rules
   for (const bad of [undefined, 'http://x.test', 'https://u:p@x.test', 'https://x.test?a=1']) {
     assert.throws(() => api.publicApiUrl(bad), api.ApiConfigurationError);

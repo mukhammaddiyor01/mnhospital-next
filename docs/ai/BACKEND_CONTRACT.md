@@ -36,3 +36,7 @@ Mobile calls six anonymous operations at `https://mnhospital.uz/graphql`: `getSe
 | `getService`, `getDoctor`, `getArticle` | `serviceId`, `doctorId`, `articleId` | None; anonymous | Whether the record is publicly visible | A missing or hidden record returns `INTERNAL_SERVER_ERROR` "No data is found!" |
 
 On 2026-11-28 a live `getService` with an unknown ID and a `getServices` with `page: 0` both returned HTTP 200 with an `errors` array. Mobile maps every error to one generic unavailable state, so a deleted record is not distinguished from an outage.
+
+### Filters and related services — 2026-11-28
+
+Anonymous list filters, verified against the live API: `getServices` `search.text` (server escapes it), `search.serviceTypeList`, `search.discountedOnly`, `search.memberId` (doctor); `getDoctors` top-level `docSpecialty` and `search.text`; `getArticles` `search.articleCategoryList` and `search.text`. `getRecommendedServices(serviceId, limit)` returns related ACTIVE services. The doctor and article resolvers pass `search.text` to `RegExp` unescaped; mobile escapes and caps it at 50 characters, but the backend should escape it too.

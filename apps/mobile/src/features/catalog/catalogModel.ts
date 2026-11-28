@@ -38,6 +38,32 @@ export interface Page<T> {
 export type CatalogError = 'configuration' | 'unavailable';
 
 export const PAGE_SIZE = 10;
+export const RELATED_SIZE = 4;
+const SEARCH_MAX = 50;
+
+export interface CatalogFilter {
+  text?: string;
+  category?: string;
+  discountedOnly?: boolean;
+  doctorId?: string;
+}
+
+// Builds the exact inquiry each backend list expects; unknown or empty values are dropped.
+export function buildInquiry(kind: 'services' | 'doctors' | 'articles', page: number, filter: CatalogFilter = {}) {
+  const input: Record<string, unknown> = { page: parsePageNumber(page), limit: PAGE_SIZE };
+  const search: Record<string, unknown> = {};
+  const text = filter.text?.trim().slice(0, SEARCH_MAX);
+  const category = filter.category && /^[A-Z_]+$/.test(filter.category) ? filter.category : undefined;
+
+  // The doctor and article resolvers build a RegExp from raw text; the service resolver escapes it itself.
+  if (text) search.text = kind === 'services' ? text : text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (category && kind === 'services') search.serviceTypeList = [category];
+  if (category && kind === 'articles') search.articleCategoryList = [category];
+  if (category && kind === 'doctors') input.docSpecialty = category;
+  if (filter.discountedOnly && kind === 'services') search.discountedOnly = true;
+  if (filter.doctorId && kind === 'services') search.memberId = parseId(filter.doctorId);
+  return { ...input, search };
+}
 
 const invalid = () => new Error('Invalid catalog response');
 
@@ -126,10 +152,10 @@ export function parseArticle(value: unknown): Article {
   };
 }
 
-export function parsePage<T>(value: unknown, parseItem: (item: unknown) => T): Page<T> {
+export function parsePage<T>(value: unknown, parseItem: (item: unknown) => T, limit = PAGE_SIZE): Page<T> {
   const result = record(value);
   const { list, metaCounter } = result;
-  if (!Array.isArray(list) || !Array.isArray(metaCounter) || list.length > PAGE_SIZE) throw invalid();
+  if (!Array.isArray(list) || !Array.isArray(metaCounter) || list.length > limit) throw invalid();
   const first = metaCounter[0] as { total?: unknown } | undefined;
   const total = first?.total === undefined ? 0 : first.total;
   if (typeof total !== 'number' || !Number.isInteger(total) || total < 0) throw invalid();
