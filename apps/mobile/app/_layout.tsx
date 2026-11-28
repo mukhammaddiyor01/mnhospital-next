@@ -1,15 +1,22 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { MobileLocalizationProvider, useMobileLocalization } from '../src/features/localization/MobileLocalizationProvider';
-import { useTheme } from '../src/ui/theme';
+import { ThemeProvider, useTheme, useThemeMode } from '../src/ui/theme';
 
 export default function RootLayout() {
   return (
-    <MobileLocalizationProvider>
-      <Navigator />
-      <StatusBar style="auto" />
-    </MobileLocalizationProvider>
+    <ThemeProvider>
+      <MobileLocalizationProvider>
+        <Navigator />
+        <ThemedStatusBar />
+      </MobileLocalizationProvider>
+    </ThemeProvider>
   );
+}
+
+function ThemedStatusBar() {
+  const { mode } = useThemeMode();
+  return <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />;
 }
 
 function Navigator() {

@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@expo/vector-icons": "^15.1.1",
     "@mnhospital/design-tokens": "0.1.0",
     "expo": "~58.1.0",
     "expo-router": "~58.0.33",

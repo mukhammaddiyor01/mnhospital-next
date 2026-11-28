@@ -11,3 +11,7 @@ The public mobile language selector offers `EN`, `한국어`, and `O‘Z`, expos
 ## Mobile catalog UI — 2026-11-28
 
 Shared native pieces live in `apps/mobile/src/ui/`: card, photo with initial fallback, badge, button, list and state views. Navigation is Home, Services, Doctors and Articles tabs with native headers on detail screens. The language selector sits on Home. Rendering on a device is not yet checked.
+
+## Mobile redesign foundations — 2026-11-28
+
+Direction: the user's card-based store reference, recolored with MN Hospital tokens (primary blue, navy "ink" surfaces) and checked against the `mobile-app-ui-design` skill: four type sizes, two weights, 4/8 spacing, 44-point targets. Added `ink`, `onInk`, `inkAccent` and a `type` scale; theme follows the system until toggled (in memory). Tabs use a floating bar with `@expo/vector-icons` Ionicons.
