@@ -7,6 +7,8 @@ export interface Service {
   discountPercent: number;
   duration: string | null;
   image: string | null;
+  likes: number | null;
+  views: number | null;
   doctor: { id: string; name: string; specialty: string | null } | null;
 }
 
@@ -26,6 +28,7 @@ export interface Article {
   category: string | null;
   paragraphs: string[];
   image: string | null;
+  likes: number | null;
   createdAt: string | null;
   author: string | null;
 }
@@ -46,6 +49,7 @@ export interface CatalogFilter {
   category?: string;
   discountedOnly?: boolean;
   doctorId?: string;
+  sort?: 'serviceViews' | 'POINTS' | 'createdAt';
 }
 
 // Builds the exact inquiry each backend list expects; unknown or empty values are dropped.
@@ -62,6 +66,7 @@ export function buildInquiry(kind: 'services' | 'doctors' | 'articles', page: nu
   if (category && kind === 'doctors') input.docSpecialty = category;
   if (filter.discountedOnly && kind === 'services') search.discountedOnly = true;
   if (filter.doctorId && kind === 'services') search.memberId = parseId(filter.doctorId);
+  if (filter.sort) Object.assign(input, { sort: filter.sort, direction: 'DESC' });
   return { ...input, search };
 }
 
@@ -106,6 +111,8 @@ export function parseService(value: unknown): Service {
     discountPercent: count(item.serviceDiscountPercent) ?? 0,
     duration: text(item.serviceDuration),
     image: text(images[0]),
+    likes: count(item.serviceLikes),
+    views: count(item.serviceViews),
     doctor: doctor && text(doctor._id) && text(doctor.docFullName)
       ? { id: text(doctor._id)!, name: text(doctor.docFullName)!, specialty: text(doctor.docSpecialty) }
       : null,
@@ -147,6 +154,7 @@ export function parseArticle(value: unknown): Article {
     category: text(item.articleCategory),
     paragraphs: toParagraphs(item.articleContent),
     image: text(item.articleImage),
+    likes: count(item.articleLikes),
     createdAt: text(item.createdAt),
     author: text(author?.docFullName),
   };

@@ -182,3 +182,14 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 - Node 22.20.0: typecheck, `test:mobile:catalog`, `test:mobile:localization` (39 keys), `test:mobile:a11y` and Android/iOS Metro exports passed.
 - Android 13 Samsung SM-A516N, Expo Go 58.0.5, live API: light and dark mode toggle, floating tabs, Home banner and grid, type chip, discount toggle, text search from Home and Services, service detail with related items, doctor detail with services, article detail, Uzbek Home.
 - Not checked: Korean layout after the redesign, doctor/article search and chips, pagination, pull-to-refresh, error states, keyboard over small screens, screen reader, dynamic type, iOS, standalone build. The Expo Go tools button covers the theme button's lower half in development.
+
+## 2026-11-28 glass redesign and website parity
+
+- Node 22.20.0: `npm run mobile:typecheck`, `test:mobile:catalog` (now includes assistant reply parsing), `test:mobile:localization` (210 keys) and `test:mobile:a11y` passed. Android and iOS Metro exports passed, also after the final fixes.
+- Android 13 Samsung SM-A516N, Expo Go, live API: Home in dark mode (hero, counts 14/16/8, services/doctors carousels, discounts, footer) and light mode (discounts), Services, Articles, Contact, Doctors list, AI sheet opening, service detail and system Back.
+- Found and fixed on the device: black glass borders in dark mode, a cut navbar label, content under the status bar, hidden side cards, and Expo Router 58 redirecting `href: null` routes to Home.
+- Not checked: doctor and article detail, About, Visit guide, Appointments, About/Visit links from the footer, sending an assistant question, Live chat link, header search, Korean and Uzbek layout, hero autoplay timing, carousel swipe/loop/arrows, Reduce Motion, Reduce Transparency, screen reader, large text, keyboard behavior, iOS device or simulator, standalone build.
+
+## Backend native session (reported by the backend session, not rechecked here)
+
+- Backend repository commits `d1faa0d` and `3f5dc01`: build and 460 tests passed, disposable MongoDB 13/13. It later reported `3f5dc01` deployed, `/graphql` 200 and the mobile login route 404 because `NATIVE_PATIENT_SESSION_ENABLED` is off. Real proxy/TLS login and device checks remain open.

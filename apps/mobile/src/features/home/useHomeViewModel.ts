@@ -1,27 +1,26 @@
-import { router } from 'expo-router';
-import { topDiscount } from '../catalog/catalogModel';
 import { useCatalogList } from '../catalog/useCatalog';
 
-const PREVIEW_SIZE = 4;
+const CARDS = 5;
+const OFFERS = 3;
 
+// Same ordering as the website home page.
 export function useHomeViewModel() {
-  const services = useCatalogList('services');
+  const services = useCatalogList('services', { sort: 'serviceViews' });
+  const doctors = useCatalogList('doctors', { sort: 'POINTS' });
+  const articles = useCatalogList('articles', { sort: 'createdAt' });
   const discounted = useCatalogList('services', { discountedOnly: true });
-  const doctors = useCatalogList('doctors');
-
-  const openServices = (params: { q?: string; category?: string }) =>
-    router.navigate({ pathname: '/services', params: { q: '', category: '', discounted: '', ...params } });
-
+  const section = <T>(list: { items: T[]; total: number; loading: boolean; error: 'configuration' | 'unavailable' | null; retry: () => void }, size: number) => ({
+    items: list.items.slice(0, size),
+    // A dash until the server answers: counts are never guessed.
+    total: list.error || (list.loading && !list.items.length) ? '—' : String(list.total),
+    loading: list.loading,
+    error: list.error,
+    retry: list.retry,
+  });
   return {
-    services: services.items.slice(0, PREVIEW_SIZE),
-    offer: topDiscount(discounted.items),
-    doctors: doctors.items.slice(0, PREVIEW_SIZE),
-    loading: services.loading || doctors.loading,
-    error: services.error ?? doctors.error,
-    retry: () => {
-      if (services.error) services.retry();
-      if (doctors.error) doctors.retry();
-    },
-    openServices,
+    services: section(services, CARDS),
+    doctors: section(doctors, CARDS),
+    articles: section(articles, CARDS),
+    offers: section(discounted, OFFERS),
   };
 }

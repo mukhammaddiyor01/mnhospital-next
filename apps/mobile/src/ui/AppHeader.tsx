@@ -1,0 +1,68 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { radius, spacing, type } from '@mnhospital/design-tokens';
+import { languageOptions } from '../features/localization/localizationModel';
+import { useMobileLocalization } from '../features/localization/MobileLocalizationProvider';
+import { GlassSurface } from './glass';
+import { useTheme, useThemeMode } from './theme';
+
+export function AppHeader() {
+  const theme = useTheme();
+  const { mode, toggle } = useThemeMode();
+  const { t, language, setLanguage } = useMobileLocalization();
+  const insets = useSafeAreaInsets();
+  const [query, setQuery] = useState('');
+  const index = languageOptions.findIndex(({ code }) => code === language);
+  const next = languageOptions[(index + 1) % languageOptions.length];
+  return (
+    <View style={[styles.wrap, { paddingTop: insets.top + spacing.xs }]}>
+      {/* Keeps scrolled content from running under the status bar clock. */}
+      <View style={[styles.status, { height: insets.top, backgroundColor: theme.page + 'F2' }]} />
+      <GlassSurface bar style={styles.bar}>
+        <Pressable accessibilityLabel="MN Hospital" accessibilityRole="link" onPress={() => router.navigate('/')} style={styles.button}>
+          <Image source={require('../../assets/img/mn-logo-mark.png')} style={styles.logo} resizeMode="contain" />
+        </Pressable>
+        <View style={[styles.search, { backgroundColor: theme.card + '99', borderColor: theme.line }]}>
+          <Ionicons color={theme.muted} name="search" size={16} />
+          <TextInput
+            accessibilityLabel={t('search.all')}
+            maxLength={50}
+            onChangeText={setQuery}
+            onSubmitEditing={() => query.trim() && router.navigate({ pathname: '/services', params: { q: query.trim(), category: '', discounted: '' } })}
+            placeholder={t('search.all')}
+            placeholderTextColor={theme.muted}
+            returnKeyType="search"
+            style={[styles.input, { color: theme.text }]}
+            value={query}
+          />
+        </View>
+        <Pressable accessibilityLabel={t('theme.toggle')} accessibilityRole="button" onPress={toggle} style={styles.button}>
+          <Ionicons color={theme.navy} name={mode === 'dark' ? 'sunny-outline' : 'moon-outline'} size={20} />
+        </Pressable>
+        <Pressable
+          accessibilityLabel={`${t('language.label')}: ${next.label}`}
+          accessibilityRole="button"
+          onPress={() => setLanguage(next.code)}
+          style={styles.button}
+        >
+          <Text maxFontSizeMultiplier={1.3} style={[styles.language, { color: theme.navy }]}>{languageOptions[index].short}</Text>
+        </Pressable>
+      </GlassSurface>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { position: 'absolute', top: 0, left: 0, right: 0, paddingHorizontal: spacing.sm },
+  status: { position: 'absolute', top: 0, left: 0, right: 0 },
+  bar: { flexDirection: 'row', alignItems: 'center', padding: spacing.xs, gap: spacing.xs },
+  button: { width: 44, height: 48, alignItems: 'center', justifyContent: 'center' },
+  logo: { width: 40, height: 28 },
+  search: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.xs, height: 44,
+    borderRadius: radius.control, borderWidth: 1, paddingHorizontal: spacing.sm },
+  input: { flex: 1, fontSize: type.caption, height: 44, padding: 0 },
+  language: { fontSize: type.body, fontWeight: '700' },
+});

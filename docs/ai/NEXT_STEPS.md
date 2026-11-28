@@ -15,3 +15,11 @@ Use `SKILLS.md` and the nearest `AGENTS.md` for the next feature. The mobile wel
 ## After the 2026-11-28 redesign
 
 Next candidate: the AI assistant screen, since `askHospitalAssistant` is anonymous. Booking, payments, profile and messages still wait for the native session gate. Remaining redesign checks are listed in `TESTING.md`.
+
+## Resume here — paused 2026-11-28
+
+1. Add a **My page** button (user request). Not started. Placement is not decided (header or navbar; both are full at 375pt, so confirm with the user). A real My page needs native login: until then it can only open the website's account page.
+2. Finish the device checks listed as not checked under "glass redesign" in `TESTING.md`, starting with doctor and article detail, About, Visit guide, Appointments, KR/UZ layout and carousel gestures. Check iOS.
+3. Compare each screen with the mobile view of mnhospital.uz. List screens still use the earlier layouts with glass applied, so they are not yet a one-to-one copy. Promo offers, the advertisement rails and footer social links are not in the app.
+4. Native login: the backend session reports the route is deployed but disabled. Server secrets, proxy/TLS check and enabling the flag need the user's approval; then connect SecureStore login per `NATIVE_SESSION_DESIGN.md`. Refresh calls must be serialized, a 400 on refresh also means "sign in again", and successful logins count toward the 5 per 15 minutes limit.
+5. `yarn.lock` was not updated for `expo-blur` and `expo-linear-gradient`; the repository installs with `package-lock.json`.

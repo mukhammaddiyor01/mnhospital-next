@@ -1,105 +1,97 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { radius, spacing, type } from '@mnhospital/design-tokens';
-import {
-  CardText, Chips, IconButton, Photo, SearchBar, SectionHeader, StateView, TAB_BAR_SPACE, Title,
-} from '../../ui/components';
-import { useTheme, useThemeMode } from '../../ui/theme';
-import { useCategoryOptions } from '../catalog/useCategoryOptions';
-import { LanguageSwitcher } from '../localization/LanguageSwitcher';
+import { router, type Href } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { spacing, type } from '@mnhospital/design-tokens';
+import { Carousel } from '../../ui/Carousel';
+import { StateView, Title } from '../../ui/components';
+import { GlassSurface } from '../../ui/glass';
+import { Page } from '../../ui/page';
+import { useTheme } from '../../ui/theme';
+import { BookingGuide } from '../info/BookingGuide';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
-import { ServiceTile } from '../services/ServiceCard';
+import { HeroSlider } from './HeroSlider';
+import { ArticleSlide, DoctorSlide, OfferCard, ServiceSlide } from './HomeCards';
 import { useHomeViewModel } from './useHomeViewModel';
 
 export function HomeScreen() {
-  const { services, offer, doctors, loading, error, retry, openServices } = useHomeViewModel();
-  const { t, label } = useMobileLocalization();
-  const { mode, toggle } = useThemeMode();
+  const { services, doctors, articles, offers } = useHomeViewModel();
+  const { t } = useMobileLocalization();
   const theme = useTheme();
-  const insets = useSafeAreaInsets();
-  const categories = useCategoryOptions('services', '');
+
+  const heading = (title: string, link: string, href: Href) => (
+    <View style={styles.heading}>
+      <Title>{title}</Title>
+      <Pressable accessibilityRole="link" onPress={() => router.navigate(href)} style={styles.link}>
+        <Text style={[styles.bold, { color: theme.primary }]}>{link}</Text>
+        <Ionicons color={theme.primary} name="arrow-forward" size={16} />
+      </Pressable>
+    </View>
+  );
+  const state = (section: typeof services | typeof doctors | typeof articles) => (
+    <>
+      <StateView loading={section.loading && !section.items.length} error={section.error} onRetry={section.retry} />
+      {!section.loading && !section.error && !section.items.length && (
+        <Text style={[styles.body, { color: theme.muted }]}>{t('common.empty')}</Text>
+      )}
+    </>
+  );
+  const stats = [
+    { value: services.total, label: t('nav.services') },
+    { value: doctors.total, label: t('home.metric.doctors'), note: t('home.metric.doctorsNote') },
+    { value: articles.total, label: t('nav.articles') },
+    // shortcut: the clinic time zone is fixed here; read it from clinic settings if the clinic moves.
+    { value: 'UTC+9', label: t('stats.clinicTime'), note: 'Asia/Seoul' },
+  ];
 
   return (
-    <ScrollView
-      contentContainerStyle={[styles.content, { paddingTop: insets.top + spacing.sm }]}
-      keyboardShouldPersistTaps="handled"
-    >
-      <View style={styles.topBar}>
-        <LanguageSwitcher />
-        <IconButton icon={mode === 'dark' ? 'sunny-outline' : 'moon-outline'} label={t('theme.toggle')} onPress={toggle} />
-      </View>
-      <Title>{t('home.title')}</Title>
-      <View style={styles.searchRow}>
-        <SearchBar value="" placeholder={t('search.services')} onSubmit={(q) => q && openServices({ q })} />
-      </View>
-
-      {offer && (
-        <View style={[styles.banner, { backgroundColor: theme.ink }]}>
-          <View style={styles.bannerText}>
-            <Text style={[styles.offer, { color: theme.inkAccent }]}>
-              {offer.discountPercent}% {t('services.discount')}
-            </Text>
-            <Text numberOfLines={2} style={[styles.bannerTitle, { color: theme.onInk }]}>{offer.title}</Text>
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => router.push(`/service/${offer.id}`)}
-              style={[styles.bannerButton, { backgroundColor: theme.onInk }]}
-            >
-              <Text style={[styles.bannerButtonText, { color: theme.ink }]}>{t('home.view')}</Text>
-            </Pressable>
+    <Page>
+      <HeroSlider />
+      <View style={styles.stats}>
+        {stats.map((stat) => (
+          <View accessible key={stat.label} style={styles.stat}>
+            <GlassSurface style={styles.statCard}>
+              <Text style={[styles.value, { color: theme.primary }]}>{stat.value}</Text>
+              <Text style={[styles.bold, { color: theme.navy }]}>{stat.label}</Text>
+              {stat.note && <Text style={[styles.small, { color: theme.muted }]}>{stat.note}</Text>}
+            </GlassSurface>
           </View>
-          <Photo uri={offer.image} name={offer.title} variant="thumb" />
-        </View>
-      )}
-
-      <SectionHeader title={t('tabs.services')} onSeeAll={() => openServices({})} />
-      <Chips options={categories} selected="" onSelect={(category) => openServices({ category })} />
-      <View style={styles.grid}>
-        {services.map((service) => (
-          <View key={service.id} style={styles.cell}><ServiceTile service={service} /></View>
         ))}
       </View>
 
-      {doctors.length > 0 && <SectionHeader title={t('tabs.doctors')} onSeeAll={() => router.navigate('/doctors')} />}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.doctors}>
-        {doctors.map((doctor) => (
-          <Pressable
-            accessibilityRole="link"
-            key={doctor.id}
-            onPress={() => router.push(`/doctor/${doctor.id}`)}
-            style={[styles.doctor, { backgroundColor: theme.card }]}
-          >
-            <Photo uri={doctor.image} name={doctor.name} variant="thumb" />
-            <View style={styles.doctorText}>
-              <CardText title={doctor.name} lines={[label(doctor.specialty)]} />
-              <Ionicons color={theme.muted} name="chevron-forward" size={18} />
-            </View>
-          </Pressable>
-        ))}
-      </ScrollView>
-      <StateView loading={loading} error={error} onRetry={retry} />
-    </ScrollView>
+      {heading(t('home.departments.title'), t('home.departments.link'), '/services')}
+      {services.items.length > 0 && <Carousel items={services.items} renderItem={(item) => <ServiceSlide service={item} />} />}
+      {state(services)}
+
+      {heading(t('home.doctors.title'), t('home.doctors.link'), '/doctors')}
+      {doctors.items.length > 0 && (
+        <Carousel items={doctors.items} gap={16} rotate={0} renderItem={(item, active) => <DoctorSlide active={active} doctor={item} />} />
+      )}
+      {state(doctors)}
+
+      {heading(t('offers.title'), t('offers.all'), '/services?discounted=1')}
+      <Text style={[styles.body, { color: theme.text }]}>{t('offers.intro')}</Text>
+      {offers.items.map((item) => <OfferCard key={item.id} service={item} />)}
+      {state(offers)}
+
+      {heading(t('home.articles.title'), t('home.articles.link'), '/articles')}
+      {articles.items.length > 0 && (
+        <Carousel items={articles.items} gap={16} rotate={35} renderItem={(item) => <ArticleSlide article={item} />} />
+      )}
+      {state(articles)}
+
+      <BookingGuide />
+    </Page>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { padding: spacing.md, paddingBottom: TAB_BAR_SPACE, gap: spacing.md, width: '100%', maxWidth: 720,
-    alignSelf: 'center' },
-  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  searchRow: { flexDirection: 'row' },
-  banner: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg,
-    borderRadius: radius.card },
-  bannerText: { flex: 1, gap: spacing.sm },
-  offer: { fontSize: type.title, fontWeight: '700' },
-  bannerTitle: { fontSize: type.body },
-  bannerButton: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.lg,
-    borderRadius: radius.control },
-  bannerButtonText: { fontSize: type.body, fontWeight: '700' },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.md },
-  cell: { width: '48%' },
-  doctors: { gap: spacing.md },
-  doctor: { width: 200, padding: spacing.sm, gap: spacing.sm, borderRadius: radius.card, minHeight: 44 },
-  doctorText: { flexDirection: 'row', alignItems: 'center' },
+  stats: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: spacing.md },
+  stat: { width: '48%' },
+  statCard: { padding: spacing.md, minHeight: 112, gap: spacing.xs },
+  value: { fontSize: type.title, fontWeight: '700' },
+  heading: { marginTop: spacing.md },
+  link: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, minHeight: 44 },
+  bold: { fontSize: type.body, fontWeight: '700' },
+  body: { fontSize: type.body, lineHeight: 22 },
+  small: { fontSize: type.caption },
 });

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { router } from 'expo-router';
 import { CatalogList, TileCard } from '../../ui/components';
 import type { CatalogFilter } from '../catalog/catalogModel';
@@ -9,19 +10,16 @@ import { useMobileLocalization } from '../localization/MobileLocalizationProvide
 export function ArticlesScreen() {
   const state = useListFilter();
   const { t } = useMobileLocalization();
-  return (
-    <>
-      <FilterHeader kind="articles" placeholder={t('search.articles')} state={state} />
-      <Results key={state.key} filter={state.filter} />
-    </>
-  );
+  const header = <FilterHeader kind="articles" placeholder={t('search.articles')} state={state} />;
+  return <Results key={state.key} filter={state.filter} header={header} />;
 }
 
-function Results({ filter }: { filter: CatalogFilter }) {
+function Results({ filter, header }: { filter: CatalogFilter; header: ReactNode }) {
   const list = useCatalogList('articles', filter);
   const { t, label } = useMobileLocalization();
   return (
     <CatalogList
+      header={header}
       columns={2}
       label={t('articles.listLabel')}
       list={list}

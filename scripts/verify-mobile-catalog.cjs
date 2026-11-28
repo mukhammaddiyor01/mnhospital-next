@@ -99,3 +99,18 @@ main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
+
+// Assistant replies: only a READY text is shown, everything else maps to a fixed state.
+const assistant = (() => {
+  const source = fs.readFileSync(path.resolve(folder, '../assistant/assistantApi.ts'), 'utf8');
+  const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+  const exports = {};
+  new Function('exports', 'require', 'process', output)(exports, () => api, { env });
+  return exports;
+})();
+const answer = (value) => assistant.parseReply({ data: { askHospitalAssistant: value } });
+assert.deepEqual(answer({ status: 'READY', text: 'Hi' }), { ok: true, text: 'Hi' });
+assert.deepEqual(answer({ status: 'RATE_LIMITED' }), { ok: false, reason: 'RATE_LIMITED' });
+for (const bad of [{ status: 'READY' }, { status: 'OTHER', text: 'x' }, undefined]) {
+  assert.deepEqual(answer(bad), { ok: false, reason: 'UNAVAILABLE' });
+}

@@ -28,3 +28,4 @@
 - 2026-11-28: Confirmed Android route navigation and Korean localization state across the public configuration error/retry path without contacting an API.
 - 2026-11-28: Rebuilt the mobile public experience around the backend catalog (services, doctors, articles) and replaced the service-only data layer and harnesses.
 - 2026-11-28: Card-based mobile redesign with floating tabs; installed the `mobile-app-ui-design` skill locally (not committed).
+- 2026-11-28: Mobile moved to a blue and white glass design with website parity for public screens; work paused for the day with device checks and the My page button still open.

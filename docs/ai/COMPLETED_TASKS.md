@@ -26,3 +26,4 @@
 - 2026-11-28: Verified the Android public configuration flow across routes: Korean selection, safe retry without an API URL, and Home navigation retain the localized state.
 - 2026-11-28: Added mobile Home, Services, Doctors and Articles tabs with detail screens, light/dark theme and images, connected to the live public API; device rendering remains open.
 - 2026-11-28: Redesigned the mobile catalog after the user's reference with MN Hospital colors, added search, filters, related and doctor services, and a light/dark switch; checked on Android.
+- 2026-11-28: Rebuilt the mobile app after the website's mobile view with a glass design: header, six-tab navbar, Home sections and carousels, footer, AI assistant, Live chat link, Appointments, Contact, About and Visit guide. Partly checked on Android; see `TESTING.md`.

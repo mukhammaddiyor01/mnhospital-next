@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { CatalogList } from '../../ui/components';
 import type { CatalogFilter } from '../catalog/catalogModel';
 import { FilterHeader } from '../catalog/FilterHeader';
@@ -9,19 +10,16 @@ import { ServiceTile } from './ServiceCard';
 export function ServicesScreen() {
   const state = useListFilter();
   const { t } = useMobileLocalization();
-  return (
-    <>
-      <FilterHeader kind="services" placeholder={t('search.services')} state={state} />
-      <Results key={state.key} filter={state.filter} />
-    </>
-  );
+  const header = <FilterHeader kind="services" placeholder={t('search.services')} state={state} />;
+  return <Results key={state.key} filter={state.filter} header={header} />;
 }
 
-function Results({ filter }: { filter: CatalogFilter }) {
+function Results({ filter, header }: { filter: CatalogFilter; header: ReactNode }) {
   const list = useCatalogList('services', filter);
   const { t } = useMobileLocalization();
   return (
     <CatalogList
+      header={header}
       columns={2}
       label={t('services.listLabel')}
       list={list}

@@ -1,19 +1,18 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
-import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
+import { router, usePathname } from 'expo-router';
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import {
   ActivityIndicator, FlatList, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, spacing, type } from '@mnhospital/design-tokens';
 import type { CatalogError } from '../features/catalog/catalogModel';
 import { useMobileLocalization } from '../features/localization/MobileLocalizationProvider';
+import { GlassSurface } from './glass';
+import { Page, BOTTOM_SPACE, useHeaderSpace, useScrollReporter } from './page';
+import { Footer } from './Footer';
 import { useTheme } from './theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
-
-// Room for the floating tab bar.
-export const TAB_BAR_SPACE = 112;
 
 export function Title({ children }: { children: ReactNode }) {
   const theme = useTheme();
@@ -146,7 +145,7 @@ export function SectionHeader({ title, onSeeAll }: { title: string; onSeeAll?: (
 
 // Decorative: the card or screen title already names the subject.
 export function Photo({ uri, name, variant }: {
-  uri: string | null; name: string; variant: 'thumb' | 'tile' | 'hero';
+  uri: string | null; name: string; variant: 'thumb' | 'tile' | 'hero' | 'portrait';
 }) {
   const theme = useTheme();
   const [failed, setFailed] = useState(false);
@@ -164,16 +163,11 @@ export function Photo({ uri, name, variant }: {
 }
 
 export function Card({ children, onPress }: { children: ReactNode; onPress?: () => void }) {
-  const theme = useTheme();
-  const frame = [styles.card, { backgroundColor: theme.card, borderColor: theme.line }];
-  if (!onPress) return <View style={frame}>{children}</View>;
+  const content = <GlassSurface style={styles.card}>{children}</GlassSurface>;
+  if (!onPress) return content;
   return (
-    <Pressable
-      accessibilityRole="link"
-      onPress={onPress}
-      style={({ pressed }) => [...frame, { opacity: pressed ? 0.8 : 1 }]}
-    >
-      {children}
+    <Pressable accessibilityRole="link" onPress={onPress} style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}>
+      {content}
     </Pressable>
   );
 }
@@ -191,23 +185,21 @@ export function CardText({ title, lines, badge }: { title: string; lines: (strin
   );
 }
 
-// Photo with a dark information panel, two per row.
+// Photo above its information on one glass tile, two per row.
 export function TileCard({ uri, title, eyebrow, footnote, onPress }: {
   uri: string | null; title: string; eyebrow: string | null; footnote: string | null; onPress: () => void;
 }) {
   const theme = useTheme();
   return (
-    <Pressable
-      accessibilityRole="link"
-      onPress={onPress}
-      style={({ pressed }) => [styles.tileCard, { backgroundColor: theme.card, opacity: pressed ? 0.8 : 1 }]}
-    >
-      <Photo uri={uri} name={title} variant="tile" />
-      <View style={[styles.tilePanel, { backgroundColor: theme.ink }]}>
-        {eyebrow ? <Text numberOfLines={1} style={[styles.caption, { color: theme.inkAccent }]}>{eyebrow}</Text> : null}
-        <Text numberOfLines={1} style={[styles.cardTitle, { color: theme.onInk }]}>{title}</Text>
-        {footnote ? <Text numberOfLines={1} style={[styles.caption, { color: theme.onInk }]}>{footnote}</Text> : null}
-      </View>
+    <Pressable accessibilityRole="link" onPress={onPress} style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}>
+      <GlassSurface style={styles.tileCard}>
+        <Photo uri={uri} name={title} variant="tile" />
+        <View style={styles.tilePanel}>
+          {eyebrow ? <Text numberOfLines={1} style={[styles.caption, { color: theme.primary }]}>{eyebrow}</Text> : null}
+          <Text numberOfLines={1} style={[styles.cardTitle, { color: theme.navy }]}>{title}</Text>
+          {footnote ? <Text numberOfLines={1} style={[styles.caption, { color: theme.muted }]}>{footnote}</Text> : null}
+        </View>
+      </GlassSurface>
     </Pressable>
   );
 }
@@ -235,17 +227,25 @@ interface ListState<T> {
   retry: () => void; refresh: () => void; loadMore: () => void;
 }
 
-export function CatalogList<T extends { id: string }>({ list, label, renderCard, columns = 1 }: {
-  list: ListState<T>; label: string; renderCard: (item: T) => ReactNode; columns?: 1 | 2;
+export function CatalogList<T extends { id: string }>({ list, label, renderCard, columns = 1, header }: {
+  list: ListState<T>; label: string; renderCard: (item: T) => ReactNode; columns?: 1 | 2; header?: ReactNode;
 }) {
   const theme = useTheme();
   const { t } = useMobileLocalization();
   const { items, loading, refreshing, error, hasMore } = list;
+  const ref = useRef<FlatList<T>>(null);
+  const onScroll = useScrollReporter(() => ref.current?.scrollToOffset({ offset: 0 }));
+  const paddingTop = useHeaderSpace();
   return (
     <FlatList
+      ref={ref}
+      onScroll={onScroll}
+      scrollEventThrottle={32}
+      progressViewOffset={paddingTop}
+      ListHeaderComponent={header ? <>{header}</> : undefined}
       accessibilityLabel={label}
       accessibilityState={{ busy: loading || refreshing }}
-      contentContainerStyle={[styles.content, styles.tabContent]}
+      contentContainerStyle={[styles.content, { paddingTop, paddingBottom: BOTTOM_SPACE }]}
       columnWrapperStyle={columns > 1 ? styles.row : undefined}
       numColumns={columns}
       data={items}
@@ -261,19 +261,21 @@ export function CatalogList<T extends { id: string }>({ list, label, renderCard,
         <View style={styles.footer}>
           <StateView loading={loading && !refreshing} error={error} onRetry={list.retry} />
           {!loading && !error && hasMore && <Button label={t('common.loadMore')} onPress={list.loadMore} />}
+          <View style={styles.stretch}><Footer /></View>
         </View>
       }
     />
   );
 }
 
-// Pushed screens: square back button, centered title and an optional action pinned in the thumb zone.
+// Detail screens: back button and title under the app header, then the page content.
 export function DetailPage({ title, children, footer }: { title: string; children: ReactNode; footer?: ReactNode }) {
   const theme = useTheme();
   const { t } = useMobileLocalization();
-  const insets = useSafeAreaInsets();
+  // A new route gets a fresh scroll position.
+  const path = usePathname();
   return (
-    <View style={[styles.fill, { backgroundColor: theme.page, paddingTop: insets.top }]}>
+    <Page key={path}>
       <View style={styles.topBar}>
         <IconButton
           icon="arrow-back"
@@ -283,18 +285,14 @@ export function DetailPage({ title, children, footer }: { title: string; childre
         <Text accessibilityRole="header" style={[styles.topTitle, { color: theme.navy }]}>{title}</Text>
         <View style={styles.iconButton} />
       </View>
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: footer ? spacing.md : insets.bottom + spacing.lg }]}>
-        {children}
-      </ScrollView>
-      {footer ? <View style={[styles.sticky, { paddingBottom: insets.bottom + spacing.sm }]}>{footer}</View> : null}
-    </View>
+      {children}
+      {footer}
+    </Page>
   );
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1 },
   content: { padding: spacing.md, gap: spacing.md, width: '100%', maxWidth: 720, alignSelf: 'center' },
-  tabContent: { paddingBottom: TAB_BAR_SPACE },
   title: { fontSize: type.title, fontWeight: '700' },
   heading: { fontSize: type.heading, fontWeight: '700' },
   body: { fontSize: type.body, lineHeight: 24 },
@@ -316,20 +314,20 @@ const styles = StyleSheet.create({
   section: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 },
   seeAll: { flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingLeft: spacing.sm },
   thumb: { width: 88, height: 88, borderRadius: radius.control },
-  tile: { width: '100%', aspectRatio: 1, borderTopLeftRadius: radius.card, borderTopRightRadius: radius.card },
-  hero: { width: '100%', aspectRatio: 4 / 3, borderRadius: radius.card },
-  card: { flexDirection: 'row', gap: spacing.md, padding: spacing.sm, borderWidth: 1,
-    borderRadius: radius.card, minHeight: 44 },
+  tile: { width: '100%', aspectRatio: 1, borderRadius: radius.control },
+  hero: { width: '100%', aspectRatio: 4 / 3, borderRadius: radius.control },
+  portrait: { width: '100%', height: 370, borderRadius: radius.control },
+  card: { flexDirection: 'row', gap: spacing.md, padding: spacing.sm, minHeight: 44 },
   cardText: { flex: 1, gap: spacing.xs, justifyContent: 'center' },
   cardTitle: { fontSize: type.body, fontWeight: '700' },
-  tileCard: { borderRadius: radius.card, overflow: 'hidden', minHeight: 44 },
+  tileCard: { minHeight: 44, padding: spacing.xs },
+  stretch: { alignSelf: 'stretch' },
   tilePanel: { padding: spacing.sm, gap: 4 },
   row: { gap: spacing.md },
   column: { flex: 1, maxWidth: '48%' },
   state: { alignItems: 'center', gap: spacing.md },
   stateText: { textAlign: 'center', fontSize: type.body },
   footer: { alignItems: 'center', gap: spacing.md },
-  topBar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
+  topBar: { flexDirection: 'row', alignItems: 'center' },
   topTitle: { flex: 1, textAlign: 'center', fontSize: type.heading, fontWeight: '700' },
-  sticky: { paddingHorizontal: spacing.md, paddingTop: spacing.sm },
 });

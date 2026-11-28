@@ -1,65 +1,91 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, spacing } from '@mnhospital/design-tokens';
+import { AssistantDock } from '../../src/features/assistant/AssistantDock';
 import { useMobileLocalization } from '../../src/features/localization/MobileLocalizationProvider';
+import { AppHeader } from '../../src/ui/AppHeader';
+import { Background, GlassSurface } from '../../src/ui/glass';
+import { ScrollProvider, TAB_BAR_HEIGHT } from '../../src/ui/page';
 import { useTheme } from '../../src/ui/theme';
 
 const tabs = [
-  { name: 'index', key: 'tabs.home', icon: 'home' },
-  { name: 'services', key: 'tabs.services', icon: 'medkit' },
-  { name: 'doctors', key: 'tabs.doctors', icon: 'people' },
-  { name: 'articles', key: 'tabs.articles', icon: 'newspaper' },
+  { name: 'index', key: 'nav.home', icon: 'home-outline' },
+  { name: 'services', key: 'nav.services', icon: 'medkit-outline' },
+  { name: 'doctors', key: 'nav.doctors', icon: 'people-outline' },
+  { name: 'articles', key: 'nav.articles', icon: 'newspaper-outline' },
+  { name: 'appointments', key: 'nav.appointments', icon: 'calendar-outline' },
+  { name: 'contact', key: 'nav.contact', icon: 'headset-outline' },
 ] as const;
+// Reached from links; they keep the header, navbar and assistant buttons.
+const hidden = ['service/[id]', 'doctor/[id]', 'article/[id]', 'about', 'visit-guide'];
 
 export default function TabsLayout() {
   const theme = useTheme();
   const { t } = useMobileLocalization();
   const insets = useSafeAreaInsets();
   return (
-    <Tabs
-      screenOptions={{
-        headerStyle: { backgroundColor: theme.page },
-        headerShadowVisible: false,
-        headerTitleAlign: 'center',
-        headerTitleStyle: { color: theme.navy },
-        sceneStyle: { backgroundColor: theme.page },
-        tabBarShowLabel: false,
-        tabBarHideOnKeyboard: true,
-        tabBarItemStyle: { height: 56 },
-        tabBarStyle: [styles.bar, {
-          backgroundColor: theme.card, borderColor: theme.line, bottom: insets.bottom + spacing.sm,
-        }],
-      }}
-    >
-      {tabs.map(({ name, key, icon }) => (
-        <Tabs.Screen
-          key={name}
-          name={name}
-          options={{
-            title: t(key),
-            headerShown: name !== 'index',
-            tabBarAccessibilityLabel: t(key),
-            tabBarIcon: ({ focused }) => (
-              <View style={[styles.icon, focused && { backgroundColor: theme.ink }]}>
-                <Ionicons
-                  color={focused ? theme.onInk : theme.muted}
-                  name={focused ? icon : `${icon}-outline`}
-                  size={22}
-                />
-              </View>
-            ),
+    <ScrollProvider>
+      <View style={styles.fill}>
+        <Background />
+        <Tabs
+          backBehavior="history"
+          screenOptions={{
+            headerShown: false,
+            sceneStyle: styles.scene,
+            tabBarHideOnKeyboard: true,
+            tabBarActiveTintColor: theme.primary,
+            tabBarInactiveTintColor: theme.muted,
+            tabBarActiveBackgroundColor: theme.primarySoft,
+            tabBarAllowFontScaling: false,
+            tabBarLabelPosition: 'below-icon',
+            tabBarItemStyle: styles.item,
+            tabBarBackground: () => <GlassSurface bar round={radius.pill} style={StyleSheet.absoluteFill} />,
+            tabBarStyle: [styles.bar, { bottom: insets.bottom + spacing.sm }],
           }}
-        />
-      ))}
-    </Tabs>
+        >
+          {tabs.map(({ name, key, icon }) => (
+            <Tabs.Screen
+              key={name}
+              name={name}
+              options={{
+                title: t(key),
+                tabBarAccessibilityLabel: t(key),
+                // Six labels share a phone width, so long ones shrink instead of being cut.
+                tabBarLabel: ({ focused }) => (
+                  <Text
+                    adjustsFontSizeToFit
+                    allowFontScaling={false}
+                    numberOfLines={1}
+                    style={[styles.label, { color: focused ? theme.primary : theme.muted }]}
+                  >
+                    {t(key)}
+                  </Text>
+                ),
+                tabBarIcon: ({ focused }) => <Ionicons color={focused ? theme.primary : theme.muted} name={icon} size={20} />,
+              }}
+            />
+          ))}
+          {/* Not `href: null`: Expo Router 58 redirects away from those routes. */}
+          {hidden.map((name) => (
+            <Tabs.Screen key={name} name={name} options={{ tabBarButton: () => null, tabBarItemStyle: styles.gone }} />
+          ))}
+        </Tabs>
+        <AppHeader />
+        <AssistantDock />
+      </View>
+    </ScrollProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  // The bar floats over content; screens reserve room with `TAB_BAR_SPACE`.
-  bar: { position: 'absolute', marginHorizontal: spacing.xl, height: 64, paddingTop: 4, paddingBottom: 4,
-    borderRadius: radius.pill, borderWidth: 1, borderTopWidth: 1, elevation: 8 },
-  icon: { width: 48, height: 48, borderRadius: radius.card, alignItems: 'center', justifyContent: 'center' },
+  fill: { flex: 1 },
+  scene: { backgroundColor: 'transparent' },
+  gone: { display: 'none' },
+  // The bar floats over content; screens reserve room with `BOTTOM_SPACE`.
+  bar: { position: 'absolute', marginHorizontal: spacing.sm, height: TAB_BAR_HEIGHT, paddingHorizontal: spacing.xs,
+    paddingTop: spacing.xs, paddingBottom: spacing.xs, borderTopWidth: 0, backgroundColor: 'transparent', elevation: 0 },
+  item: { borderRadius: radius.card, overflow: 'hidden' },
+  label: { fontSize: 10, fontWeight: '700', alignSelf: 'stretch', textAlign: 'center' },
 });

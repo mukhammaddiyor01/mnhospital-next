@@ -31,6 +31,6 @@ export function FilterHeader({ kind, state, placeholder }: {
 }
 
 const styles = StyleSheet.create({
-  header: { paddingHorizontal: spacing.md, paddingTop: spacing.sm, gap: spacing.sm },
+  header: { paddingTop: spacing.sm, gap: spacing.sm },
   row: { flexDirection: 'row', gap: spacing.sm },
 });

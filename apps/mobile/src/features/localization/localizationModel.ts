@@ -1,19 +1,36 @@
+import { webCopy } from './webCopy';
+
 export const languageOptions = [
-  { code: 'en', label: 'EN', locale: 'en-US' },
-  { code: 'ko', label: '한국어', locale: 'ko-KR' },
-  { code: 'uz', label: 'O‘Z', locale: 'uz-UZ' },
+  { code: 'en', label: 'EN', short: 'EN', locale: 'en-US' },
+  { code: 'ko', label: '한국어', short: 'KR', locale: 'ko-KR' },
+  { code: 'uz', label: 'O‘Z', short: 'UZ', locale: 'uz-UZ' },
 ] as const;
 
 export type MobileLanguage = typeof languageOptions[number]['code'];
 
 // [English, Korean, Uzbek]
 const messages = {
+  ...webCopy,
+  'search.all': ['Search doctors, treatments, services...', '의사, 치료, 서비스 검색...', 'Shifokor, muolaja, xizmat qidirish...'],
+  'common.previous': ['Previous', '이전', 'Oldingi'],
+  'common.next': ['Next', '다음', 'Keyingi'],
+  'common.pause': ['Pause slideshow', '슬라이드 일시 정지', 'Slayderni pauza qilish'],
+  'common.play': ['Play slideshow', '슬라이드 재생', 'Slayderni davom ettirish'],
+  'common.close': ['Close', '닫기', 'Yopish'],
+  'common.top': ['Back to top', '맨 위로', 'Yuqoriga'],
+  'article.read': ['Read article', '기사 읽기', 'Maqolani o‘qish'],
+  'chat.live': ['Live chat', '실시간 채팅', 'Jonli chat'],
+  'stats.clinicTime': ['Clinic time', '병원 시간', 'Klinika vaqti'],
+  'offers.title': ['Discounted services', '할인 서비스', 'Chegirmali xizmatlar'],
+  'offers.intro': ['Explore care at a reduced price, with the original price clearly shown.', '기본 가격과 할인율을 확인하고 진료를 선택하세요.', 'Asosiy narxi va chegirmasi aniq ko‘rsatilgan xizmatlarni ko‘rib chiqing.'],
+  'offers.all': ['View all discounted services', '모든 할인 서비스 보기', 'Barcha chegirmali xizmatlar'],
+  'offers.off': ['off', '할인', 'chegirma'],
+  'offers.view': ['View service', '서비스 보기', 'Xizmatni ko‘rish'],
   'language.label': ['Choose language', '언어 선택', 'Tilni tanlang'],
   'tabs.home': ['Home', '홈', 'Bosh sahifa'],
   'tabs.services': ['Services', '진료 서비스', 'Xizmatlar'],
   'tabs.doctors': ['Doctors', '의료진', 'Shifokorlar'],
   'tabs.articles': ['Articles', '건강 정보', 'Maqolalar'],
-  'home.title': ['Care, wherever you are', '어디서나 이어지는 진료', 'Qayerda bo‘lsangiz ham, g‘amxo‘rlik yoningizda'],
   'home.seeAll': ['See all', '전체 보기', 'Hammasi'],
   'services.listLabel': ['Hospital services', '병원 진료 서비스', 'Shifoxona xizmatlari'],
   'services.price': ['List price', '정가', 'Narxi'],

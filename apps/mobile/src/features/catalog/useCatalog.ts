@@ -60,6 +60,7 @@ export function useCatalogList<K extends CatalogKind>(kind: K, filter?: CatalogF
 
   return {
     items,
+    total,
     loading,
     refreshing,
     error,

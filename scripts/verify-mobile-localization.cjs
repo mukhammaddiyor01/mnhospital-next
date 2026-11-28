@@ -3,13 +3,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ts = require('typescript');
 
-const source = fs.readFileSync(
-  path.resolve(__dirname, '../apps/mobile/src/features/localization/localizationModel.ts'),
-  'utf8',
-);
-const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
-const localization = {};
-new Function('exports', output)(localization);
+const load = (name, requireDependency) => {
+  const source = fs.readFileSync(path.resolve(__dirname, `../apps/mobile/src/features/localization/${name}.ts`), 'utf8');
+  const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+  const exports = {};
+  new Function('exports', 'require', output)(exports, requireDependency);
+  return exports;
+};
+const localization = load('localizationModel', () => load('webCopy'));
 
 const { languageOptions, copyKeys, translate, enumLabel } = localization;
 assert.deepEqual(languageOptions.map(({ code }) => code), ['en', 'ko', 'uz']);
