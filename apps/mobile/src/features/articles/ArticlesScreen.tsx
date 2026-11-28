@@ -1,20 +1,38 @@
 import { router } from 'expo-router';
-import { CatalogList, Card, CardText, Photo } from '../../ui/components';
+import { CatalogList, TileCard } from '../../ui/components';
+import type { CatalogFilter } from '../catalog/catalogModel';
+import { FilterHeader } from '../catalog/FilterHeader';
 import { useCatalogList } from '../catalog/useCatalog';
+import { useListFilter } from '../catalog/useListFilter';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
 
 export function ArticlesScreen() {
-  const list = useCatalogList('articles');
+  const state = useListFilter();
+  const { t } = useMobileLocalization();
+  return (
+    <>
+      <FilterHeader kind="articles" placeholder={t('search.articles')} state={state} />
+      <Results key={state.key} filter={state.filter} />
+    </>
+  );
+}
+
+function Results({ filter }: { filter: CatalogFilter }) {
+  const list = useCatalogList('articles', filter);
   const { t, label } = useMobileLocalization();
   return (
     <CatalogList
+      columns={2}
       label={t('articles.listLabel')}
       list={list}
       renderCard={(article) => (
-        <Card onPress={() => router.push(`/article/${article.id}`)}>
-          <Photo uri={article.image} name={article.title} variant="thumb" />
-          <CardText badge={label(article.category)} title={article.title} lines={[article.paragraphs[0] ?? null]} />
-        </Card>
+        <TileCard
+          eyebrow={label(article.category)}
+          footnote={article.paragraphs[0] ?? null}
+          onPress={() => router.push(`/article/${article.id}`)}
+          title={article.title}
+          uri={article.image}
+        />
       )}
     />
   );

@@ -186,6 +186,15 @@ export function formatByline(author: string | null, createdAt: string | null, lo
     .join(' · ');
 }
 
+export function uniqueValues(values: (string | null)[]): string[] {
+  return [...new Set(values.filter((value): value is string => !!value))];
+}
+
+export function topDiscount(services: Service[]): Service | null {
+  return services.reduce<Service | null>(
+    (best, item) => (item.discountPercent > (best?.discountPercent ?? 0) ? item : best), null);
+}
+
 export function formatPrice(price: number): string {
   return `${price.toLocaleString('en-US')} KRW`;
 }

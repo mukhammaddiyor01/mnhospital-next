@@ -176,3 +176,9 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 - Android 13 Samsung SM-A516N, Expo Go 58.0.5, wireless `adb` with `adb reverse tcp:8081`, Node 22.20.0, live `https://mnhospital.uz` API.
 - Observed in system dark mode: Home, Services, Doctors and Articles tabs; one service, doctor and article detail; remote images (one doctor photo appeared after a delay); EN/KR/UZ switching with translated type labels; back navigation. The booking button brought Chrome to the front; the opened page itself was not inspected.
 - Not checked: light mode, pagination past page one, pull-to-refresh, error/timeout states, screen reader, dynamic type, small/large screens, iOS, standalone build.
+
+## 2026-11-28 mobile redesign check
+
+- Node 22.20.0: typecheck, `test:mobile:catalog`, `test:mobile:localization` (39 keys), `test:mobile:a11y` and Android/iOS Metro exports passed.
+- Android 13 Samsung SM-A516N, Expo Go 58.0.5, live API: light and dark mode toggle, floating tabs, Home banner and grid, type chip, discount toggle, text search from Home and Services, service detail with related items, doctor detail with services, article detail, Uzbek Home.
+- Not checked: Korean layout after the redesign, doctor/article search and chips, pagination, pull-to-refresh, error states, keyboard over small screens, screen reader, dynamic type, iOS, standalone build. The Expo Go tools button covers the theme button's lower half in development.

@@ -39,6 +39,7 @@ export default function TabsLayout() {
           name={name}
           options={{
             title: t(key),
+            headerShown: name !== 'index',
             tabBarAccessibilityLabel: t(key),
             tabBarIcon: ({ focused }) => (
               <View style={[styles.icon, focused && { backgroundColor: theme.ink }]}>

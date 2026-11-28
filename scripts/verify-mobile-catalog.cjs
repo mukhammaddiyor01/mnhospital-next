@@ -45,6 +45,10 @@ async function main() {
   assert.deepEqual(model.buildInquiry('articles', 2, { category: 'bad value', text: '  ' }), { page: 2, limit: 10, search: {} });
   assert.throws(() => model.buildInquiry('services', 1, { doctorId: 'nope' }));
 
+  assert.deepEqual(model.uniqueValues(['A', null, 'A', 'B']), ['A', 'B']);
+  assert.equal(model.topDiscount([{ discountPercent: 0 }]), null);
+  assert.equal(model.topDiscount([{ discountPercent: 5 }, { discountPercent: 9 }]).discountPercent, 9);
+
   // URL rules
   for (const bad of [undefined, 'http://x.test', 'https://u:p@x.test', 'https://x.test?a=1']) {
     assert.throws(() => api.publicApiUrl(bad), api.ApiConfigurationError);

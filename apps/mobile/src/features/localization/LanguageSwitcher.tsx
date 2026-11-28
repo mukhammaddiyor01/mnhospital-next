@@ -19,9 +19,9 @@ export function LanguageSwitcher() {
             accessibilityState={{ selected }}
             key={option.code}
             onPress={() => setLanguage(option.code)}
-            style={[styles.option, { borderColor: theme.primary }, selected && { backgroundColor: theme.primary }]}
+            style={[styles.option, { backgroundColor: selected ? theme.primary : theme.card }]}
           >
-            <Text style={[styles.label, { color: selected ? theme.onPrimary : theme.primary }]}>{option.label}</Text>
+            <Text style={[styles.label, { color: selected ? theme.onPrimary : theme.text }]}>{option.label}</Text>
           </Pressable>
         );
       })}
@@ -34,7 +34,6 @@ const styles = StyleSheet.create({
   option: {
     alignItems: 'center',
     borderRadius: radius.control,
-    borderWidth: 1,
     justifyContent: 'center',
     minHeight: 44,
     minWidth: 52,

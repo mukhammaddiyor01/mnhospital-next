@@ -11,3 +11,7 @@ Use `SKILLS.md` and the nearest `AGENTS.md` for the next feature. The mobile wel
 3. Start a Docker daemon or use CI to build the relocated web image and check its container healthcheck. The standalone server already returned a local `/api/health` response for the migration commit, but Docker and browser validation remain separate. The code migration details are recorded in `WEB_RELOCATION_PLAN.md`.
 4. Validate the new public services screen on a device with a reachable HTTPS API. Confirm real titles, empty/error/retry, malformed-response handling, pagination, pull-to-refresh, the 15-second generic timeout, and no sensitive data in logs. The mocked adapter integration gate is not a live endpoint check. The GraphQL contract is documented in `BACKEND_CONTRACT.md`; booking remains gated on separate server contract checks.
 5. Monitor Expo releases and remove the exact `minimatch` override only when Expo fingerprint resolves to a patched range and fingerprint generation, moderate-level audit, web build, mobile typecheck, and both exports still pass.
+
+## After the 2026-11-28 redesign
+
+Next candidate: the AI assistant screen, since `askHospitalAssistant` is anonymous. Booking, payments, profile and messages still wait for the native session gate. Remaining redesign checks are listed in `TESTING.md`.

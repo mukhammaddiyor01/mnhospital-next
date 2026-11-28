@@ -17,3 +17,5 @@ Public services keeps reload ownership in `useServicesViewModel.ts`: retry and p
 `serviceModel.ts` owns public-catalog request and response shape bounds: page numbers are positive safe integers and the parsed list cannot exceed its declared page size. The adapter sends only the validated page; the screen never parses untrusted transport data.
 
 The public catalog's adapter integration harness compiles the real model and adapter together with a mocked anonymous transport. It proves the selected fields, request boundary, generic failure mapping, and cleanup behavior without calling a live endpoint or using patient data.
+
+Catalog filters live in route params (`useListFilter.ts`); results remount on a filter change so stale pages cannot mix. `buildInquiry` in the model owns the per-resolver input shapes.

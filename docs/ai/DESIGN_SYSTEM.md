@@ -15,3 +15,5 @@ Shared native pieces live in `apps/mobile/src/ui/`: card, photo with initial fal
 ## Mobile redesign foundations — 2026-11-28
 
 Direction: the user's card-based store reference, recolored with MN Hospital tokens (primary blue, navy "ink" surfaces) and checked against the `mobile-app-ui-design` skill: four type sizes, two weights, 4/8 spacing, 44-point targets. Added `ink`, `onInk`, `inkAccent` and a `type` scale; theme follows the system until toggled (in memory). Tabs use a floating bar with `@expo/vector-icons` Ionicons.
+
+Screens (2026-11-28): Home has language and theme controls, search, a banner for the highest discount on the first discounted page, type chips and a two-column tile grid. Lists keep search and chips pinned above results. Detail screens have a square back button, centered title and a pinned action. The reference's cart, wishlist, rating and quantity controls have no server counterpart here and were left out. The web font (Manrope) is not loaded yet.
