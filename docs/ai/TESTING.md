@@ -234,3 +234,4 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 - Node 22.20.0: typecheck, `test:mobile:session` (adds booking month, parsing and request-key rules), `test:mobile:catalog`, `test:mobile:localization` (288 keys), `test:mobile:a11y`, Android and iOS Metro exports passed.
 - Android SM-A516N: the signed-out booking screen opened.
 - Not checked: service and time selection, availability responses, creating an order, retry with the same key, the order on My page, website payment link, KR/UZ layout. No order was created.
+- Later on 2026-11-29 the user signed in, tried the booking flow on their phone and reported it good. Which steps were run, including whether an order was created, was not stated.
