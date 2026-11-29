@@ -1,16 +1,25 @@
 import type { ReactNode } from 'react';
-import { CatalogList } from '../../ui/components';
+import { StyleSheet, View } from 'react-native';
+import { spacing } from '@mnhospital/design-tokens';
+import { PageHero } from '../../ui/PageHero';
+import { CatalogList, SectionHeader } from '../../ui/components';
 import type { CatalogFilter } from '../catalog/catalogModel';
 import { FilterHeader } from '../catalog/FilterHeader';
 import { useCatalogList } from '../catalog/useCatalog';
 import { useListFilter } from '../catalog/useListFilter';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
-import { ServiceTile } from './ServiceCard';
+import { ServiceSlide } from '../home/HomeCards';
 
 export function ServicesScreen() {
   const state = useListFilter();
   const { t } = useMobileLocalization();
-  const header = <FilterHeader kind="services" placeholder={t('search.services')} state={state} />;
+  const header = (
+    <View style={styles.header}>
+      <PageHero eyebrow={t('services.eyebrow')} title={`${t('services.hero1')} ${t('services.hero2')}`} intro={t('services.intro')} />
+      <SectionHeader title={t('tabs.services')} />
+      <FilterHeader kind="services" placeholder={t('search.services')} state={state} />
+    </View>
+  );
   return <Results key={state.key} filter={state.filter} header={header} />;
 }
 
@@ -20,10 +29,11 @@ function Results({ filter, header }: { filter: CatalogFilter; header: ReactNode 
   return (
     <CatalogList
       header={header}
-      columns={2}
       label={t('services.listLabel')}
       list={list}
-      renderCard={(item) => <ServiceTile service={item} />}
+      renderCard={(item) => <ServiceSlide detailed service={item} />}
     />
   );
 }
+
+const styles = StyleSheet.create({ header: { gap: spacing.sm } });

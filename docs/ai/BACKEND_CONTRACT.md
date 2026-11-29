@@ -44,3 +44,5 @@ Anonymous list filters, verified against the live API: `getServices` `search.tex
 ## Mobile home and assistant — 2026-11-28
 
 Added anonymous fields `serviceLikes`, `serviceViews`, `articleLikes`, and list ordering `sort` (`serviceViews`, `POINTS`, `createdAt`) with `direction: DESC`, matching the website home page. `askHospitalAssistant(input: { text, language })` is called anonymously with at most 1000 characters; only `status: READY` text is shown, other statuses map to fixed messages. Clinic time (`UTC+9`, `Asia/Seoul`) is fixed in the app, not read from settings.
+
+2026-11-29: doctor queries also select the anonymous `docLikes` and `docViews` fields shown on the website's doctor cards.

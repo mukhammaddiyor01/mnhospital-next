@@ -27,3 +27,5 @@
 - 2026-11-28: Discount cards show the server list price and percent only. The website computes the discounted price and savings in the browser; mobile does not until the server returns those values.
 - 2026-11-28: Keep detail, About and Visit guide screens inside the tab navigator so the header, navbar and assistant buttons stay. Hide them with an empty tab button, not `href: null`, which redirects in Expo Router 58.
 - 2026-11-28: Call the anonymous `askHospitalAssistant` mutation without storing or logging the conversation. Live chat and booking open the website until native sessions are enabled.
+- 2026-11-29: The header has two rows like the website (user choice), with a My page button that opens the website's `/mypage` until native login exists.
+- 2026-11-29: Catalog lists are one column with the website's opening block. Search and category chips stay; the website's price range and sort filters are not in the app.

@@ -145,7 +145,7 @@ export function SectionHeader({ title, onSeeAll }: { title: string; onSeeAll?: (
 
 // Decorative: the card or screen title already names the subject.
 export function Photo({ uri, name, variant }: {
-  uri: string | null; name: string; variant: 'thumb' | 'tile' | 'hero' | 'portrait';
+  uri: string | null; name: string; variant: 'thumb' | 'hero' | 'portrait';
 }) {
   const theme = useTheme();
   const [failed, setFailed] = useState(false);
@@ -185,25 +185,6 @@ export function CardText({ title, lines, badge }: { title: string; lines: (strin
   );
 }
 
-// Photo above its information on one glass tile, two per row.
-export function TileCard({ uri, title, eyebrow, footnote, onPress }: {
-  uri: string | null; title: string; eyebrow: string | null; footnote: string | null; onPress: () => void;
-}) {
-  const theme = useTheme();
-  return (
-    <Pressable accessibilityRole="link" onPress={onPress} style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}>
-      <GlassSurface style={styles.tileCard}>
-        <Photo uri={uri} name={title} variant="tile" />
-        <View style={styles.tilePanel}>
-          {eyebrow ? <Text numberOfLines={1} style={[styles.caption, { color: theme.primary }]}>{eyebrow}</Text> : null}
-          <Text numberOfLines={1} style={[styles.cardTitle, { color: theme.navy }]}>{title}</Text>
-          {footnote ? <Text numberOfLines={1} style={[styles.caption, { color: theme.muted }]}>{footnote}</Text> : null}
-        </View>
-      </GlassSurface>
-    </Pressable>
-  );
-}
-
 export function StateView({ loading, error, onRetry }: {
   loading: boolean; error: CatalogError | null; onRetry: () => void;
 }) {
@@ -227,8 +208,8 @@ interface ListState<T> {
   retry: () => void; refresh: () => void; loadMore: () => void;
 }
 
-export function CatalogList<T extends { id: string }>({ list, label, renderCard, columns = 1, header }: {
-  list: ListState<T>; label: string; renderCard: (item: T) => ReactNode; columns?: 1 | 2; header?: ReactNode;
+export function CatalogList<T extends { id: string }>({ list, label, renderCard, header }: {
+  list: ListState<T>; label: string; renderCard: (item: T) => ReactNode; header?: ReactNode;
 }) {
   const theme = useTheme();
   const { t } = useMobileLocalization();
@@ -246,12 +227,10 @@ export function CatalogList<T extends { id: string }>({ list, label, renderCard,
       accessibilityLabel={label}
       accessibilityState={{ busy: loading || refreshing }}
       contentContainerStyle={[styles.content, { paddingTop, paddingBottom: BOTTOM_SPACE }]}
-      columnWrapperStyle={columns > 1 ? styles.row : undefined}
-      numColumns={columns}
       data={items}
       keyExtractor={(item) => item.id}
       keyboardShouldPersistTaps="handled"
-      renderItem={({ item }) => <View style={columns > 1 ? styles.column : undefined}>{renderCard(item)}</View>}
+      renderItem={({ item }) => <>{renderCard(item)}</>}
       onRefresh={list.refresh}
       refreshing={refreshing}
       ListEmptyComponent={!loading && !error
@@ -314,17 +293,12 @@ const styles = StyleSheet.create({
   section: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 },
   seeAll: { flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingLeft: spacing.sm },
   thumb: { width: 88, height: 88, borderRadius: radius.control },
-  tile: { width: '100%', aspectRatio: 1, borderRadius: radius.control },
   hero: { width: '100%', aspectRatio: 4 / 3, borderRadius: radius.control },
   portrait: { width: '100%', height: 370, borderRadius: radius.control },
   card: { flexDirection: 'row', gap: spacing.md, padding: spacing.sm, minHeight: 44 },
   cardText: { flex: 1, gap: spacing.xs, justifyContent: 'center' },
   cardTitle: { fontSize: type.body, fontWeight: '700' },
-  tileCard: { minHeight: 44, padding: spacing.xs },
   stretch: { alignSelf: 'stretch' },
-  tilePanel: { padding: spacing.sm, gap: 4 },
-  row: { gap: spacing.md },
-  column: { flex: 1, maxWidth: '48%' },
   state: { alignItems: 'center', gap: spacing.md },
   stateText: { textAlign: 'center', fontSize: type.body },
   footer: { alignItems: 'center', gap: spacing.md },

@@ -193,3 +193,8 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 ## Backend native session (reported by the backend session, not rechecked here)
 
 - Backend repository commits `d1faa0d` and `3f5dc01`: build and 460 tests passed, disposable MongoDB 13/13. It later reported `3f5dc01` deployed, `/graphql` 200 and the mobile login route 404 because `NATIVE_PATIENT_SESSION_ENABLED` is off. Real proxy/TLS login and device checks remain open.
+
+## 2026-11-29 My page and website-style catalog lists
+
+- Node 22.20.0: typecheck, `test:mobile:catalog`, `test:mobile:localization` (228 keys), `test:mobile:a11y` and Android/iOS Metro exports passed.
+- No device was attached, so the two-row header, My page link and the new Services, Doctors and Articles list layouts were not seen on a phone or simulator. The website's `/service`, `/doctor` and `/article` mobile views were the reference.

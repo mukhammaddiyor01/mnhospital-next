@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Card, CardText, Photo, TileCard } from '../../ui/components';
+import { Card, CardText, Photo } from '../../ui/components';
 import { formatPrice, type Service } from '../catalog/catalogModel';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
 
@@ -13,19 +13,6 @@ function useServiceSummary(service: Service) {
     price: [price, discount].filter(Boolean).join(' · '),
     duration: service.duration && `${service.duration} ${t('common.minutes')}`,
   };
-}
-
-export function ServiceTile({ service }: { service: Service }) {
-  const summary = useServiceSummary(service);
-  return (
-    <TileCard
-      eyebrow={summary.type}
-      footnote={summary.price}
-      onPress={() => router.push(`/service/${service.id}`)}
-      title={service.title}
-      uri={service.image}
-    />
-  );
 }
 
 export function ServiceCard({ service }: { service: Service }) {

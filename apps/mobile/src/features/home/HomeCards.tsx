@@ -29,7 +29,7 @@ function Count({ icon, value, label }: { icon: 'heart-outline' | 'eye-outline'; 
   );
 }
 
-export function ServiceSlide({ service }: { service: Service }) {
+export function ServiceSlide({ service, detailed }: { service: Service; detailed?: boolean }) {
   const theme = useTheme();
   const { t, label } = useMobileLocalization();
   return (
@@ -38,6 +38,19 @@ export function ServiceSlide({ service }: { service: Service }) {
       {service.type && <Badge>{label(service.type)}</Badge>}
       <Text numberOfLines={1} style={[styles.heading, { color: theme.navy }]}>{service.title}</Text>
       <Text numberOfLines={2} style={[styles.body, styles.twoLines, { color: theme.text }]}>{service.description}</Text>
+      {/* The catalog page also lists the doctor, duration and price. */}
+      {detailed && (
+        <>
+          <Text style={[styles.small, { color: theme.muted }]}>
+            {[service.doctor?.name, service.duration && `${service.duration} ${t('common.minutes')}`].filter(Boolean).join(' · ')}
+          </Text>
+          {service.price !== null && (
+            <Text style={[styles.body, { color: theme.text }]}>
+              {t('services.price')}: {formatPrice(service.price)}{service.discountPercent > 0 ? ` (−${service.discountPercent}%)` : ''}
+            </Text>
+          )}
+        </>
+      )}
       <View style={styles.row}>
         <Count icon="heart-outline" value={service.likes} label={t('home.department.likes')} />
         <Count icon="eye-outline" value={service.views} label={t('home.department.views')} />

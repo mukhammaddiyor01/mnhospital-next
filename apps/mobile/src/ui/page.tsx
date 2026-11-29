@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { spacing } from '@mnhospital/design-tokens';
 import { Footer } from './Footer';
 
-export const HEADER_HEIGHT = 68;
+export const HEADER_HEIGHT = 112;
 export const TAB_BAR_HEIGHT = 64;
 // Navbar plus the two floating assistant buttons, so the last footer line stays reachable.
 export const BOTTOM_SPACE = 220;
