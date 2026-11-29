@@ -1,6 +1,6 @@
 # Native patient session design
 
-Status: the separate backend branch `codex/native-patient-session` implements a gated patient-only HTTP adapter and shared login limits through commit `1e0e7af`; the route is off unless `NATIVE_PATIENT_SESSION_ENABLED=true`. This is not deployed or connected to mobile. Mobile login stays disabled until the remaining persistence, ingress, and device gates below pass. The original source audit is in `BACKEND_CONTRACT.md`.
+Status (2026-11-29): the patient routes are enabled in production and connected to mobile (`src/features/auth/`); sign-in, restart restore and sign-out passed on one Android phone. The remaining verification below is still required before release. The original source audit is in `BACKEND_CONTRACT.md`.
 
 ## Scope and authority
 

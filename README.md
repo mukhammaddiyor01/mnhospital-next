@@ -6,7 +6,7 @@ The `mobile` branch is a monorepo: the Next.js Pages Router lives in `apps/web`,
 
 Work follows the ordered [mobile delivery roadmap](docs/ai/ROADMAP.md), with [privacy boundaries](docs/ai/PRIVACY.md) and validation recorded separately.
 
-Use Node 22.13 or newer, then run `npm ci`, `npm run mobile:typecheck`, and `npm run mobile:start` from the root. The mobile app follows the website's mobile view with a blue and white glass design: Home, Services, Doctors, Articles, Appointments and Contact tabs, detail, About and Visit guide screens, and the AI assistant, in EN/KR/UZ with light and dark themes. It uses only anonymous API operations; booking and live chat open the website. Login, payment and most device checks remain open.
+Use Node 22.13 or newer, then run `npm ci`, `npm run mobile:typecheck`, and `npm run mobile:start` from the root. The mobile app follows the website's mobile view with a blue and white glass design: Home, Services, Doctors, Articles, Appointments and Contact tabs, detail, About and Visit guide screens, and the AI assistant, in EN/KR/UZ with light and dark themes. Patients can sign in, see their profile, orders and appointments, and create a booking; payment and live chat open the website. The app runs in Expo Go only (no standalone build yet), and most release checks remain open; see `docs/ai/NEXT_STEPS.md`.
 
 To load the catalog on a device, copy `apps/mobile/.env.example` to `apps/mobile/.env.local` and restart Expo. `EXPO_PUBLIC_API_URL` is the reachable HTTPS GraphQL endpoint and `EXPO_PUBLIC_ASSET_URL` is the public prefix for uploaded images. Only public URLs belong in these variables.
 

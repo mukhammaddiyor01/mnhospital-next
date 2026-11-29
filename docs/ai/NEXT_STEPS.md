@@ -16,10 +16,11 @@ Use `SKILLS.md` and the nearest `AGENTS.md` for the next feature. The mobile wel
 
 Next candidate: the AI assistant screen, since `askHospitalAssistant` is anonymous. Booking, payments, profile and messages still wait for the native session gate. Remaining redesign checks are listed in `TESTING.md`.
 
-## Resume here — 2026-11-29
+## Resume here — paused 2026-11-29
 
-1. Check what the last device pass left open (see `TESTING.md`, "device pass over the new screens"), then iOS and a standalone build.
-2. Not in the app: comment lists, follow and likes, promo offers, advertisement rails, footer social links.
-3. Native patient sign-in works on Android with a test account (see `TESTING.md`, "live native sign-in"). Before release: the backend rate-limit/IP and log checks, expiry and refresh, account switch, offline sign-out, blocked account, reinstall and iOS.
-4. Run the booking flow on a device with a test patient (see `TESTING.md`, "mobile booking"). Then payment choice, cancellation, reports and messages, each with its ownership checked first.
-5. `yarn.lock` was not updated for `expo-blur` and `expo-linear-gradient`; the repository installs with `package-lock.json`.
+1. **Install the app on the user's phone (Android SM-A516N).** The user agreed to a local build: JDK 17 and Android command-line tools by Homebrew, SDK and NDK from Google (about 5 GB), accepting the Android SDK license. The first install command was stopped by the user before anything was installed. Then set `android.package` (proposed `uz.mnhospital.app`, not objected to but permanent once published), build a release APK with the debug key, and `adb -s R5CN405P9QX install` it over USB. The app has no icon yet. Confirm before restarting the install.
+2. Booking: the user tried it on the phone and reported it good; whether an order was created was not stated. Then payment choice (cash, Eximbay), promo code, cancellation, reports and messages, each with its server ownership checked first.
+3. Before release: backend rate-limit/IP and log checks, expiry and refresh, account switch, offline sign-out, blocked account, reinstall, iOS, screen reader and large text.
+4. Server cleanup (user's): block the test patient after testing and remove `/root/mnhospital.env.bak`.
+5. Not in the app: live chat, comment lists, follow and likes, promo offers, advertisement rails, footer social links.
+6. `yarn.lock` was not updated for `expo-blur` and `expo-linear-gradient`; the repository installs with `package-lock.json`.
