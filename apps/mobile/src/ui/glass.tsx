@@ -23,7 +23,7 @@ export function GlassSurface({ children, style, round = radius.card, bar }: {
   const theme = useTheme();
   const { mode } = useThemeMode();
   const blur = Platform.OS === 'ios' && !useReduceTransparency();
-  const fill = theme.card + (blur ? '80' : bar ? 'F7' : 'D9');
+  const fill = theme.card + (blur ? '80' : bar ? 'FF' : 'D9');
   const edge = theme[mode === 'dark' ? 'navy' : 'card'] + (mode === 'dark' ? '33' : 'CC');
   return (
     <View style={[{ borderRadius: round, boxShadow: `0px 8px 24px ${mode === 'dark' ? '#00000059' : theme.primary + '24'}` }, style]}>

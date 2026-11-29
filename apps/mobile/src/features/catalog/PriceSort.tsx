@@ -31,7 +31,7 @@ export function PriceSort({ state }: { state: ReturnType<typeof useListFilter> }
   );
   return (
     <View style={styles.root}>
-      <Button label={t('filter.more')} onPress={() => setOpen(!open)} />
+      <Button secondary label={t('filter.more')} onPress={() => setOpen(!open)} />
       {open && (
         <GlassSurface style={styles.panel}>
           <Chips
@@ -48,7 +48,7 @@ export function PriceSort({ state }: { state: ReturnType<typeof useListFilter> }
           </View>
           {!valid && <Text accessibilityRole="alert" style={[styles.small, { color: theme.text }]}>{t('filter.badRange')}</Text>}
           <Button label={t('filter.apply')} onPress={() => valid && state.setPrice(min.trim(), max.trim())} />
-          <Button label={t('filter.reset')} onPress={state.reset} />
+          <Button secondary label={t('filter.reset')} onPress={state.reset} />
         </GlassSurface>
       )}
     </View>

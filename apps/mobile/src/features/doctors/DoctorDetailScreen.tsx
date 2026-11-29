@@ -48,7 +48,7 @@ export function DoctorDetailScreen() {
           ))}
         </View>
         <Button hint={t('services.bookHint')} label={t('services.book')} onPress={() => openWebsite(`/appointment?doctor=${item.id}`)} />
-        <Button label={t('doctors.detail.all')} onPress={() => router.navigate('/doctors')} />
+        <Button secondary label={t('doctors.detail.all')} onPress={() => router.navigate('/doctors')} />
       </GlassSurface>
       {services.items.length > 0 && <SectionHeader title={t('doctors.services')} />}
       {services.items.map((service) => <ServiceCard key={service.id} service={service} />)}

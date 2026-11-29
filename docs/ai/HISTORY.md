@@ -32,3 +32,4 @@
 - 2026-11-29: Two-row mobile header and website-style catalog lists.
 - 2026-11-29: Website-style mobile detail screens.
 - 2026-11-29: Website-style service filters on mobile.
+- 2026-11-29: Android device pass over the website-style screens.

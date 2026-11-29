@@ -21,7 +21,7 @@ export function ArticleDetailScreen() {
   const byline = formatByline(item.author, item.createdAt, locale);
   return (
     <DetailPage title={t('detail.article')}>
-      <Button label={t('articles.all')} onPress={() => router.navigate('/articles')} />
+      <Button secondary label={t('articles.all')} onPress={() => router.navigate('/articles')} />
       <PageHero eyebrow={label(item.category) ?? t('articles.journal')} title={item.title} intro={t('articles.journal')} />
       <Photo uri={item.image} name={item.title} variant="hero" />
       <Body muted>{[byline, item.likes === null ? null : `${item.likes} ${t('articles.likes')}`].filter(Boolean).join(' · ')}</Body>

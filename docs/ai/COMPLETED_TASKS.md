@@ -30,3 +30,4 @@
 - 2026-11-29: Added the My page header button and rebuilt the Services, Doctors and Articles lists after the website; not yet seen on a device.
 - 2026-11-29: Rebuilt doctor, service and article details after the website; not yet seen on a device.
 - 2026-11-29: Added service ordering and price-range filters to the mobile Services screen; not yet seen on a device.
+- 2026-11-29: Checked the new mobile screens on Android and fixed secondary button and bar styling.

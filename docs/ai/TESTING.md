@@ -209,3 +209,9 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 - Node 22.20.0: typecheck, `test:mobile:catalog` (ordering and price-range cases), `test:mobile:localization` (257 keys), `test:mobile:a11y` and Android/iOS Metro exports passed.
 - A live anonymous `getServices` with `serviceRank` ordering and `priceRange` 0–50000 returned 5 services at or below 50,000.
 - No device was attached; the filter panel was not seen on a phone.
+
+## 2026-11-29 device pass over the new screens
+
+- Android 13 Samsung SM-A516N, Expo Go, wireless adb, live API, dark mode: two-row header, Services list, filter panel with a 50,000 maximum price, Doctors list, doctor detail, Articles list, article detail, About, Visit guide, Appointments, and KR/UZ labels on Services and the navbar.
+- Fixed: secondary actions looked like primary buttons, and scrolled text showed through the header and navbar. Both fixes were checked on Services; typecheck and the three mobile tests passed. Metro exports were not rerun after these style changes.
+- Not checked: light mode on the new screens, My page link, footer links, sending an assistant question, Live chat link, header search, carousel gestures, screen reader, large text, Reduce Motion, iOS, standalone build.

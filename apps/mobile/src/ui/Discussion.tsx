@@ -11,7 +11,7 @@ export function Discussion({ path }: { path: string }) {
   return (
     <GlassSurface style={styles.card}>
       <Badge>{t('comments.kicker')}</Badge>
-      <Button hint={t('services.bookHint')} label={t('discussion.open')} onPress={() => openWebsite(path)} />
+      <Button secondary hint={t('services.bookHint')} label={t('discussion.open')} onPress={() => openWebsite(path)} />
     </GlassSurface>
   );
 }
