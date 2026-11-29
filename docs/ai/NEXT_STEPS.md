@@ -18,8 +18,8 @@ Next candidate: the AI assistant screen, since `askHospitalAssistant` is anonymo
 
 ## Resume here — 2026-11-29
 
-1. Device check of the two-row header, My page link, the new catalog lists and detail screens, then the items listed as not checked under "glass redesign" in `TESTING.md`. Check iOS.
-2. Not in the app: price range and sort filters, comment lists, follow and likes, promo offers, advertisement rails, footer social links.
+1. Device check of the two-row header, My page link, the new catalog lists, detail screens and service filters, then the items listed as not checked under "glass redesign" in `TESTING.md`. Check iOS.
+2. Not in the app: comment lists, follow and likes, promo offers, advertisement rails, footer social links.
 3. Native login: the backend session reports the route is deployed but disabled. Server secrets, proxy/TLS check and enabling the flag need the user's approval; then connect SecureStore login per `NATIVE_SESSION_DESIGN.md`. Refresh calls must be serialized, a 400 on refresh also means "sign in again", and successful logins count toward the 5 per 15 minutes limit.
 4. After login, one slice at a time per `ROADMAP.md` step 5: profile (My page), bookings, payments, reports and messages. Each needs its GraphQL ownership checked first.
 5. `yarn.lock` was not updated for `expo-blur` and `expo-linear-gradient`; the repository installs with `package-lock.json`.

@@ -45,6 +45,15 @@ async function main() {
   assert.deepEqual(model.buildInquiry('articles', 2, { category: 'bad value', text: '  ' }), { page: 2, limit: 10, search: {} });
   assert.throws(() => model.buildInquiry('services', 1, { doctorId: 'nope' }));
 
+  // Ordering and price range follow the website; bad ranges are dropped.
+  const priced = model.buildInquiry('services', 1, { order: 'low', minPrice: '100', maxPrice: '' });
+  assert.deepEqual([priced.sort, priced.direction, priced.search.priceRange], ['servicePrice', 'ASC', { start: 100, end: 1e9 }]);
+  for (const [min, max] of [['5', '1'], ['-1', ''], ['abc', ''], ['', '2000000000']]) {
+    assert.equal(model.validPriceRange(min, max), false);
+    assert.equal(model.buildInquiry('services', 1, { minPrice: min, maxPrice: max }).search.priceRange, undefined);
+  }
+  assert.equal(model.buildInquiry('doctors', 1, { order: 'low', minPrice: '1' }).sort, undefined);
+
   assert.deepEqual(model.uniqueValues(['A', null, 'A', 'B']), ['A', 'B']);
   assert.equal(model.topDiscount([{ discountPercent: 0 }]), null);
   assert.equal(model.topDiscount([{ discountPercent: 5 }, { discountPercent: 9 }]).discountPercent, 9);

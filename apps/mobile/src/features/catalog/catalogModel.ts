@@ -50,7 +50,26 @@ export const PAGE_SIZE = 10;
 export const RELATED_SIZE = 4;
 const SEARCH_MAX = 50;
 
+// Same ordering choices as the website's service page.
+export const SERVICE_ORDERS = {
+  recommended: ['serviceRank', 'DESC'],
+  newest: ['createdAt', 'DESC'],
+  low: ['servicePrice', 'ASC'],
+  high: ['servicePrice', 'DESC'],
+  popular: ['serviceViews', 'DESC'],
+} as const;
+
+const PRICE_MAX = 1e9;
+
+export function validPriceRange(min = '', max = ''): boolean {
+  const valid = (value: string) => value.trim() === '' || (/^\d+(\.\d{1,2})?$/.test(value.trim()) && Number(value) <= PRICE_MAX);
+  return valid(min) && valid(max) && (!max.trim() || Number(max) >= Number(min));
+}
+
 export interface CatalogFilter {
+  order?: string;
+  minPrice?: string;
+  maxPrice?: string;
   text?: string;
   category?: string;
   discountedOnly?: boolean;
@@ -72,6 +91,14 @@ export function buildInquiry(kind: 'services' | 'doctors' | 'articles', page: nu
   if (category && kind === 'doctors') input.docSpecialty = category;
   if (filter.discountedOnly && kind === 'services') search.discountedOnly = true;
   if (filter.doctorId && kind === 'services') search.memberId = parseId(filter.doctorId);
+  if (kind === 'services') {
+    const order = SERVICE_ORDERS[filter.order as keyof typeof SERVICE_ORDERS];
+    if (order) Object.assign(input, { sort: order[0], direction: order[1] });
+    const { minPrice = '', maxPrice = '' } = filter;
+    if ((minPrice || maxPrice) && validPriceRange(minPrice, maxPrice)) {
+      search.priceRange = { start: Number(minPrice), end: maxPrice ? Number(maxPrice) : PRICE_MAX };
+    }
+  }
   if (filter.sort) Object.assign(input, { sort: filter.sort, direction: 'DESC' });
   return { ...input, search };
 }

@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { spacing } from '@mnhospital/design-tokens';
 import { Chips, IconButton, SearchBar } from '../../ui/components';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
+import { PriceSort } from './PriceSort';
 import { useCategoryOptions } from './useCategoryOptions';
 import type { useListFilter } from './useListFilter';
 
@@ -26,6 +27,7 @@ export function FilterHeader({ kind, state, placeholder }: {
         )}
       </View>
       <Chips options={options} selected={state.category} onSelect={state.setCategory} />
+      {kind === 'services' && <PriceSort state={state} />}
     </View>
   );
 }

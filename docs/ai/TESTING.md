@@ -203,3 +203,9 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 
 - Node 22.20.0: typecheck, `test:mobile:catalog`, `test:mobile:localization`, `test:mobile:a11y` and Metro exports passed (iOS export before the final copy-key fix).
 - A live anonymous `getDoctors` query returned the added doctor fields. No device was attached, so the doctor, service and article detail layouts were not seen on a phone.
+
+## 2026-11-29 service ordering and price range
+
+- Node 22.20.0: typecheck, `test:mobile:catalog` (ordering and price-range cases), `test:mobile:localization` (257 keys), `test:mobile:a11y` and Android/iOS Metro exports passed.
+- A live anonymous `getServices` with `serviceRank` ordering and `priceRange` 0–50000 returned 5 services at or below 50,000.
+- No device was attached; the filter panel was not seen on a phone.

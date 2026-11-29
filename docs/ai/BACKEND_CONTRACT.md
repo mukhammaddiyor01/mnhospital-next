@@ -47,3 +47,4 @@ Added anonymous fields `serviceLikes`, `serviceViews`, `articleLikes`, and list 
 
 2026-11-29: doctor queries also select the anonymous `docLikes` and `docViews` fields shown on the website's doctor cards.
 Doctor queries also select `docPatients`, `docPoints`, `docFollowers` and `docFollowings`, shown on the doctor detail like the website. Comments, likes, follow and messages stay on the website.
+The services list also sends `sort`/`direction` (`serviceRank`, `createdAt`, `servicePrice`, `serviceViews`) and `search.priceRange` as the website does. Mobile only validates the entered range; the server filters and orders.
