@@ -1,5 +1,10 @@
-import { useLocalSearchParams } from 'expo-router';
-import { Badge, Body, DetailPage, Photo, StateView, Title } from '../../ui/components';
+import { router, useLocalSearchParams } from 'expo-router';
+import { StyleSheet } from 'react-native';
+import { spacing } from '@mnhospital/design-tokens';
+import { Body, Button, DetailPage, Photo, StateView } from '../../ui/components';
+import { Discussion } from '../../ui/Discussion';
+import { GlassSurface } from '../../ui/glass';
+import { PageHero } from '../../ui/PageHero';
 import { formatByline } from '../catalog/catalogModel';
 import { useCatalogItem } from '../catalog/useCatalog';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
@@ -16,11 +21,16 @@ export function ArticleDetailScreen() {
   const byline = formatByline(item.author, item.createdAt, locale);
   return (
     <DetailPage title={t('detail.article')}>
+      <Button label={t('articles.all')} onPress={() => router.navigate('/articles')} />
+      <PageHero eyebrow={label(item.category) ?? t('articles.journal')} title={item.title} intro={t('articles.journal')} />
       <Photo uri={item.image} name={item.title} variant="hero" />
-      {item.category && <Badge>{label(item.category)}</Badge>}
-      <Title>{item.title}</Title>
-      {byline ? <Body muted>{byline}</Body> : null}
-      {item.paragraphs.map((paragraph, index) => <Body key={index}>{paragraph}</Body>)}
+      <Body muted>{[byline, item.likes === null ? null : `${item.likes} ${t('articles.likes')}`].filter(Boolean).join(' · ')}</Body>
+      <GlassSurface style={styles.copy}>
+        {item.paragraphs.map((paragraph, index) => <Body key={index}>{paragraph}</Body>)}
+      </GlassSurface>
+      <Discussion path={`/article/${item.id}`} />
     </DetailPage>
   );
 }
+
+const styles = StyleSheet.create({ copy: { padding: spacing.md, gap: spacing.md } });

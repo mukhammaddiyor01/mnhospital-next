@@ -4,6 +4,8 @@ import { spacing, type } from '@mnhospital/design-tokens';
 import {
   Badge, Body, Button, Card, CardText, Chips, DetailPage, Photo, SectionHeader, StateView, Title,
 } from '../../ui/components';
+import { Discussion } from '../../ui/Discussion';
+import { GlassSurface } from '../../ui/glass';
 import { useTheme } from '../../ui/theme';
 import { formatPrice } from '../catalog/catalogModel';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
@@ -50,6 +52,13 @@ export function ServiceDetailScreen() {
           <CardText title={doctor.name} lines={[label(doctor.specialty)]} />
         </Card>
       )}
+      <GlassSurface style={styles.aside}>
+        <Badge>{t('serviceDetail.asideKicker')}</Badge>
+        <Title>{t('serviceDetail.asideTitle')}</Title>
+        <Body>{t('serviceDetail.asideIntro')}</Body>
+        <Button label={t('footer.findDoctor')} onPress={() => router.navigate('/doctors')} />
+      </GlassSurface>
+      <Discussion path={`/service/${item.id}`} />
       {related.length > 0 && <SectionHeader title={t('detail.related')} />}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.related}>
         {related.map((service) => (
@@ -68,6 +77,7 @@ export function ServiceDetailScreen() {
 }
 
 const styles = StyleSheet.create({
+  aside: { padding: spacing.md, gap: spacing.sm },
   heading: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
   name: { flex: 1 },
   price: { fontSize: type.heading, fontWeight: '700' },

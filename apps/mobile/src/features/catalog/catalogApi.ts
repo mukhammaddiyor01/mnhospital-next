@@ -23,7 +23,7 @@ export type CatalogKind = keyof Catalog;
 
 const SERVICE_FIELDS = `_id serviceTitle serviceDesc serviceType servicePrice serviceDiscountPercent
   serviceDuration serviceImages serviceLikes serviceViews memberData { _id docFullName docSpecialty }`;
-const DOCTOR_FIELDS = '_id docFullName docNick docSpecialty docExperience docDesc docAddress docImage docLikes docViews';
+const DOCTOR_FIELDS = '_id docFullName docNick docSpecialty docExperience docDesc docAddress docImage docLikes docViews docPatients docPoints docFollowers docFollowings';
 const ARTICLE_FIELDS = `_id articleTitle articleCategory articleContent articleImage articleLikes createdAt
   memberData { docFullName }`;
 

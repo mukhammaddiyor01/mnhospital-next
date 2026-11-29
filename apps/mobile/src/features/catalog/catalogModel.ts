@@ -22,6 +22,10 @@ export interface Doctor {
   image: string | null;
   likes: number | null;
   views: number | null;
+  patients: number | null;
+  rating: number | null;
+  followers: number | null;
+  followings: number | null;
 }
 
 export interface Article {
@@ -133,6 +137,10 @@ export function parseDoctor(value: unknown): Doctor {
     image: text(item.docImage),
     likes: count(item.docLikes),
     views: count(item.docViews),
+    patients: count(item.docPatients),
+    rating: count(item.docPoints),
+    followers: count(item.docFollowers),
+    followings: count(item.docFollowings),
   };
 }
 

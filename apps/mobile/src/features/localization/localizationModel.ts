@@ -22,6 +22,7 @@ const messages = {
   'nav.myPage': ['My page', '마이페이지', 'Shaxsiy kabinet'],
   'doctors.views': ['Views', '조회', 'Ko‘rishlar'],
   'doctors.likes': ['Likes', '좋아요', 'Yoqtirishlar'],
+  'discussion.open': ['Read and comment on the website', '웹사이트에서 댓글 보기', 'Izohlarni saytda ko‘rish'],
   'chat.live': ['Live chat', '실시간 채팅', 'Jonli chat'],
   'stats.clinicTime': ['Clinic time', '병원 시간', 'Klinika vaqti'],
   'offers.title': ['Discounted services', '할인 서비스', 'Chegirmali xizmatlar'],

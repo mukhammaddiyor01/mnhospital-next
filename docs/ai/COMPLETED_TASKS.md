@@ -28,3 +28,4 @@
 - 2026-11-28: Redesigned the mobile catalog after the user's reference with MN Hospital colors, added search, filters, related and doctor services, and a light/dark switch; checked on Android.
 - 2026-11-28: Rebuilt the mobile app after the website's mobile view with a glass design: header, six-tab navbar, Home sections and carousels, footer, AI assistant, Live chat link, Appointments, Contact, About and Visit guide. Partly checked on Android; see `TESTING.md`.
 - 2026-11-29: Added the My page header button and rebuilt the Services, Doctors and Articles lists after the website; not yet seen on a device.
+- 2026-11-29: Rebuilt doctor, service and article details after the website; not yet seen on a device.
