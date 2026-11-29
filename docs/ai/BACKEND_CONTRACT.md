@@ -48,3 +48,14 @@ Added anonymous fields `serviceLikes`, `serviceViews`, `articleLikes`, and list 
 2026-11-29: doctor queries also select the anonymous `docLikes` and `docViews` fields shown on the website's doctor cards.
 Doctor queries also select `docPatients`, `docPoints`, `docFollowers` and `docFollowings`, shown on the doctor detail like the website. Comments, likes, follow and messages stay on the website.
 The services list also sends `sort`/`direction` (`serviceRank`, `createdAt`, `servicePrice`, `serviceViews`) and `search.priceRange` as the website does. Mobile only validates the entered range; the server filters and orders.
+
+## Mobile patient session and My page — 2026-11-29
+
+| Operation | Arguments | Role / owner source | Server-owned decisions | Error cases |
+| --- | --- | --- | --- | --- |
+| `POST /backend/mobile/session/login` | `memberNick` (3–30), `memberPassword` (5–32) | Server verifies credentials and patient role | Tokens, expiry, patient ID, rate limit | 400/401 rejected, 429 limit, 404 flag off, 403 transport |
+| `POST .../refresh`, `.../logout` | `refreshToken`, `previousAccessToken` | Server session record | Rotation, replay revocation | 400/401 sign in again |
+| `getMyMemberProfile` | none | Bearer access token | Identity | GraphQL error `code: UNAUTHENTICATED` |
+| `getMyAppointments` | `input: { page: 1, limit: 10 }` | Bearer access token; no patient ID sent | Ownership, list, total | Same |
+
+Success status is 201. Requests send no cookies or `Origin`. Source: backend `native-patient-session.controller.ts`, `auth.guard.ts`, `appointment.resolver.ts` on local `develop`. The live login route returned 404 on 2026-11-29 (flag off).

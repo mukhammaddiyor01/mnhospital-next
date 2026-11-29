@@ -215,3 +215,10 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 - Android 13 Samsung SM-A516N, Expo Go, wireless adb, live API, dark mode: two-row header, Services list, filter panel with a 50,000 maximum price, Doctors list, doctor detail, Articles list, article detail, About, Visit guide, Appointments, and KR/UZ labels on Services and the navbar.
 - Fixed: secondary actions looked like primary buttons, and scrolled text showed through the header and navbar. Both fixes were checked on Services; typecheck and the three mobile tests passed. Metro exports were not rerun after these style changes.
 - Not checked: light mode on the new screens, My page link, footer links, sending an assistant question, Live chat link, header search, carousel gestures, screen reader, large text, Reduce Motion, iOS, standalone build.
+
+## 2026-11-29 native patient sign-in and My page
+
+- Node 22.20.0: typecheck, `test:mobile:session` (new: status mapping, shared refresh, rejected vs temporary failure, storage failure, late refresh after logout, account parsing), `test:mobile:catalog`, `test:mobile:localization` (268 keys), `test:mobile:a11y` and Android/iOS Metro exports passed (exports before the final error-code fix).
+- Android SM-A516N, Expo Go: the signed-out My page opened.
+- Live: login route 404 (disabled); an invalid bearer token returned `code: UNAUTHENTICATED`.
+- Not checked: any real sign-in, SecureStore on a device, restart restore, refresh, sign-out, account and appointment display, iOS, reinstall behavior.

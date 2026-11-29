@@ -33,3 +33,4 @@
 - 2026-11-29: Website-style mobile detail screens.
 - 2026-11-29: Website-style service filters on mobile.
 - 2026-11-29: Android device pass over the website-style screens.
+- 2026-11-29: Mobile patient sign-in wired ahead of server enablement.

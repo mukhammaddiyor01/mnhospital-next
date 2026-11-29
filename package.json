@@ -12,6 +12,7 @@
 		"test:mobile:a11y": "node scripts/verify-mobile-accessibility.cjs",
 		"test:mobile:localization": "node scripts/verify-mobile-localization.cjs",
 		"test:mobile:catalog": "node scripts/verify-mobile-catalog.cjs",
+		"test:mobile:session": "node scripts/verify-mobile-session.cjs",
 		"dev": "npm run dev --workspace @mnhospital/web",
 		"build": "npm run build --workspace @mnhospital/web",
 		"start": "npm run start --workspace @mnhospital/web",

@@ -20,6 +20,6 @@ Next candidate: the AI assistant screen, since `askHospitalAssistant` is anonymo
 
 1. Check what the last device pass left open (see `TESTING.md`, "device pass over the new screens"), then iOS and a standalone build.
 2. Not in the app: comment lists, follow and likes, promo offers, advertisement rails, footer social links.
-3. Native login: the backend session reports the route is deployed but disabled. Server secrets, proxy/TLS check and enabling the flag need the user's approval; then connect SecureStore login per `NATIVE_SESSION_DESIGN.md`. Refresh calls must be serialized, a 400 on refresh also means "sign in again", and successful logins count toward the 5 per 15 minutes limit.
-4. After login, one slice at a time per `ROADMAP.md` step 5: profile (My page), bookings, payments, reports and messages. Each needs its GraphQL ownership checked first.
+3. Native login is wired in the app but the server route is disabled. The user must push and deploy backend `develop`, create a test patient, set `NATIVE_PATIENT_SESSION_ENABLED=true` and run the backend repository's `check-native-session.py` (see its `NATIVE_LOGIN_ENABLE_PLAN.md`). Then test sign-in, restart, refresh, sign-out and the My page on a device and record it. Do not release before that.
+4. After login, one slice at a time per `ROADMAP.md` step 5: bookings (profile and the appointment list are read-only in the app now), payments, reports and messages. Each needs its GraphQL ownership checked first.
 5. `yarn.lock` was not updated for `expo-blur` and `expo-linear-gradient`; the repository installs with `package-lock.json`.

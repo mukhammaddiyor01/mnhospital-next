@@ -31,3 +31,4 @@
 - 2026-11-29: Rebuilt doctor, service and article details after the website; not yet seen on a device.
 - 2026-11-29: Added service ordering and price-range filters to the mobile Services screen; not yet seen on a device.
 - 2026-11-29: Checked the new mobile screens on Android and fixed secondary button and bar styling.
+- 2026-11-29: Added native patient sign-in, secure session handling and a read-only My page; the server route is still disabled.

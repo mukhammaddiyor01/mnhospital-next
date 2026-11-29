@@ -1,0 +1,88 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const ts = require('typescript');
+
+const folder = path.resolve(__dirname, '../apps/mobile/src/features/auth');
+const load = (name, requireDependency) => {
+  const source = fs.readFileSync(path.join(folder, `${name}.ts`), 'utf8');
+  const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+  const exports = {};
+  new Function('exports', 'require', output)(exports, requireDependency);
+  return exports;
+};
+const model = load('sessionModel');
+const { createSessionController } = load('sessionController', () => model);
+const { parseAccount } = load('accountApi', (name) => (name.includes('sessionModel') ? model : {}));
+
+const make = (n, expires = 0) => ({ patientId: 'p', accessToken: `a${n}`, refreshToken: `r${n}`, accessExpiresAt: new Date(expires).toISOString() });
+const fail = (reason) => async () => { throw new model.SessionError(reason); };
+
+function setup(overrides = {}, stored = null) {
+  const state = { stored, owner: null, refreshes: 0 };
+  const api = {
+    login: async () => make(1),
+    refresh: async () => { state.refreshes += 1; return make(2, 10 * 60_000); },
+    logout: async () => {},
+    ...overrides.api,
+  };
+  const storage = {
+    read: async () => state.stored,
+    write: async (value) => { state.stored = value; },
+    clear: async () => { state.stored = null; },
+    ...overrides.storage,
+  };
+  return { state, controller: createSessionController(api, storage, (id) => { state.owner = id; }, () => 0) };
+}
+
+async function main() {
+  // Responses and status mapping
+  assert.equal(model.parseSession(make(1)).patientId, 'p');
+  for (const bad of [null, {}, { ...make(1), accessExpiresAt: 'x' }]) assert.throws(() => model.parseSession(bad));
+  assert.deepEqual([400, 401, 403, 404, 429, 500].map(model.failureFor),
+    ['rejected', 'rejected', 'unavailable', 'disabled', 'throttled', 'unavailable']);
+
+  // Concurrent callers share one rotation and the new pair is stored
+  let run = setup();
+  await run.controller.login('nick', 'secret');
+  assert.equal(run.state.owner, 'p');
+  assert.deepEqual(await Promise.all([run.controller.accessToken(), run.controller.accessToken()]), ['a2', 'a2']);
+  assert.equal(run.state.refreshes, 1);
+  assert.equal(run.state.stored.refreshToken, 'r2');
+
+  // Rejected clears the session; a temporary failure keeps it
+  run = setup({ api: { refresh: fail('rejected') } }, make(1));
+  await assert.rejects(run.controller.restore());
+  assert.equal(run.state.stored, null);
+  run = setup({ api: { refresh: fail('unavailable') } }, make(1));
+  await assert.rejects(run.controller.restore());
+  assert.equal(run.state.stored.refreshToken, 'r1');
+  assert.equal(run.state.owner, null);
+
+  // A credential that cannot be saved is not used
+  run = setup({ storage: { write: async () => { throw new Error('full'); } } });
+  await assert.rejects(run.controller.login('nick', 'secret'));
+  assert.equal(run.state.owner, null);
+  await assert.rejects(run.controller.accessToken());
+
+  // A refresh that finishes after logout is ignored; logout works offline
+  let release;
+  run = setup({ api: { refresh: () => new Promise((resolve) => { release = resolve; }), logout: fail('unavailable') } });
+  await run.controller.login('nick', 'secret');
+  const late = run.controller.accessToken();
+  await run.controller.logout();
+  release(make(9, 10 * 60_000));
+  await assert.rejects(late);
+  assert.equal(run.state.stored, null);
+  assert.equal(run.state.owner, null);
+
+  // Account response
+  const data = { getMyMemberProfile: { memberNick: 'n' }, getMyAppointments: { list: [], metaCounter: [] } };
+  assert.equal(parseAccount({ data }).name, 'n');
+  assert.throws(() => parseAccount({ errors: [{ code: 'UNAUTHENTICATED' }], data: null }), { reason: 'rejected' });
+  assert.throws(() => parseAccount({ data: null, errors: [{}] }), { reason: 'unavailable' });
+
+  console.log('MOBILE_SESSION_VERIFIED');
+}
+
+main().catch((error) => { console.error(error); process.exitCode = 1; });

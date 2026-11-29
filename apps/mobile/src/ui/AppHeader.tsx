@@ -6,7 +6,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, spacing, type } from '@mnhospital/design-tokens';
 import { languageOptions } from '../features/localization/localizationModel';
 import { useMobileLocalization } from '../features/localization/MobileLocalizationProvider';
-import { openWebsite } from './Footer';
 import { GlassSurface } from './glass';
 import { useTheme, useThemeMode } from './theme';
 
@@ -40,12 +39,10 @@ export function AppHeader() {
           >
             <Text maxFontSizeMultiplier={1.3} style={[styles.language, { color: theme.navy }]}>{languageOptions[index].short}</Text>
           </Pressable>
-          {/* The account area stays on the website until native sessions are enabled. */}
           <Pressable
-            accessibilityHint={t('services.bookHint')}
             accessibilityLabel={t('nav.myPage')}
             accessibilityRole="link"
-            onPress={() => openWebsite('/mypage')}
+            onPress={() => router.navigate('/my-page')}
             style={styles.button}
           >
             <Ionicons color={theme.primary} name="person-circle-outline" size={26} />

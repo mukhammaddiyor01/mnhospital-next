@@ -29,3 +29,4 @@
 - 2026-11-28: Call the anonymous `askHospitalAssistant` mutation without storing or logging the conversation. Live chat and booking open the website until native sessions are enabled.
 - 2026-11-29: The header has two rows like the website (user choice), with a My page button that opens the website's `/mypage` until native login exists.
 - 2026-11-29: Catalog lists are one column with the website's opening block. Search and category chips stay; ordering and price range were added later the same day.
+- 2026-11-29: Wire patient sign-in and a read-only My page before the server flag is enabled, at the user's request. One controller owns the session, serializes refresh and persists before use; SecureStore holds only credentials and account data stays in screen state. Not for release until the `NATIVE_SESSION_DESIGN.md` device checks pass.
