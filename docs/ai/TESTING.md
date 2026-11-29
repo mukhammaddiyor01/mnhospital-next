@@ -222,3 +222,9 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 - Android SM-A516N, Expo Go: the signed-out My page opened.
 - Live: login route 404 (disabled); an invalid bearer token returned `code: UNAUTHENTICATED`.
 - Not checked: any real sign-in, SecureStore on a device, restart restore, refresh, sign-out, account and appointment display, iOS, reinstall behavior.
+
+## 2026-11-29 live native sign-in
+
+- Backend side, reported by the backend session: the route is enabled and the user ran `check-native-session.py` with 9/9 OK (login, refresh, replay revocation, logout). Rate-limit/IP from two networks and the server log check are still open.
+- Android SM-A516N, Expo Go, test patient account: the user signed in; after a force stop and reopen the My page showed the profile with an empty appointment list; Sign out returned to Sign in and stayed signed out after another restart.
+- Not checked: refresh after the 15-minute access expiry, 15-minute idle expiry, a non-empty appointment list, account switch, offline sign-out, blocked account, reinstall, iOS, standalone build.
