@@ -21,5 +21,5 @@ Next candidate: the AI assistant screen, since `askHospitalAssistant` is anonymo
 1. Check what the last device pass left open (see `TESTING.md`, "device pass over the new screens"), then iOS and a standalone build.
 2. Not in the app: comment lists, follow and likes, promo offers, advertisement rails, footer social links.
 3. Native patient sign-in works on Android with a test account (see `TESTING.md`, "live native sign-in"). Before release: the backend rate-limit/IP and log checks, expiry and refresh, account switch, offline sign-out, blocked account, reinstall and iOS.
-4. After login, one slice at a time per `ROADMAP.md` step 5: bookings (profile and the appointment list are read-only in the app now), payments, reports and messages. Each needs its GraphQL ownership checked first.
+4. Run the booking flow on a device with a test patient (see `TESTING.md`, "mobile booking"). Then payment choice, cancellation, reports and messages, each with its ownership checked first.
 5. `yarn.lock` was not updated for `expo-blur` and `expo-linear-gradient`; the repository installs with `package-lock.json`.

@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, TextInput } from 'react-native';
 import { radius, spacing, type } from '@mnhospital/design-tokens';
 import { Badge, Body, Button, SectionHeader, Title } from '../../ui/components';
@@ -6,6 +7,9 @@ import { openWebsite } from '../../ui/Footer';
 import { GlassSurface } from '../../ui/glass';
 import { Page } from '../../ui/page';
 import { useTheme } from '../../ui/theme';
+import { fetchOrders } from '../booking/bookingApi';
+import type { Order } from '../booking/bookingModel';
+import { OrderCard } from '../booking/OrderCard';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
 import { fetchAccount, type Account } from './accountApi';
 import type { SessionFailure } from './sessionModel';
@@ -61,24 +65,30 @@ function AccountView() {
   const { t, locale } = useMobileLocalization();
   const { controller } = useSession();
   const [account, setAccount] = useState<Account | null>(null);
+  const [orders, setOrders] = useState<Order[]>([]);
   const [failed, setFailed] = useState(false);
 
   const load = useCallback((signal: AbortSignal) => {
     setFailed(false);
     controller.accessToken()
-      .then((token) => fetchAccount(token, signal))
-      .then((result) => { if (!signal.aborted) setAccount(result); })
+      .then((token) => Promise.all([fetchAccount(token, signal), fetchOrders(token, signal)]))
+      .then(([result, list]) => {
+        if (signal.aborted) return;
+        setAccount(result);
+        setOrders(list);
+      })
       .catch((cause: unknown) => {
         if (signal.aborted) return;
         if (failureOf(cause) === 'rejected') controller.expire();
         else setFailed(true);
       });
   }, [controller]);
-  useEffect(() => {
+  // Reload on every visit so a booking made a moment ago is listed.
+  useFocusEffect(useCallback(() => {
     const abort = new AbortController();
     load(abort.signal);
     return () => abort.abort();
-  }, [load]);
+  }, [load]));
 
   const retry = () => load(new AbortController().signal);
 
@@ -95,6 +105,8 @@ function AccountView() {
             {account.phone && <Body>{account.phone}</Body>}
             {account.mail && <Body>{account.mail}</Body>}
           </GlassSurface>
+          {orders.length > 0 && <SectionHeader title={t('booking.orders')} />}
+          {orders.map((order) => <OrderCard key={order.id} order={order} />)}
           <SectionHeader title={`${t('nav.appointments')} (${account.total})`} />
           {!account.appointments.length && <Body muted>{t('common.empty')}</Body>}
           {account.appointments.map((item) => (

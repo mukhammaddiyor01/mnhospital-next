@@ -3,7 +3,6 @@ import { StyleSheet, Text, View } from 'react-native';
 import { spacing, type } from '@mnhospital/design-tokens';
 import { Badge, Body, Button, DetailPage, Photo, SectionHeader, StateView, Title } from '../../ui/components';
 import { Discussion } from '../../ui/Discussion';
-import { openWebsite } from '../../ui/Footer';
 import { GlassSurface } from '../../ui/glass';
 import { PageHero } from '../../ui/PageHero';
 import { useTheme } from '../../ui/theme';
@@ -47,7 +46,7 @@ export function DoctorDetailScreen() {
             </View>
           ))}
         </View>
-        <Button hint={t('services.bookHint')} label={t('services.book')} onPress={() => openWebsite(`/appointment?doctor=${item.id}`)} />
+        <Button label={t('home.doctor.book')} onPress={() => router.navigate({ pathname: '/appointments', params: { doctor: item.id, service: '' } })} />
         <Button secondary label={t('doctors.detail.all')} onPress={() => router.navigate('/doctors')} />
       </GlassSurface>
       {services.items.length > 0 && <SectionHeader title={t('doctors.services')} />}

@@ -1,3 +1,3 @@
-import { AppointmentsScreen } from '../../src/features/info/InfoScreens';
+import { BookingScreen } from '../../src/features/booking/BookingScreen';
 
-export default AppointmentsScreen;
+export default BookingScreen;

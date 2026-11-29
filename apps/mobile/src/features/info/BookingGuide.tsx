@@ -1,8 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { spacing, type } from '@mnhospital/design-tokens';
 import { Button } from '../../ui/components';
-import { openWebsite } from '../../ui/Footer';
 import { GlassSurface } from '../../ui/glass';
 import { useTheme } from '../../ui/theme';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
@@ -37,7 +37,7 @@ export function BookingGuide() {
           {t('home.cta.title1')}{'\n'}{t('home.cta.title2')}
         </Text>
         <Text style={[styles.body, { color: theme.text }]}>{t('home.cta.intro')}</Text>
-        <Button hint={t('services.bookHint')} label={t('home.cta.schedule')} onPress={() => openWebsite('/appointment')} />
+        <Button label={t('home.cta.schedule')} onPress={() => router.navigate('/appointments')} />
       </GlassSurface>
     </>
   );

@@ -13,7 +13,7 @@ import { useServiceDetailViewModel } from './useServiceDetailViewModel';
 
 export function ServiceDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { item, error, retry, related, tab, setTab, openWebsite } = useServiceDetailViewModel(id);
+  const { item, error, retry, related, tab, setTab } = useServiceDetailViewModel(id);
   const { t, label } = useMobileLocalization();
   const theme = useTheme();
 
@@ -24,7 +24,7 @@ export function ServiceDetailScreen() {
   const { doctor } = item;
   return (
     <DetailPage
-      footer={openWebsite && <Button hint={t('services.bookHint')} label={t('services.book')} onPress={openWebsite} />}
+      footer={<Button label={t('nav.book')} onPress={() => router.navigate({ pathname: '/appointments', params: { service: item.id, doctor: '' } })} />}
       title={t('detail.service')}
     >
       <Photo uri={item.image} name={item.title} variant="hero" />

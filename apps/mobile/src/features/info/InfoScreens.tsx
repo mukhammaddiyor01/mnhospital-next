@@ -8,7 +8,6 @@ import { Page } from '../../ui/page';
 import { useTheme } from '../../ui/theme';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
 import type { MobileCopyKey } from '../localization/localizationModel';
-import { BookingGuide } from './BookingGuide';
 
 function Block({ title, body }: { title: string; body?: string }) {
   const theme = useTheme();
@@ -89,10 +88,6 @@ export function VisitGuideScreen() {
       <Button hint={t('services.bookHint')} label={t('visit.book')} onPress={() => openWebsite('/appointment')} />
     </Page>
   );
-}
-
-export function AppointmentsScreen() {
-  return <Page><BookingGuide /></Page>;
 }
 
 const styles = StyleSheet.create({

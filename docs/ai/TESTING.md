@@ -228,3 +228,9 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 - Backend side, reported by the backend session: the route is enabled and the user ran `check-native-session.py` with 9/9 OK (login, refresh, replay revocation, logout). Rate-limit/IP from two networks and the server log check are still open.
 - Android SM-A516N, Expo Go, test patient account: the user signed in; after a force stop and reopen the My page showed the profile with an empty appointment list; Sign out returned to Sign in and stayed signed out after another restart.
 - Not checked: refresh after the 15-minute access expiry, 15-minute idle expiry, a non-empty appointment list, account switch, offline sign-out, blocked account, reinstall, iOS, standalone build.
+
+## 2026-11-29 mobile booking
+
+- Node 22.20.0: typecheck, `test:mobile:session` (adds booking month, parsing and request-key rules), `test:mobile:catalog`, `test:mobile:localization` (288 keys), `test:mobile:a11y`, Android and iOS Metro exports passed.
+- Android SM-A516N: the signed-out booking screen opened.
+- Not checked: service and time selection, availability responses, creating an order, retry with the same key, the order on My page, website payment link, KR/UZ layout. No order was created.

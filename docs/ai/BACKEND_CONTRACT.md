@@ -59,3 +59,13 @@ The services list also sends `sort`/`direction` (`serviceRank`, `createdAt`, `se
 | `getMyAppointments` | `input: { page: 1, limit: 10 }` | Bearer access token; no patient ID sent | Ownership, list, total | Same |
 
 Success status is 201. Requests send no cookies or `Origin`. Source: backend `native-patient-session.controller.ts`, `auth.guard.ts`, `appointment.resolver.ts` on local `develop`. The live login route returned 404 on 2026-11-29 (flag off).
+
+## Mobile booking — 2026-11-29
+
+| Operation | Arguments | Role / owner source | Server-owned decisions | Error cases |
+| --- | --- | --- | --- | --- |
+| `getAvailableDoctorDates` / `Slots` | `serviceId`, `doctorId`, `month` or `date` | Public query; sent with the patient token | Availability | Generic retry |
+| `createAppointmentBooking` | `serviceId`, `doctorId`, `requestedStartAt`, `patientNote?`, `idempotencyKey` (8–100) | PATIENT; patient from token | Slot check, price, total, order; a repeated key returns the same order | Unavailable slot, reused key for another visit |
+| `getMyBookingOrders` | `{ page: 1, limit: 10 }` | PATIENT; patient from token | Ownership, status, amount | Generic retry |
+
+A created order is `PENDING`; payment choice (`chooseBookingPayment`) is not in mobile and opens `/booking/{id}/payment` on the website. Source: backend `checkout.resolver.ts`, `checkout.service.ts` on `develop`.

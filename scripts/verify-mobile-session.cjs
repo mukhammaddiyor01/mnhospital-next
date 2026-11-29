@@ -13,7 +13,9 @@ const load = (name, requireDependency) => {
 };
 const model = load('sessionModel');
 const { createSessionController } = load('sessionController', () => model);
-const { parseAccount } = load('accountApi', (name) => (name.includes('sessionModel') ? model : {}));
+const query = load('authorizedQuery', (name) => (name.includes('sessionModel') ? model : {}));
+const { parseAccount } = load('accountApi', (name) => (name.includes('sessionModel') ? model : query));
+const booking = load('../booking/bookingModel', () => ({}));
 
 const make = (n, expires = 0) => ({ patientId: 'p', accessToken: `a${n}`, refreshToken: `r${n}`, accessExpiresAt: new Date(expires).toISOString() });
 const fail = (reason) => async () => { throw new model.SessionError(reason); };
@@ -81,6 +83,15 @@ async function main() {
   assert.equal(parseAccount({ data }).name, 'n');
   assert.throws(() => parseAccount({ errors: [{ code: 'UNAUTHENTICATED' }], data: null }), { reason: 'rejected' });
   assert.throws(() => parseAccount({ data: null, errors: [{}] }), { reason: 'unavailable' });
+
+  // Booking rules
+  assert.equal(booking.clinicMonth(Date.parse('2026-11-30T16:00:00Z')), '2026-12');
+  assert.deepEqual([booking.shiftMonth('2026-12', 1), booking.shiftMonth('2027-01', -1)], ['2027-01', '2026-12']);
+  assert.deepEqual(booking.parseDates({ dates: ['2026-12-01'] }), ['2026-12-01']);
+  assert.throws(() => booking.parseDates({ dates: ['soon'] }));
+  assert.throws(() => booking.parseSlots([{ startsAt: 'x' }]));
+  assert.throws(() => booking.parseOrder({ _id: 'a', orderCode: 'b', bookingOrderTotalAmount: '5' }));
+  assert.ok(booking.requestKey(Date.now(), () => 0).length >= 8 && booking.requestKey(Date.now()).length <= 100);
 
   console.log('MOBILE_SESSION_VERIFIED');
 }
