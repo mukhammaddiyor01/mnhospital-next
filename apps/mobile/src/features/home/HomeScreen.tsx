@@ -9,6 +9,7 @@ import { Page } from '../../ui/page';
 import { useTheme } from '../../ui/theme';
 import { BookingGuide } from '../info/BookingGuide';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
+import { Advertisements } from './Advertisements';
 import { HeroSlider } from './HeroSlider';
 import { ArticleSlide, DoctorSlide, OfferCard, ServiceSlide } from './HomeCards';
 import { PromoOffers } from './PromoOffers';
@@ -81,6 +82,7 @@ export function HomeScreen() {
       )}
       {state(articles)}
 
+      <Advertisements />
       <BookingGuide />
     </Page>
   );

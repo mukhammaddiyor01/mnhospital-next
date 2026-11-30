@@ -242,6 +242,30 @@ export function topDiscount(services: Service[]): Service | null {
     (best, item) => (item.discountPercent > (best?.discountPercent ?? 0) ? item : best), null);
 }
 
+export interface Advertisement {
+  id: string;
+  title: string;
+  body: string | null;
+  image: string | null;
+  link: string | null;
+}
+
+// Only active ads; a link is followed only when it is HTTPS.
+export function parseAdvertisements(value: unknown): Advertisement[] {
+  const list = record(value).list;
+  if (!Array.isArray(list) || list.length > PAGE_SIZE) throw invalid();
+  return list.map(record).filter((item) => (item.advertisementStatus ?? 'ACTIVE') === 'ACTIVE').map((item) => {
+    const link = text(item.advertisementLink);
+    return {
+      id: required(item._id),
+      title: required(item.advertisementTitle),
+      body: text(item.advertisementContent),
+      image: text(item.advertisementImage),
+      link: link?.startsWith('https://') ? link : null,
+    };
+  });
+}
+
 export interface PromoOffer {
   id: string;
   code: string;

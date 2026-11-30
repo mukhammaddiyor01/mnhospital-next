@@ -1,5 +1,6 @@
 import {
   buildInquiry,
+  parseAdvertisements,
   parseArticle,
   parseDoctor,
   parseId,
@@ -170,4 +171,14 @@ export async function fetchPromoOffers(signal: AbortSignal) {
     {},
     signal,
   ));
+}
+
+export async function fetchAdvertisements(signal: AbortSignal) {
+  const ads = parseAdvertisements(await publicQuery(
+    'getAdvertisements',
+    'query($input: AdvertisementsInquiry!) { getAdvertisements(input: $input) { list { _id advertisementStatus advertisementTitle advertisementContent advertisementImage advertisementLink } } }',
+    { input: { page: 1, limit: 8 } },
+    signal,
+  ));
+  return ads.map(withAssetUrl);
 }
