@@ -252,3 +252,4 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 - Node 22.20.0: typecheck, `test:mobile:session` (adds message order, sides, report parsing), the other three mobile tests (324 localization keys) and Android/iOS Metro exports passed.
 - Live schema validation of the three read queries with an invalid token; no mutation was sent.
 - Not run on a device: reports list, conversations, sending, read marking, polling, the doctor-page message button, account switch, screen reader.
+- Later on 2026-11-30, Android SM-A516N with the test patient: My page showed one pending order with a total lower than the earlier 252,000 KRW and one pending appointment (consistent with the user trying promo and payment choice; the steps were not observed). Medical reports opened with the empty state. Messages, sending and the doctor-page message button were not checked.
