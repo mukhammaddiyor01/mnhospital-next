@@ -79,3 +79,5 @@ A created order is `PENDING`; payment choice (`chooseBookingPayment`) is not in 
 | `applyBookingPromoCode` | `bookingOrderId`, `promoCode` or null | PATIENT; same | Eligibility, discount, total | Invalid or locked code |
 
 Eximbay card payment is not sent from mobile; it opens `/booking/{id}/payment` on the website. The app re-reads the checkout after every change. Source: backend `checkout.service.ts`, `promotion.resolver.ts` on `develop`; both read queries passed live schema validation with an invalid token.
+
+2026-11-30: `cancelBookingOrder(bookingOrderId)` — PATIENT; the server checks ownership and cancellability, cancels pending payments and releases reservations. `getPublicPromoOffers` — anonymous, at most three active homepage offers in the clinic currency.

@@ -14,7 +14,7 @@ import { useCheckout } from './useCheckout';
 function Summary({ orderId }: { orderId: string }) {
   const theme = useTheme();
   const { t, locale } = useMobileLocalization();
-  const { checkout, loadFailed, actionFailed, busy, refresh, confirmCash, setPromo } = useCheckout(orderId);
+  const { checkout, loadFailed, actionFailed, busy, refresh, confirmCash, cancel, setPromo } = useCheckout(orderId);
   const [code, setCode] = useState('');
 
   if (!checkout) {
@@ -34,6 +34,10 @@ function Summary({ orderId }: { orderId: string }) {
   const confirm = () => Alert.alert(t('checkout.cash'), `${t('booking.total')}: ${money(checkout.total)}`, [
     { text: t('common.close'), style: 'cancel' },
     { text: t('checkout.confirmCash'), onPress: () => { confirmCash(); } },
+  ]);
+  const confirmCancel = () => Alert.alert(t('checkout.cancel'), t('checkout.cancelHelp'), [
+    { text: t('common.close'), style: 'cancel' },
+    { text: t('checkout.cancel'), style: 'destructive', onPress: () => { cancel(); } },
   ]);
   const website = () => openWebsite(`/booking/${checkout.id}/payment`);
 
@@ -91,6 +95,7 @@ function Summary({ orderId }: { orderId: string }) {
         </GlassSurface>
       )}
       <Button secondary label={t('checkout.refresh')} onPress={refresh} />
+      {state.canCancel && !busy && <Button secondary label={t('checkout.cancel')} onPress={confirmCancel} />}
       <Button secondary label={t('nav.myPage')} onPress={() => router.navigate('/my-page')} />
     </>
   );

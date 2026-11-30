@@ -108,6 +108,8 @@ async function main() {
   assert.equal(view([pay('EXIMBAY', 'PENDING')]).canChoose, false);
   assert.equal(view([pay('EXIMBAY', 'FAILED')]).canChoose, true);
   assert.equal(view([], [], { bookingOrderStatus: 'CANCELLED' }).canChoose, false);
+  assert.equal(view().canCancel, true);
+  assert.equal(view([], [], { bookingOrderStatus: 'CANCELLED' }).canCancel, false);
   assert.throws(() => raw([], [], { bookingOrderTotalAmount: '10' }));
   assert.ok(checkout.validPromoCode('SALE_10') && !checkout.validPromoCode('no'));
 

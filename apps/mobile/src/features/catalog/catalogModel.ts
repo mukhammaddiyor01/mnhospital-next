@@ -242,6 +242,36 @@ export function topDiscount(services: Service[]): Service | null {
     (best, item) => (item.discountPercent > (best?.discountPercent ?? 0) ? item : best), null);
 }
 
+export interface PromoOffer {
+  id: string;
+  code: string;
+  type: 'PERCENT' | 'FIXED';
+  value: number;
+  currency: string;
+  minSubtotal: number;
+  selectedServicesOnly: boolean;
+  expiresAt: string | null;
+}
+
+export function parsePromoOffers(value: unknown): PromoOffer[] {
+  if (!Array.isArray(value) || value.length > PAGE_SIZE) throw invalid();
+  return value.map((entry) => {
+    const item = record(entry);
+    const amount = count(item.discountValue);
+    if (amount === null || (item.discountType !== 'PERCENT' && item.discountType !== 'FIXED')) throw invalid();
+    return {
+      id: required(item._id),
+      code: required(item.code),
+      type: item.discountType,
+      value: amount,
+      currency: required(item.currency),
+      minSubtotal: count(item.minSubtotal) ?? 0,
+      selectedServicesOnly: Array.isArray(item.serviceIds) && item.serviceIds.length > 0,
+      expiresAt: text(item.expiresAt),
+    };
+  });
+}
+
 export function formatPrice(price: number): string {
   return `${price.toLocaleString('en-US')} KRW`;
 }

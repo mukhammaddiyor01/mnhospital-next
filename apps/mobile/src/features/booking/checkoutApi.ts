@@ -21,6 +21,12 @@ export async function chooseCash(token: string, bookingOrderId: string): Promise
     { input: { bookingOrderId, paymentProvider: 'CASH' } });
 }
 
+export async function cancelOrder(token: string, bookingOrderId: string): Promise<void> {
+  await authorizedQuery(token,
+    'mutation($bookingOrderId: String!) { cancelBookingOrder(bookingOrderId: $bookingOrderId) { _id } }',
+    { bookingOrderId });
+}
+
 export async function applyPromo(token: string, bookingOrderId: string, promoCode: string | null): Promise<void> {
   await authorizedQuery(token,
     'mutation($input: BookingPromoInput!) { applyBookingPromoCode(input: $input) { _id } }',

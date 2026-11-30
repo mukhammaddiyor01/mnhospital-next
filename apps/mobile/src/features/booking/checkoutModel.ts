@@ -65,6 +65,8 @@ export function checkoutState(checkout: Checkout, now: number) {
     active,
     pendingOnline,
     canChoose: !closed && !booked && !pendingOnline,
+    // The server makes the final decision on whether an open order may be cancelled.
+    canCancel: checkout.status === 'PENDING' || checkout.status === 'CONFIRMED',
     canPromo: checkout.pricingVersion === 1 && !checkout.priceLocked && checkout.status === 'PENDING' && !checkout.payments.length,
   };
 }

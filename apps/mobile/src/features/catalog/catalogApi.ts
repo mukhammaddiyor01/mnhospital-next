@@ -4,6 +4,7 @@ import {
   parseDoctor,
   parseId,
   parsePage,
+  parsePromoOffers,
   parseService,
   RELATED_SIZE,
   resolveAssetUrl,
@@ -160,4 +161,13 @@ export async function fetchRelatedServices(id: unknown, signal: AbortSignal): Pr
     signal,
   );
   return parsePage(result, specs.services.parse, RELATED_SIZE).items;
+}
+
+export async function fetchPromoOffers(signal: AbortSignal) {
+  return parsePromoOffers(await publicQuery(
+    'getPublicPromoOffers',
+    'query { getPublicPromoOffers { _id code discountType discountValue currency minSubtotal serviceIds expiresAt } }',
+    {},
+    signal,
+  ));
 }

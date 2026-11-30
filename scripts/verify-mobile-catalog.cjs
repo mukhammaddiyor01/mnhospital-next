@@ -54,6 +54,12 @@ async function main() {
   }
   assert.equal(model.buildInquiry('doctors', 1, { order: 'low', minPrice: '1' }).sort, undefined);
 
+  // Public promo offers
+  const offer = { _id: id, code: 'A1', discountType: 'PERCENT', discountValue: 10, currency: 'KRW', serviceIds: [id] };
+  assert.equal(model.parsePromoOffers([offer])[0].selectedServicesOnly, true);
+  assert.deepEqual(model.parsePromoOffers([]), []);
+  assert.throws(() => model.parsePromoOffers([{ ...offer, discountType: 'OTHER' }]));
+
   assert.deepEqual(model.uniqueValues(['A', null, 'A', 'B']), ['A', 'B']);
   assert.equal(model.topDiscount([{ discountPercent: 0 }]), null);
   assert.equal(model.topDiscount([{ discountPercent: 5 }, { discountPercent: 9 }]).discountPercent, 9);

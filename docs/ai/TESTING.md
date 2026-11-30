@@ -241,3 +241,8 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 - Node 22.20.0: typecheck, `test:mobile:session` (adds checkout state and promo-code cases), `test:mobile:catalog`, `test:mobile:localization` (303 keys), `test:mobile:a11y`, Android and iOS Metro exports passed.
 - No device was attached. The payment screen, cash confirmation, promo codes and the website card link were not run; no live mutation was sent.
 - Android SM-A516N, wireless adb, test patient signed in by the user: My page listed one `PENDING` booking order (so order creation works). Payment opened and showed the server's line, subtotal and total, the promo-code field, cash confirmation, the card-on-website button, refresh and My page. Not run: promo apply/remove, cash confirmation, the website card link. A swipe sent while the keyboard was open may have typed a character into the promo field.
+
+## 2026-11-30 order cancellation and promo offers
+
+- Node 22.20.0: typecheck, the four mobile tests (new promo-offer parsing and cancel-state cases, 310 localization keys) and Android/iOS Metro exports passed.
+- The live public promo query returned an empty list earlier the same day. Neither the cancel action nor the offers block was run on a device; no cancel request was sent.

@@ -1,7 +1,7 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { failureOf, useSession } from '../auth/SessionProvider';
-import { applyPromo, chooseCash, fetchCheckout } from './checkoutApi';
+import { applyPromo, cancelOrder, chooseCash, fetchCheckout } from './checkoutApi';
 import type { Checkout } from './checkoutModel';
 
 export function useCheckout(orderId: string) {
@@ -55,6 +55,7 @@ export function useCheckout(orderId: string) {
     checkout, loadFailed, actionFailed, busy,
     refresh: () => load(),
     confirmCash: () => act((token) => chooseCash(token, orderId)),
+    cancel: () => act((token) => cancelOrder(token, orderId)),
     setPromo: (code: string | null) => act((token) => applyPromo(token, orderId, code)),
   };
 }

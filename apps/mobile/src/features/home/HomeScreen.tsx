@@ -11,6 +11,7 @@ import { BookingGuide } from '../info/BookingGuide';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
 import { HeroSlider } from './HeroSlider';
 import { ArticleSlide, DoctorSlide, OfferCard, ServiceSlide } from './HomeCards';
+import { PromoOffers } from './PromoOffers';
 import { useHomeViewModel } from './useHomeViewModel';
 
 export function HomeScreen() {
@@ -68,6 +69,7 @@ export function HomeScreen() {
       )}
       {state(doctors)}
 
+      <PromoOffers />
       {heading(t('offers.title'), t('offers.all'), '/services?discounted=1')}
       <Text style={[styles.body, { color: theme.text }]}>{t('offers.intro')}</Text>
       {offers.items.map((item) => <OfferCard key={item.id} service={item} />)}
