@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { spacing, type } from '@mnhospital/design-tokens';
 import { Badge, Body, Button, Title } from '../../ui/components';
-import { openWebsite } from '../../ui/Footer';
 import { GlassSurface } from '../../ui/glass';
 import { Page } from '../../ui/page';
 import { useTheme } from '../../ui/theme';
@@ -85,7 +84,7 @@ export function VisitGuideScreen() {
       <Block title={t('visit.step2')} body={t('visit.body2')} />
       <Block title={t('visit.step3')} body={t('visit.body3')} />
       <View><Body muted>{t('visit.notice')}</Body></View>
-      <Button hint={t('services.bookHint')} label={t('visit.book')} onPress={() => openWebsite('/appointment')} />
+      <Button label={t('visit.book')} onPress={() => router.navigate('/appointments')} />
     </Page>
   );
 }

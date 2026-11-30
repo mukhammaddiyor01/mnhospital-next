@@ -61,8 +61,8 @@ async function main() {
   assert.throws(() => model.parsePromoOffers([{ ...offer, discountType: 'OTHER' }]));
 
   // Advertisements: active only, HTTPS links only
-  const ads = model.parseAdvertisements({ list: [{ _id: id, advertisementTitle: 'a', advertisementLink: 'javascript:x' }, { _id: id, advertisementTitle: 'b', advertisementStatus: 'DELETE' }] });
-  assert.deepEqual(ads.map((ad) => [ad.title, ad.link]), [['a', null]]);
+  const ads = model.parseAdvertisements({ list: [{ _id: id, advertisementTitle: 'a', advertisementLink: 'javascript:x' }, { _id: id, advertisementTitle: 'b', advertisementStatus: 'DRAFT' }, { _id: id, advertisementTitle: 'c', advertisementStatus: 'PUBLISHED' }] });
+  assert.deepEqual(ads.map((ad) => [ad.title, ad.link]), [['a', null], ['c', null]]);
   assert.throws(() => model.parseAdvertisements({}));
 
   assert.deepEqual(model.uniqueValues(['A', null, 'A', 'B']), ['A', 'B']);

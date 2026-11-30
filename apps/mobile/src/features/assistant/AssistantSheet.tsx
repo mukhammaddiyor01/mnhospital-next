@@ -4,7 +4,6 @@ import { useRef, useState, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, spacing, type } from '@mnhospital/design-tokens';
-import { openWebsite } from '../../ui/Footer';
 import { Background, GlassSurface } from '../../ui/glass';
 import { useTheme } from '../../ui/theme';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
@@ -94,7 +93,7 @@ export function AssistantSheet({ open, onClose }: { open: boolean; onClose: () =
                 <Text style={[styles.small, { color: theme.primary }]}>{t(key)}</Text>
               </Pressable>
             ))}
-            <Pressable accessibilityRole="link" onPress={() => openWebsite('/appointment')} style={styles.link}>
+            <Pressable accessibilityRole="link" onPress={() => go('/appointments')} style={styles.link}>
               <Text style={[styles.small, { color: theme.primary }]}>{t('nav.appointments')}</Text>
             </Pressable>
           </View>

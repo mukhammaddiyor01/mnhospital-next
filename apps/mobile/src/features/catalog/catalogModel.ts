@@ -250,11 +250,11 @@ export interface Advertisement {
   link: string | null;
 }
 
-// Only active ads; a link is followed only when it is HTTPS.
+// The server returns published ads only to anonymous callers; a link is followed only when it is HTTPS.
 export function parseAdvertisements(value: unknown): Advertisement[] {
   const list = record(value).list;
   if (!Array.isArray(list) || list.length > PAGE_SIZE) throw invalid();
-  return list.map(record).filter((item) => (item.advertisementStatus ?? 'ACTIVE') === 'ACTIVE').map((item) => {
+  return list.map(record).filter((item) => (item.advertisementStatus ?? 'PUBLISHED') === 'PUBLISHED').map((item) => {
     const link = text(item.advertisementLink);
     return {
       id: required(item._id),
