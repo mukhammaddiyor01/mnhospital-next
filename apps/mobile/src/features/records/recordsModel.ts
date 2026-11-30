@@ -22,6 +22,7 @@ export interface Conversation {
 export interface Message {
   id: string;
   mine: boolean;
+  unread: boolean;
   text: string;
   createdAt: string | null;
 }
@@ -63,6 +64,7 @@ export const parseConversations = (value: unknown) => list(value).map(parseConve
 export const parseMessages = (value: unknown): Message[] => list(value).map((item) => ({
   id: id(item._id),
   mine: item.senderType === 'PATIENT',
+  unread: item.senderType !== 'PATIENT' && !item.readAt,
   text: String(item.messageContent ?? ''),
   createdAt: text(item.createdAt),
 })).reverse();

@@ -27,7 +27,7 @@ export async function startConversation(token: string, doctorId: string) {
 // shortcut: only the latest 20 messages, add paging when conversations grow.
 export async function fetchMessages(token: string, conversationId: string, signal?: AbortSignal) {
   const data = await authorizedQuery(token, `query($conversationId: String!, $input: ChatInquiry!) {
-    getMyMessages(conversationId: $conversationId, input: $input) { list { _id senderType messageContent createdAt } } }`,
+    getMyMessages(conversationId: $conversationId, input: $input) { list { _id senderType messageContent readAt createdAt } } }`,
   { conversationId, input: page }, signal);
   return parseMessages(data.getMyMessages);
 }

@@ -40,7 +40,7 @@ function Chat({ conversationId }: { conversationId: string }) {
   const { data, failed, reload } = usePrivate(async (token, signal) => {
     const messages = await fetchMessages(token, conversationId, signal);
     // Opening the chat reads it; a failure here must not hide the messages.
-    if (messages.some((message) => !message.mine)) await markRead(token, conversationId).catch(() => {});
+    if (messages.some((message) => message.unread)) await markRead(token, conversationId).catch(() => {});
     return messages;
   }, conversationId, 10_000);
   const [draft, setDraft] = useState('');

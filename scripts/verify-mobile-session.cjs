@@ -120,6 +120,8 @@ async function main() {
   // Records: newest-first becomes oldest-first, sides come from the sender type
   const chat = records.parseMessages({ list: [{ _id: '2', senderType: 'DOCTOR', messageContent: 'b' }, { _id: '1', senderType: 'PATIENT', messageContent: 'a' }] });
   assert.deepEqual(chat.map((item) => [item.id, item.mine]), [['1', true], ['2', false]]);
+  assert.deepEqual(chat.map((item) => item.unread), [false, true]);
+  assert.equal(records.parseMessages({ list: [{ _id: '3', senderType: 'DOCTOR', readAt: 'x' }] })[0].unread, false);
   assert.equal(records.parseConversation({ _id: 'c', participants: [{ participantType: 'PATIENT', displayName: 'me' }, { participantType: 'DOCTOR', displayName: 'Dr' }] }).name, 'Dr');
   assert.equal(records.parseReports({ list: [{ _id: 'r', docReportDiagnosis: ' ' }] })[0].diagnosis, null);
   assert.throws(() => records.parseReports({}));
