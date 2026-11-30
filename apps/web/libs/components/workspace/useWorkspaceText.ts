@@ -126,6 +126,8 @@ const text = {
 		'Buyurtma vaqti noto‘g‘ri',
 		'예약 시간이 올바르지 않습니다',
 	],
+	cancelBookingAction: ['Cancel booking', 'Buyurtmani bekor qilish', '예약 취소'],
+	closeDetails: ['Close', 'Yopish', '닫기'],
 	cancelBooking: [
 		'Cancel this booking order?',
 		'Buyurtma bekor qilinsinmi?',
