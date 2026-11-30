@@ -14,10 +14,16 @@ import ResourcePanel, { RecordItem, ResourceConfig } from './ResourcePanel';
 import { useWorkspaceText } from './useWorkspaceText';
 import { useClinicSettings } from '@/libs/payments/useClinicSettings';
 import { clinicDateTime } from '@/libs/payments/clinic';
+import { catalogText } from '@/libs/i18n/catalog';
+import { usePreferences } from '@/libs/components/preference/PreferenceProvider';
+import { formatMoney } from '@/libs/components/common/currency';
+import styles from './PatientBookings.module.scss';
 export default function PatientBookings() {
 	const w = useWorkspaceText();
 	const settlementLabel = useBookingSettlementLabel();
 	const clinic = useClinicSettings();
+	const { language } = usePreferences();
+	const locale = language === 'UZ' ? 'uz-UZ' : language === 'KR' ? 'ko-KR' : 'en-US';
 	const [selected, setSelected] = useState<RecordItem | null>(null);
 	const [revision, setRevision] = useState(0);
 	const [feedback, setFeedback] = useState('');
@@ -66,61 +72,68 @@ export default function PatientBookings() {
 		<>
 			<ResourcePanel config={config} key={revision} />
 			{selected && (
-				<section className="clinical-inner-section clinical-resource-panel">
+				<section className={`clinical-inner-section clinical-resource-panel ${styles.panel}`}>
 					<header>
 						<h2>{w('bookings')}</h2>
-						<button type="button" onClick={() => setSelected(null)}>
-							{w('cancel')}
+						<button type="button" className={styles.close} onClick={() => setSelected(null)}>
+							{w('closeDetails')}
 						</button>
 					</header>
-					{detail.loading && <p role="status">{w('refresh')}</p>}
-					{detail.error && <p role="alert">{detail.error.message}</p>}
-					{feedback && <p role="alert">{feedback}</p>}
-					{order && (
-						<>
-							<p>
-								{recordReference(order.orderCode)} · {settlementLabel(order.bookingOrderStatus)}
-							</p>
-							{order.bookingOrderItems.map(
-								(line: {
-									serviceId: string;
-									doctorId: string;
-									serviceName: string;
-									requestedStartAt: string;
-								}) => (
-									<p key={`${line.serviceId}:${line.doctorId}`}>
-										{line.serviceName} ·{' '}
-										{clinicDateTime(
-											line.requestedStartAt,
-											'en-US',
-											clinic.timeZone,
-										)}
-									</p>
-								),
-							)}
-							<p>{w('bookingFlow')}</p>
-							<div className="clinical-resource-actions">
-								<Link
-									className="clinical-primary-button"
-									href={`/booking/${order._id}/payment`}
-								>
-									{w('bookingSummary')}
-								</Link>
-								<Link href="/mypage/appointments">{w('appointments')}</Link>
-								{['PENDING', 'CONFIRMED'].includes(
-									order.bookingOrderStatus,
-								) && (
-									<button
-										type="button"
-										disabled={cancelling.loading}
-										onClick={() => void cancelOrder()}
-									>
-										{w('cancel')}
-									</button>
-								)}
-							</div>
-						</>
-					)}
+					<div className={styles.body}>
+						{detail.loading && <p role="status">{w('refresh')}</p>}
+						{detail.error && <p role="alert">{detail.error.message}</p>}
+						{feedback && <p role="alert">{feedback}</p>}
+						{order && (
+							<>
+								<p className={styles.meta}>
+									<span className={styles.status}>{settlementLabel(order.bookingOrderStatus)}</span>
+									<span>{recordReference(order.orderCode)}</span>
+								</p>
+								<ul className={styles.lines}>
+									{order.bookingOrderItems.map(
+										(line: {
+											serviceId: string;
+											doctorId: string;
+											serviceName: string;
+											servicePrice: string;
+											requestedStartAt: string;
+										}) => (
+											<li className={styles.line} key={`${line.serviceId}:${line.doctorId}`}>
+												<span>
+													<strong>{catalogText(line.serviceName, language)}</strong>
+													<small>{clinicDateTime(line.requestedStartAt, locale, clinic.timeZone)}</small>
+												</span>
+												<strong>{formatMoney(Number(line.servicePrice), order.bookingOrderCurrency)}</strong>
+											</li>
+										),
+									)}
+								</ul>
+								<p className={styles.total}>
+									<span>{w('total')}</span>
+									<strong>{formatMoney(order.bookingOrderTotalAmount, order.bookingOrderCurrency)}</strong>
+								</p>
+								<p className={styles.note}>{w('bookingFlow')}</p>
+								<div className={styles.actions}>
+									<Link className={styles.primary} href={`/booking/${order._id}/payment`}>
+										{w('bookingSummary')}
+									</Link>
+									<Link className={styles.secondary} href="/mypage/appointments">
+										{w('appointments')}
+									</Link>
+									{['PENDING', 'CONFIRMED'].includes(order.bookingOrderStatus) && (
+										<button
+											type="button"
+											className={styles.cancel}
+											disabled={cancelling.loading}
+											onClick={() => void cancelOrder()}
+										>
+											{w('cancelBookingAction')}
+										</button>
+									)}
+								</div>
+							</>
+						)}
+					</div>
 				</section>
 			)}
 		</>
