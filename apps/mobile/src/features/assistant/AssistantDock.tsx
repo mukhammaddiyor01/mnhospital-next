@@ -1,10 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { usePathname } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import { useEffect, useState, type ComponentProps } from 'react';
 import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { spacing, type } from '@mnhospital/design-tokens';
-import { openWebsite } from '../../ui/Footer';
 import { GlassSurface } from '../../ui/glass';
 import { TAB_BAR_HEIGHT, useScrollState } from '../../ui/page';
 import { useTheme } from '../../ui/theme';
@@ -81,7 +80,7 @@ export function AssistantDock() {
             </GlassSurface>
           )}
           {button('hardware-chip-outline', t('assistant.open'), () => { setTooltip(false); setOpen(true); }, false)}
-          {button('chatbubble-ellipses', t('chat.live'), () => openWebsite('/'), true)}
+          {path !== '/live-chat' && button('chatbubble-ellipses', t('chat.live'), () => router.navigate('/live-chat'), true)}
         </View>
       )}
       <AssistantSheet open={open} onClose={() => setOpen(false)} />

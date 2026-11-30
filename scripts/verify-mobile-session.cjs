@@ -20,6 +20,7 @@ const checkout = load('../booking/checkoutModel', () => ({}));
 const records = load('../records/recordsModel', () => ({}));
 const social = load('../social/socialModel', () => ({}));
 const notices = load('../notifications/notificationModel', () => ({}));
+const chat_ = load('../chat/chatModel', () => ({}));
 
 const make = (n, expires = 0) => ({ patientId: 'p', accessToken: `a${n}`, refreshToken: `r${n}`, accessExpiresAt: new Date(expires).toISOString() });
 const fail = (reason) => async () => { throw new model.SessionError(reason); };
@@ -133,6 +134,15 @@ async function main() {
   const parsed = notices.parseNotices({ list: [{ _id: 'a', notificationStatus: 'UNREAD' }, { _id: 'b', notificationStatus: 'ARCHIVED' }] });
   assert.deepEqual(parsed.map((item) => [item.id, item.unread]), [['a', true]]);
   assert.throws(() => notices.parseNotices({}));
+
+  // Public chat frames
+  assert.equal(chat_.chatUrl('https://x.test/backend/graphql', null), 'wss://x.test/');
+  assert.equal(chat_.chatUrl('https://x.test/graphql', 'a b'), 'wss://x.test/?token=a%20b');
+  assert.throws(() => chat_.chatUrl('http://x.test', null));
+  const one = { id: '1', text: 't', name: 'n', createdAt: '2' };
+  assert.equal(chat_.parsePacket(JSON.stringify({ event: 'getMessages', list: [one, {}] })).list.length, 1);
+  assert.equal(chat_.parsePacket('nope'), null);
+  assert.deepEqual(chat_.mergeMessages([one], [{ ...one, id: '0', createdAt: '1' }, one]).map((item) => item.id), ['0', '1']);
 
   console.log('MOBILE_SESSION_VERIFIED');
 }
