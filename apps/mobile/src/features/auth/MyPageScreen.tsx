@@ -1,4 +1,4 @@
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, TextInput } from 'react-native';
 import { radius, spacing, type } from '@mnhospital/design-tokens';
@@ -118,8 +118,10 @@ function AccountView() {
           <Button secondary label={t('common.retry')} onPress={retry} />
         </>
       )}
+      <Button label={t('records.reports')} onPress={() => router.push('/reports')} />
+      <Button label={t('records.messages')} onPress={() => router.push('/messages')} />
       <Button secondary hint={t('services.bookHint')} label={t('auth.website')} onPress={() => openWebsite('/mypage')} />
-      <Button label={t('auth.signOut')} onPress={() => controller.logout()} />
+      <Button secondary label={t('auth.signOut')} onPress={() => controller.logout()} />
     </>
   );
 }

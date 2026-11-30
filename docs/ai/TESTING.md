@@ -246,3 +246,9 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 
 - Node 22.20.0: typecheck, the four mobile tests (new promo-offer parsing and cancel-state cases, 310 localization keys) and Android/iOS Metro exports passed.
 - The live public promo query returned an empty list earlier the same day. Neither the cancel action nor the offers block was run on a device; no cancel request was sent.
+
+## 2026-11-30 reports and messages
+
+- Node 22.20.0: typecheck, `test:mobile:session` (adds message order, sides, report parsing), the other three mobile tests (324 localization keys) and Android/iOS Metro exports passed.
+- Live schema validation of the three read queries with an invalid token; no mutation was sent.
+- Not run on a device: reports list, conversations, sending, read marking, polling, the doctor-page message button, account switch, screen reader.

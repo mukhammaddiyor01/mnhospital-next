@@ -17,6 +17,7 @@ const query = load('authorizedQuery', (name) => (name.includes('sessionModel') ?
 const { parseAccount } = load('accountApi', (name) => (name.includes('sessionModel') ? model : query));
 const booking = load('../booking/bookingModel', () => ({}));
 const checkout = load('../booking/checkoutModel', () => ({}));
+const records = load('../records/recordsModel', () => ({}));
 
 const make = (n, expires = 0) => ({ patientId: 'p', accessToken: `a${n}`, refreshToken: `r${n}`, accessExpiresAt: new Date(expires).toISOString() });
 const fail = (reason) => async () => { throw new model.SessionError(reason); };
@@ -112,6 +113,14 @@ async function main() {
   assert.equal(view([], [], { bookingOrderStatus: 'CANCELLED' }).canCancel, false);
   assert.throws(() => raw([], [], { bookingOrderTotalAmount: '10' }));
   assert.ok(checkout.validPromoCode('SALE_10') && !checkout.validPromoCode('no'));
+
+  // Records: newest-first becomes oldest-first, sides come from the sender type
+  const chat = records.parseMessages({ list: [{ _id: '2', senderType: 'DOCTOR', messageContent: 'b' }, { _id: '1', senderType: 'PATIENT', messageContent: 'a' }] });
+  assert.deepEqual(chat.map((item) => [item.id, item.mine]), [['1', true], ['2', false]]);
+  assert.equal(records.parseConversation({ _id: 'c', participants: [{ participantType: 'PATIENT', displayName: 'me' }, { participantType: 'DOCTOR', displayName: 'Dr' }] }).name, 'Dr');
+  assert.equal(records.parseReports({ list: [{ _id: 'r', docReportDiagnosis: ' ' }] })[0].diagnosis, null);
+  assert.throws(() => records.parseReports({}));
+  assert.throws(() => records.parseMessages({ list: [{}] }));
 
   console.log('MOBILE_SESSION_VERIFIED');
 }

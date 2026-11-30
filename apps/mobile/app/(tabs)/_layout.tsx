@@ -19,7 +19,8 @@ const tabs = [
   { name: 'contact', key: 'nav.contact', icon: 'headset-outline' },
 ] as const;
 // Reached from links; they keep the header, navbar and assistant buttons.
-const hidden = ['service/[id]', 'doctor/[id]', 'article/[id]', 'about', 'visit-guide', 'my-page', 'checkout/[id]'];
+const hidden = ['service/[id]', 'doctor/[id]', 'article/[id]', 'about', 'visit-guide', 'my-page', 'checkout/[id]', 'reports',
+  'messages/index', 'messages/[id]'];
 
 export default function TabsLayout() {
   const theme = useTheme();

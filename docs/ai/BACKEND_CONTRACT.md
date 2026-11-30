@@ -81,3 +81,14 @@ A created order is `PENDING`; payment choice (`chooseBookingPayment`) is not in 
 Eximbay card payment is not sent from mobile; it opens `/booking/{id}/payment` on the website. The app re-reads the checkout after every change. Source: backend `checkout.service.ts`, `promotion.resolver.ts` on `develop`; both read queries passed live schema validation with an invalid token.
 
 2026-11-30: `cancelBookingOrder(bookingOrderId)` — PATIENT; the server checks ownership and cancellability, cancels pending payments and releases reservations. `getPublicPromoOffers` — anonymous, at most three active homepage offers in the clinic currency.
+
+## Mobile reports and messages — 2026-11-30
+
+| Operation | Arguments | Role / owner source | Server-owned decisions | Error cases |
+| --- | --- | --- | --- | --- |
+| `getMyPatientReports` | `{ page: 1, limit: 20 }` | PATIENT; patient from token | Which reports exist | Generic retry |
+| `getMyConversations`, `getMyMessages` | paging; `conversationId` | Member from token; membership checked | List, newest first | Generic retry |
+| `startDirectConversation` | `targetType: DOCTOR`, `targetId` | Same | Participant validity, reuse | Generic message |
+| `sendDirectMessage`, `markMyMessagesRead` | `conversationId`; 1–2000 characters | Same | Delivery, notifications | Delivery unconfirmed; no automatic retry |
+
+Source: backend `doctorReports.resolver.ts`/`service.ts` and `messaging.resolver.ts`/`service.ts` on `develop`. Reports and messages are kept only in screen state and never logged or stored.

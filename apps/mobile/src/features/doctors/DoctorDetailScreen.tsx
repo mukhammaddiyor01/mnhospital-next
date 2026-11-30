@@ -7,6 +7,7 @@ import { GlassSurface } from '../../ui/glass';
 import { PageHero } from '../../ui/PageHero';
 import { useTheme } from '../../ui/theme';
 import { useCatalogItem, useCatalogList } from '../catalog/useCatalog';
+import { MessageDoctor } from '../records/MessageDoctor';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
 import { ServiceCard } from '../services/ServiceCard';
 
@@ -47,6 +48,7 @@ export function DoctorDetailScreen() {
           ))}
         </View>
         <Button label={t('home.doctor.book')} onPress={() => router.navigate({ pathname: '/appointments', params: { doctor: item.id, service: '' } })} />
+        <MessageDoctor doctorId={item.id} />
         <Button secondary label={t('doctors.detail.all')} onPress={() => router.navigate('/doctors')} />
       </GlassSurface>
       {services.items.length > 0 && <SectionHeader title={t('doctors.services')} />}

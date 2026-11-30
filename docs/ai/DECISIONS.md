@@ -33,3 +33,4 @@
 - 2026-11-29: Mobile booking creates the order with the website's idempotent mutation after a confirmation prompt. Promo codes, payment choice and cancellation stay on the website for now. The visit note is held only in screen state.
 - 2026-11-30: Mobile checkout supports cash confirmation and promo codes with the website's eligibility rules. Card payment stays on the website: no card data, payment SDK or new dependency in the app. Order cancellation is not in the app yet.
 - 2026-11-30: Add order cancellation with a destructive confirmation, and the website's homepage promo offers. Codes are selectable text; no clipboard dependency.
+- 2026-11-30: Add read-only medical reports and doctor messaging. Messages poll every 10 seconds while the chat is open (no socket library) and show the latest 20. A failed send is not retried automatically.
