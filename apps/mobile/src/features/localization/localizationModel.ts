@@ -100,6 +100,8 @@ const messages = {
   'social.write': ['Write a question or experience', '질문이나 경험을 남겨 주세요', 'Savol yoki tajribangizni yozing'],
   'social.publish': ['Publish', '등록', 'E’lon qilish'],
   'social.public': ['Comments are public. Do not share private medical details.', '댓글은 공개됩니다. 개인 의료 정보를 적지 마세요.', 'Izohlar hammaga ko‘rinadi. Shaxsiy tibbiy ma’lumot yozmang.'],
+  'notice.title': ['Notifications', '알림', 'Bildirishnomalar'],
+  'notice.readAll': ['Mark all as read', '모두 읽음 처리', 'Hammasini o‘qilgan qilish'],
   'chat.live': ['Live chat', '실시간 채팅', 'Jonli chat'],
   'stats.clinicTime': ['Clinic time', '병원 시간', 'Klinika vaqti'],
   'offers.title': ['Discounted services', '할인 서비스', 'Chegirmali xizmatlar'],

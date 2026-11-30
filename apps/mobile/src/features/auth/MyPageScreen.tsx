@@ -118,6 +118,7 @@ function AccountView() {
           <Button secondary label={t('common.retry')} onPress={retry} />
         </>
       )}
+      <Button label={t('notice.title')} onPress={() => router.push('/notifications')} />
       <Button label={t('records.reports')} onPress={() => router.push('/reports')} />
       <Button label={t('records.messages')} onPress={() => router.push('/messages')} />
       <Button secondary hint={t('services.bookHint')} label={t('auth.website')} onPress={() => openWebsite('/mypage')} />

@@ -19,6 +19,7 @@ const booking = load('../booking/bookingModel', () => ({}));
 const checkout = load('../booking/checkoutModel', () => ({}));
 const records = load('../records/recordsModel', () => ({}));
 const social = load('../social/socialModel', () => ({}));
+const notices = load('../notifications/notificationModel', () => ({}));
 
 const make = (n, expires = 0) => ({ patientId: 'p', accessToken: `a${n}`, refreshToken: `r${n}`, accessExpiresAt: new Date(expires).toISOString() });
 const fail = (reason) => async () => { throw new model.SessionError(reason); };
@@ -128,6 +129,10 @@ async function main() {
   assert.deepEqual(social.parseMine({}), { liked: false, following: false });
   assert.equal(social.parseMine({ meLiked: [{ myFavorite: true }] }).liked, true);
   assert.throws(() => social.parseComments(null));
+
+  const parsed = notices.parseNotices({ list: [{ _id: 'a', notificationStatus: 'UNREAD' }, { _id: 'b', notificationStatus: 'ARCHIVED' }] });
+  assert.deepEqual(parsed.map((item) => [item.id, item.unread]), [['a', true]]);
+  assert.throws(() => notices.parseNotices({}));
 
   console.log('MOBILE_SESSION_VERIFIED');
 }
