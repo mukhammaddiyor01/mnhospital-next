@@ -2,7 +2,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet } from 'react-native';
 import { spacing } from '@mnhospital/design-tokens';
 import { Body, Button, DetailPage, Photo, StateView } from '../../ui/components';
-import { Discussion } from '../../ui/Discussion';
+import { Comments } from '../social/Comments';
+import { LikeFollow } from '../social/LikeFollow';
 import { GlassSurface } from '../../ui/glass';
 import { PageHero } from '../../ui/PageHero';
 import { formatByline } from '../catalog/catalogModel';
@@ -28,7 +29,8 @@ export function ArticleDetailScreen() {
       <GlassSurface style={styles.copy}>
         {item.paragraphs.map((paragraph, index) => <Body key={index}>{paragraph}</Body>)}
       </GlassSurface>
-      <Discussion path={`/article/${item.id}`} />
+      <LikeFollow kind="article" id={item.id} />
+      <Comments key={item.id} kind="article" id={item.id} />
     </DetailPage>
   );
 }

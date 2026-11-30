@@ -18,6 +18,7 @@ const { parseAccount } = load('accountApi', (name) => (name.includes('sessionMod
 const booking = load('../booking/bookingModel', () => ({}));
 const checkout = load('../booking/checkoutModel', () => ({}));
 const records = load('../records/recordsModel', () => ({}));
+const social = load('../social/socialModel', () => ({}));
 
 const make = (n, expires = 0) => ({ patientId: 'p', accessToken: `a${n}`, refreshToken: `r${n}`, accessExpiresAt: new Date(expires).toISOString() });
 const fail = (reason) => async () => { throw new model.SessionError(reason); };
@@ -121,6 +122,12 @@ async function main() {
   assert.equal(records.parseReports({ list: [{ _id: 'r', docReportDiagnosis: ' ' }] })[0].diagnosis, null);
   assert.throws(() => records.parseReports({}));
   assert.throws(() => records.parseMessages({ list: [{}] }));
+
+  // Comments hide non-active entries; like and follow state default to off
+  assert.deepEqual(social.parseComments({ list: [{ _id: 'a', commentStatus: 'DELETE' }, { _id: 'b', commentContent: 'x', memberData: { memberNick: 'n' } }] }).map((item) => [item.id, item.author]), [['b', 'n']]);
+  assert.deepEqual(social.parseMine({}), { liked: false, following: false });
+  assert.equal(social.parseMine({ meLiked: [{ myFavorite: true }] }).liked, true);
+  assert.throws(() => social.parseComments(null));
 
   console.log('MOBILE_SESSION_VERIFIED');
 }

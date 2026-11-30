@@ -4,7 +4,8 @@ import { spacing, type } from '@mnhospital/design-tokens';
 import {
   Badge, Body, Button, Card, CardText, Chips, DetailPage, Photo, SectionHeader, StateView, Title,
 } from '../../ui/components';
-import { Discussion } from '../../ui/Discussion';
+import { Comments } from '../social/Comments';
+import { LikeFollow } from '../social/LikeFollow';
 import { GlassSurface } from '../../ui/glass';
 import { useTheme } from '../../ui/theme';
 import { formatPrice } from '../catalog/catalogModel';
@@ -58,7 +59,8 @@ export function ServiceDetailScreen() {
         <Body>{t('serviceDetail.asideIntro')}</Body>
         <Button label={t('footer.findDoctor')} onPress={() => router.navigate('/doctors')} />
       </GlassSurface>
-      <Discussion path={`/service/${item.id}`} />
+      <LikeFollow kind="service" id={item.id} />
+      <Comments key={item.id} kind="service" id={item.id} />
       {related.length > 0 && <SectionHeader title={t('detail.related')} />}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.related}>
         {related.map((service) => (

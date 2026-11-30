@@ -2,7 +2,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { spacing, type } from '@mnhospital/design-tokens';
 import { Badge, Body, Button, DetailPage, Photo, SectionHeader, StateView, Title } from '../../ui/components';
-import { Discussion } from '../../ui/Discussion';
+import { Comments } from '../social/Comments';
+import { LikeFollow } from '../social/LikeFollow';
 import { GlassSurface } from '../../ui/glass';
 import { PageHero } from '../../ui/PageHero';
 import { useTheme } from '../../ui/theme';
@@ -54,7 +55,8 @@ export function DoctorDetailScreen() {
       {services.items.length > 0 && <SectionHeader title={t('doctors.services')} />}
       {services.items.map((service) => <ServiceCard key={service.id} service={service} />)}
       <StateView loading={services.loading} error={services.error} onRetry={services.retry} />
-      <Discussion path={`/doctor/${item.id}`} />
+      <LikeFollow kind="doctor" id={item.id} />
+      <Comments key={item.id} kind="doctor" id={item.id} />
     </DetailPage>
   );
 }

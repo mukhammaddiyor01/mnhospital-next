@@ -88,7 +88,7 @@ export function createRequestSignal(callerSignal: AbortSignal, timeoutMs = REQUE
   };
 }
 
-async function publicQuery(
+export async function publicQuery(
   field: string,
   query: string,
   variables: Record<string, unknown>,
