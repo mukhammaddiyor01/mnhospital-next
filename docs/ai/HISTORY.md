@@ -40,3 +40,4 @@
 - 2026-11-30: Mobile order cancellation and promo offers.
 - 2026-11-30: Mobile reports and messaging.
 - 2026-12-01: Remaining website features added to mobile.
+- 2026-12-01: Review pass without a device.

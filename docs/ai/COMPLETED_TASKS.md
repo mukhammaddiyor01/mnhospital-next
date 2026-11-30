@@ -37,3 +37,4 @@
 - 2026-11-30: Added booking order cancellation and homepage promo offers to mobile; not yet run on a device.
 - 2026-11-30: Added mobile medical reports and doctor messages; not yet run on a device.
 - 2026-12-01: Added mobile comments, likes, doctor follow, notifications, advertisements, live chat and an app icon; not yet run on a device.
+- 2026-12-01: Fixed repeated read marking in mobile chat and ported the booking-detail style fix to `apps/web`.

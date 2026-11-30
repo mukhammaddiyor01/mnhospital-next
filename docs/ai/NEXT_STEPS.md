@@ -25,5 +25,5 @@ The planned mobile screens are written. What remains is verification and release
 3. Before release: backend rate-limit/IP and log checks, expiry and refresh, account switch, offline sign-out, blocked account, reinstall, iOS, screen reader, large text, store assets and signing.
 4. Not in the app: card payment (website), footer social links, splash screen, push notifications, staff roles, social login and signup.
 5. Server cleanup (user's): block the test patient, cancel test bookings, remove `/root/mnhospital.env.bak`.
-6. The website booking-detail style fix is on `master` (`26b7862`); `apps/web` on this branch does not have it, and CI `verify` fails on the older `verify-doctor-directory` check.
+6. The booking-detail style fix is on `master` and now in `apps/web` here. Run `npm ci` locally before a web build (stray duplicate React). CI `verify` fails on the older `verify-doctor-directory` check.
 7. `yarn.lock` was not updated for `expo-blur` and `expo-linear-gradient`; the repository installs with `package-lock.json`.

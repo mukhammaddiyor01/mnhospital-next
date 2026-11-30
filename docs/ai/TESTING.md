@@ -259,3 +259,8 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 - Node 22.20.0: typecheck, the four mobile tests (new cases for comments, like state, notifications, advertisements, chat frames; 335 keys) and Android export passed after each feature; iOS export passed at the end.
 - Live checks: comment and like/follow read queries passed schema validation; `getAdvertisements` returned a published ad; the chat socket accepted a guest connection and sent history and info frames.
 - Not run on any device (none attached): every screen added on 2026-12-01, posting a comment, like, follow, notification read, sending a chat message, the app icon, light mode, screen reader.
+
+## 2026-12-01 review without a device
+
+- Fixed: an open mobile chat marked messages read on every 10-second poll even when nothing was unread; now only for unread incoming messages (`test:mobile:session` covers the flag). Typecheck, mobile tests and Android export passed.
+- Ported the website booking-detail style fix into `apps/web`. `npm run build` passed in a clean copy with `npm ci`. In the local checkout it fails because a stray `apps/web/node_modules/react` duplicates the hoisted React; `npm ci` should clear it (not run).
