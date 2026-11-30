@@ -2,7 +2,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, Alert, StyleSheet, Text, TextInput, View } from 'react-native';
 import { radius, spacing, type } from '@mnhospital/design-tokens';
 import { Body, Button, Chips, StateView, Title } from '../../ui/components';
-import { openWebsite } from '../../ui/Footer';
 import { GlassSurface } from '../../ui/glass';
 import { Page } from '../../ui/page';
 import { PageHero } from '../../ui/PageHero';
@@ -49,7 +48,7 @@ function Visit({ serviceId }: { serviceId: string }) {
       <GlassSurface style={styles.card}>
         <Title>{t('booking.created')}</Title>
         <Body>{t('booking.createdHelp')}</Body>
-        <Button label={t('booking.pay')} onPress={() => openWebsite(`/booking/${booking.created}/payment`)} />
+        <Button label={t('checkout.title')} onPress={() => router.push(`/checkout/${booking.created}`)} />
         <Button secondary label={t('nav.myPage')} onPress={() => router.navigate('/my-page')} />
         <Button secondary label={t('booking.another')} onPress={booking.reset} />
       </GlassSurface>

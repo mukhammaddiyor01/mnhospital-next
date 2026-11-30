@@ -36,3 +36,4 @@
 - 2026-11-29: Mobile patient sign-in wired ahead of server enablement.
 - 2026-11-29: Mobile booking order creation.
 - 2026-11-29: Paused. Standalone Android install approved but not started; resume from `NEXT_STEPS.md`.
+- 2026-11-30: Mobile checkout; standalone install deferred by the user.

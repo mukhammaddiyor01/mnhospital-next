@@ -16,6 +16,7 @@ const { createSessionController } = load('sessionController', () => model);
 const query = load('authorizedQuery', (name) => (name.includes('sessionModel') ? model : {}));
 const { parseAccount } = load('accountApi', (name) => (name.includes('sessionModel') ? model : query));
 const booking = load('../booking/bookingModel', () => ({}));
+const checkout = load('../booking/checkoutModel', () => ({}));
 
 const make = (n, expires = 0) => ({ patientId: 'p', accessToken: `a${n}`, refreshToken: `r${n}`, accessExpiresAt: new Date(expires).toISOString() });
 const fail = (reason) => async () => { throw new model.SessionError(reason); };
@@ -92,6 +93,23 @@ async function main() {
   assert.throws(() => booking.parseSlots([{ startsAt: 'x' }]));
   assert.throws(() => booking.parseOrder({ _id: 'a', orderCode: 'b', bookingOrderTotalAmount: '5' }));
   assert.ok(booking.requestKey(Date.now(), () => 0).length >= 8 && booking.requestKey(Date.now()).length <= 100);
+
+  // Checkout states follow the website
+  const raw = (payments = [], appointments = [], order = {}) => checkout.parseCheckout({
+    order: { _id: 'o', bookingOrderStatus: 'PENDING', pricingVersion: 1, bookingOrderTotalAmount: 10,
+      bookingOrderItems: [{ serviceId: 's', doctorId: 'd', servicePrice: '10' }], ...order },
+    payments, appointments,
+  });
+  const pay = (paymentProvider, paymentStatus) => ({ serviceId: 's', doctorId: 'd', paymentProvider, paymentStatus });
+  const view = (...args) => checkout.checkoutState(raw(...args), 0);
+  assert.deepEqual([view().canChoose, view().canPromo, view().booked], [true, true, false]);
+  const cash = view([pay('CASH', 'PENDING')], [{ appointmentStatus: 'PENDING' }]);
+  assert.deepEqual([cash.canChoose, cash.canPromo, cash.booked], [false, false, true]);
+  assert.equal(view([pay('EXIMBAY', 'PENDING')]).canChoose, false);
+  assert.equal(view([pay('EXIMBAY', 'FAILED')]).canChoose, true);
+  assert.equal(view([], [], { bookingOrderStatus: 'CANCELLED' }).canChoose, false);
+  assert.throws(() => raw([], [], { bookingOrderTotalAmount: '10' }));
+  assert.ok(checkout.validPromoCode('SALE_10') && !checkout.validPromoCode('no'));
 
   console.log('MOBILE_SESSION_VERIFIED');
 }

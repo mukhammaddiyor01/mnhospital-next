@@ -1,0 +1,60 @@
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useRef, useState } from 'react';
+import { failureOf, useSession } from '../auth/SessionProvider';
+import { applyPromo, chooseCash, fetchCheckout } from './checkoutApi';
+import type { Checkout } from './checkoutModel';
+
+export function useCheckout(orderId: string) {
+  const { controller } = useSession();
+  const [checkout, setCheckout] = useState<Checkout | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [actionFailed, setActionFailed] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const lock = useRef(false);
+
+  const fail = (cause: unknown, show: (value: boolean) => void) => {
+    if (failureOf(cause) === 'rejected') controller.expire();
+    else show(true);
+  };
+  const load = useCallback(async (signal?: AbortSignal) => {
+    setLoadFailed(false);
+    try {
+      const result = await fetchCheckout(await controller.accessToken(), orderId, signal);
+      if (!signal?.aborted) setCheckout(result);
+    } catch (cause) {
+      if (!signal?.aborted) fail(cause, setLoadFailed);
+    }
+  }, [controller, orderId]);
+  // Reload on return, for example after paying on the website.
+  useFocusEffect(useCallback(() => {
+    const abort = new AbortController();
+    load(abort.signal);
+    return () => abort.abort();
+  }, [load]));
+
+  // The server state is read again after every change, whether it succeeded or not.
+  const act = async (change: (token: string) => Promise<void>) => {
+    if (lock.current) return false;
+    lock.current = true;
+    setBusy(true);
+    setActionFailed(false);
+    let done = false;
+    try {
+      await change(await controller.accessToken());
+      done = true;
+    } catch (cause) {
+      fail(cause, setActionFailed);
+    }
+    await load();
+    lock.current = false;
+    setBusy(false);
+    return done;
+  };
+
+  return {
+    checkout, loadFailed, actionFailed, busy,
+    refresh: () => load(),
+    confirmCash: () => act((token) => chooseCash(token, orderId)),
+    setPromo: (code: string | null) => act((token) => applyPromo(token, orderId, code)),
+  };
+}

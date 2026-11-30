@@ -33,3 +33,4 @@
 - 2026-11-29: Checked the new mobile screens on Android and fixed secondary button and bar styling.
 - 2026-11-29: Added native patient sign-in, secure session handling and a read-only My page; the server route was disabled at that point.
 - 2026-11-29: Added mobile booking (service, date, time, order creation) and booking orders on My page; the user later tried it on their phone and reported it good.
+- 2026-11-30: Added the mobile payment screen (summary, promo code, cash confirmation, card via website); not yet run on a device.

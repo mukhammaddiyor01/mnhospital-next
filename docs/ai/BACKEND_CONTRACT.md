@@ -69,3 +69,13 @@ Success status is 201. Requests send no cookies or `Origin`. Source: backend `na
 | `getMyBookingOrders` | `{ page: 1, limit: 10 }` | PATIENT; patient from token | Ownership, status, amount | Generic retry |
 
 A created order is `PENDING`; payment choice (`chooseBookingPayment`) is not in mobile and opens `/booking/{id}/payment` on the website. Source: backend `checkout.resolver.ts`, `checkout.service.ts` on `develop`.
+
+## Mobile checkout — 2026-11-30
+
+| Operation | Arguments | Role / owner source | Server-owned decisions | Error cases |
+| --- | --- | --- | --- | --- |
+| `getMyBookingCheckout` | `bookingOrderId` | PATIENT; order checked against token | Amounts, discounts, payments, appointments | Generic retry |
+| `chooseBookingPayment` | `bookingOrderId`, `paymentProvider: CASH` | PATIENT; same | Payment record, appointment scheduling | Closed order, taken slot |
+| `applyBookingPromoCode` | `bookingOrderId`, `promoCode` or null | PATIENT; same | Eligibility, discount, total | Invalid or locked code |
+
+Eximbay card payment is not sent from mobile; it opens `/booking/{id}/payment` on the website. The app re-reads the checkout after every change. Source: backend `checkout.service.ts`, `promotion.resolver.ts` on `develop`; both read queries passed live schema validation with an invalid token.

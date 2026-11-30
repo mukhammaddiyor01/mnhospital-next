@@ -1,7 +1,7 @@
+import { router } from 'expo-router';
 import { StyleSheet, Text } from 'react-native';
 import { spacing, type } from '@mnhospital/design-tokens';
 import { Button } from '../../ui/components';
-import { openWebsite } from '../../ui/Footer';
 import { GlassSurface } from '../../ui/glass';
 import { useTheme } from '../../ui/theme';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
@@ -18,9 +18,7 @@ export function OrderCard({ order }: { order: Order }) {
       {/* The total is the server's amount. */}
       <Text style={body}>{t('booking.total')}: {order.total.toLocaleString(locale)} {order.currency}</Text>
       <Text style={[styles.small, { color: theme.muted }]}>{order.status} · {order.code}</Text>
-      {order.status === 'PENDING' && (
-        <Button secondary hint={t('services.bookHint')} label={t('booking.pay')} onPress={() => openWebsite(`/booking/${order.id}/payment`)} />
-      )}
+      <Button secondary label={t('checkout.title')} onPress={() => router.push(`/checkout/${order.id}`)} />
     </GlassSurface>
   );
 }
