@@ -36,3 +36,4 @@
 - 2026-11-30: Added the mobile payment screen (summary, promo code, cash confirmation, card via website); not yet run on a device.
 - 2026-11-30: Added booking order cancellation and homepage promo offers to mobile; not yet run on a device.
 - 2026-11-30: Added mobile medical reports and doctor messages; not yet run on a device.
+- 2026-12-01: Added mobile comments, likes, doctor follow, notifications, advertisements, live chat and an app icon; not yet run on a device.

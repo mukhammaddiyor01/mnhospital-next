@@ -39,3 +39,4 @@
 - 2026-11-30: Mobile checkout; standalone install deferred by the user.
 - 2026-11-30: Mobile order cancellation and promo offers.
 - 2026-11-30: Mobile reports and messaging.
+- 2026-12-01: Remaining website features added to mobile.

@@ -16,11 +16,14 @@ Use `SKILLS.md` and the nearest `AGENTS.md` for the next feature. The mobile wel
 
 Next candidate: the AI assistant screen, since `askHospitalAssistant` is anonymous. Booking, payments, profile and messages still wait for the native session gate. Remaining redesign checks are listed in `TESTING.md`.
 
-## Resume here — 2026-11-30
+## Resume here — 2026-12-01
 
-1. **Install the app on the user's phone (Android SM-A516N)** — deferred on 2026-11-30 until after payment. The user earlier agreed to a local build: JDK 17 and Android command-line tools by Homebrew, SDK and NDK from Google (about 5 GB), accepting the Android SDK license. The first install command was stopped by the user before anything was installed. Then set `android.package` (proposed `uz.mnhospital.app`, not objected to but permanent once published), build a release APK with the debug key, and `adb -s R5CN405P9QX install` it over USB. The app has no icon yet. Confirm before restarting the install.
-2. Run the payment screen on a device with a test patient: summary, promo apply/remove, cash confirmation, My page afterwards, website card link. Also cancellation and the promo offers block. Reports and messages are written; run them on a device too.
-3. Before release: backend rate-limit/IP and log checks, expiry and refresh, account switch, offline sign-out, blocked account, reinstall, iOS, screen reader and large text.
-4. Server cleanup (user's): block the test patient after testing and remove `/root/mnhospital.env.bak`.
-5. Not in the app: live chat, comment lists, follow and likes, notifications, advertisement rails, footer social links.
-6. `yarn.lock` was not updated for `expo-blur` and `expo-linear-gradient`; the repository installs with `package-lock.json`.
+The planned mobile screens are written. What remains is verification and release.
+
+1. Run on a device: everything added since 2026-11-30 (see `TESTING.md`): payment actions, reports, messages, comments, likes, follow, notifications, advertisements, live chat, in light and dark, KR and UZ. Posting, chat and messages are visible to real users, so use test content only.
+2. Standalone Android install (deferred by the user): JDK 17 and Android SDK, set `android.package` (proposed `uz.mnhospital.app`), release APK with the debug key. Confirm before starting.
+3. Before release: backend rate-limit/IP and log checks, expiry and refresh, account switch, offline sign-out, blocked account, reinstall, iOS, screen reader, large text, store assets and signing.
+4. Not in the app: card payment (website), footer social links, splash screen, push notifications, staff roles, social login and signup.
+5. Server cleanup (user's): block the test patient, cancel test bookings, remove `/root/mnhospital.env.bak`.
+6. The website booking-detail style fix is on `master` (`26b7862`); `apps/web` on this branch does not have it, and CI `verify` fails on the older `verify-doctor-directory` check.
+7. `yarn.lock` was not updated for `expo-blur` and `expo-linear-gradient`; the repository installs with `package-lock.json`.

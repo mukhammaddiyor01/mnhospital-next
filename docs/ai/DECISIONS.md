@@ -34,3 +34,5 @@
 - 2026-11-30: Mobile checkout supports cash confirmation and promo codes with the website's eligibility rules. Card payment stays on the website: no card data, payment SDK or new dependency in the app. Order cancellation is not in the app yet.
 - 2026-11-30: Add order cancellation with a destructive confirmation, and the website's homepage promo offers. Codes are selectable text; no clipboard dependency.
 - 2026-11-30: Add read-only medical reports and doctor messaging. Messages poll every 10 seconds while the chat is open (no socket library) and show the latest 20. A failed send is not retried automatically.
+- 2026-12-01: Close the remaining website parity gaps natively: comments, likes, doctor follow, notifications, advertisements (cards at the end of Home instead of side rails) and the public live chat. No new dependency. Footer social links stay absent because they need public URLs that are not configured for mobile.
+- 2026-12-01: The app icon is the MN mark on white. No splash screen plugin yet.

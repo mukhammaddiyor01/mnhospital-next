@@ -92,3 +92,14 @@ Eximbay card payment is not sent from mobile; it opens `/booking/{id}/payment` o
 | `sendDirectMessage`, `markMyMessagesRead` | `conversationId`; 1–2000 characters | Same | Delivery, notifications | Delivery unconfirmed; no automatic retry |
 
 Source: backend `doctorReports.resolver.ts`/`service.ts` and `messaging.resolver.ts`/`service.ts` on `develop`. Reports and messages are kept only in screen state and never logged or stored.
+
+## Mobile social, notifications, ads and chat — 2026-12-01
+
+| Operation | Role / owner source | Server-owned decisions | Notes |
+| --- | --- | --- | --- |
+| `getComments` | Anonymous | Visibility | First 20; non-`ACTIVE` also hidden client-side |
+| `createComment` | Signed-in; author from token | Publication | Public text, 1000 characters, no automatic retry |
+| `likeTarget{Doctor,Service,Article}`, `subscribeDoctor`, `unsubscribeDoctor` | Signed-in; member from token | Toggle and counts | State is read back with `meLiked` / `meFollowed` |
+| `getMyNotifications`, `markMyNotificationRead`, `markAllMyNotificationsRead` | Member from token | Ownership | First 20 |
+| `getAdvertisements` | Anonymous | Only published ads | Links followed only if HTTPS |
+| WebSocket `wss://{api host}/` | Guest, or token in the `token` query (existing server design) | Name, role, history, storage | `{event:"message",data:{text,requestId}}`, 500 characters |
