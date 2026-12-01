@@ -27,3 +27,7 @@ The planned mobile screens are written. What remains is verification and release
 5. Server cleanup (user's): block the test patient, cancel test bookings, remove `/root/mnhospital.env.bak`.
 6. The booking-detail style fix is on `master` and now in `apps/web` here. Run `npm ci` locally before a web build (stray duplicate React). CI `verify` fails on the older `verify-doctor-directory` check.
 7. `yarn.lock` was not updated for `expo-blur` and `expo-linear-gradient`; the repository installs with `package-lock.json`.
+
+### Readiness estimate — 2026-12-01
+
+A judgement, not a measurement: patient screens written about 90% (missing card payment in the app, signup and social login, push notifications, splash); device verification about 60% (Android only); release work about 10% (icon done; no standalone build, signing, iOS or store listing). Overall about 65%.

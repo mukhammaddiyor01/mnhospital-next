@@ -41,3 +41,4 @@
 - 2026-11-30: Mobile reports and messaging.
 - 2026-12-01: Remaining website features added to mobile.
 - 2026-12-01: Review pass without a device.
+- 2026-12-01: Removed five unused translation keys; typecheck, localization test (330 keys) and Android export passed.
