@@ -1,5 +1,5 @@
 import { authorizedQuery } from '../auth/authorizedQuery';
-import { parseConversation, parseConversations, parseMessages, parseReports } from './recordsModel';
+import { parseConversation, parseConversations, parseMessages, parsePayments, parseReports } from './recordsModel';
 
 const CONVERSATION = '_id participants { participantType displayName } lastMessageAt';
 const page = { page: 1, limit: 20 };
@@ -41,4 +41,10 @@ export async function sendMessage(token: string, conversationId: string, message
 export async function markRead(token: string, conversationId: string) {
   await authorizedQuery(token, 'mutation($conversationId: String!) { markMyMessagesRead(conversationId: $conversationId) }',
     { conversationId });
+}
+
+export async function fetchPayments(token: string, signal?: AbortSignal) {
+  const data = await authorizedQuery(token, `query($input: PaymentInquiry!) { getMyPayments(input: $input) {
+    list { _id paymentProvider paymentStatus paymentAmount paymentCurrency createdAt } } }`, { input: page }, signal);
+  return parsePayments(data.getMyPayments);
 }

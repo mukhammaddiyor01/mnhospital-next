@@ -103,3 +103,5 @@ Source: backend `doctorReports.resolver.ts`/`service.ts` and `messaging.resolver
 | `getMyNotifications`, `markMyNotificationRead`, `markAllMyNotificationsRead` | Member from token | Ownership | First 20 |
 | `getAdvertisements` | Anonymous | Only published ads | Links followed only if HTTPS |
 | WebSocket `wss://{api host}/` | Guest, or token in the `token` query (existing server design) | Name, role, history, storage | `{event:"message",data:{text,requestId}}`, 500 characters |
+
+2026-12-02: `getMyPayments` (PATIENT, `{ page, limit }`, read only) and `cancelAppointment(appointmentId)` (PATIENT; the server allows only PENDING or CONFIRMED and checks ownership). The app re-reads the account after a cancel.

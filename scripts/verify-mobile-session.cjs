@@ -146,6 +146,9 @@ async function main() {
   assert.equal(chat_.parsePacket('nope'), null);
   assert.deepEqual(chat_.mergeMessages([one], [{ ...one, id: '0', createdAt: '1' }, one]).map((item) => item.id), ['0', '1']);
 
+  assert.deepEqual(records.parsePayments({ list: [{ _id: 'p', paymentAmount: 5, paymentStatus: 'PAID' }] }).map((item) => [item.amount, item.status]), [[5, 'PAID']]);
+  assert.equal(records.parsePayments({ list: [{ _id: 'p' }] })[0].amount, null);
+
   console.log('MOBILE_SESSION_VERIFIED');
 }
 

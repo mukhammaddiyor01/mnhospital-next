@@ -31,3 +31,7 @@ The planned mobile screens are written. What remains is verification and release
 ### Readiness estimate — 2026-12-01
 
 A judgement, not a measurement: patient screens written about 90% (missing card payment in the app, signup and social login, push notifications, splash); device verification about 60% (Android only); release work about 10% (icon done; no standalone build, signing, iOS or store listing). Overall about 65%.
+
+### Leaving the app — 2026-12-02
+
+Remaining website exits for a patient: card payment (Eximbay SDK runs in a browser; in-app needs a WebView dependency and the return flow, sandbox only today), account signup (`/account/join`; native signup needs a backend contract review first, see `NATIVE_SESSION_DESIGN.md`) and social login. Patient profile view/edit is not in the app.

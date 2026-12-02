@@ -70,3 +70,21 @@ export const parseMessages = (value: unknown): Message[] => list(value).map((ite
 })).reverse();
 
 export const MESSAGE_MAX = 2000;
+
+export interface Payment {
+  id: string;
+  provider: string;
+  status: string;
+  amount: number | null;
+  currency: string;
+  createdAt: string | null;
+}
+
+export const parsePayments = (value: unknown): Payment[] => list(value).map((item) => ({
+  id: id(item._id),
+  provider: String(item.paymentProvider ?? ''),
+  status: String(item.paymentStatus ?? ''),
+  amount: typeof item.paymentAmount === 'number' ? item.paymentAmount : null,
+  currency: String(item.paymentCurrency ?? ''),
+  createdAt: text(item.createdAt),
+}));

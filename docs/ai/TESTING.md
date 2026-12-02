@@ -271,3 +271,4 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 - The test patient session had expired (15-minute idle refresh window), so signed-in screens were not checked yet.
 - Changed after seeing it: chat screens now show the input first and newest messages first.
 - Not checked: signed-in like, follow, comment, message send, notifications, reports, checkout actions, advertisements (none visible in the scrolled area), light mode, KR/UZ, iOS.
+- Later on 2026-12-02, signed in by the user: notifications (two entries, unread marker and "Mark all as read"), messages (empty list), payments (one cash payment), and My page (the website-cancelled appointment showed CANCELLED while its booking order stayed PENDING) all loaded. Appointment cancel from the app, comment posting, like, follow, sending messages and chat were not run.

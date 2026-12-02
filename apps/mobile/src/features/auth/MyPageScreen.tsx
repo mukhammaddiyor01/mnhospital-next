@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, TextInput } from 'react-native';
+import { ActivityIndicator, Alert, StyleSheet, Text, TextInput } from 'react-native';
 import { radius, spacing, type } from '@mnhospital/design-tokens';
 import { Badge, Body, Button, SectionHeader, Title } from '../../ui/components';
 import { openWebsite } from '../../ui/Footer';
@@ -12,6 +12,7 @@ import type { Order } from '../booking/bookingModel';
 import { OrderCard } from '../booking/OrderCard';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
 import { fetchAccount, type Account } from './accountApi';
+import { authorizedQuery } from './authorizedQuery';
 import type { SessionFailure } from './sessionModel';
 import { failureOf, useSession } from './SessionProvider';
 
@@ -91,6 +92,20 @@ function AccountView() {
   }, [load]));
 
   const retry = () => load(new AbortController().signal);
+  // The server decides whether the appointment can still be cancelled; the list is re-read either way.
+  const confirmCancel = (appointmentId: string) => Alert.alert(t('appointment.cancel'), t('appointment.cancelHelp'), [
+    { text: t('common.close'), style: 'cancel' },
+    {
+      text: t('appointment.cancel'),
+      style: 'destructive',
+      onPress: () => {
+        controller.accessToken()
+          .then((token) => authorizedQuery(token, 'mutation($id: String!) { cancelAppointment(appointmentId: $id) { _id } }', { id: appointmentId }))
+          .catch((cause: unknown) => { if (failureOf(cause) === 'rejected') controller.expire(); })
+          .finally(retry);
+      },
+    },
+  ]);
 
   return (
     <>
@@ -113,15 +128,18 @@ function AccountView() {
             <GlassSurface key={item.id} style={styles.card}>
               <Text style={[styles.heading, { color: theme.navy }]}>{new Date(item.startsAt).toLocaleString(locale, { timeZone: 'Asia/Seoul' })}</Text>
               <Text style={[styles.body, { color: theme.text }]}>{item.status.replace(/_/g, ' ')} · {item.code}</Text>
+              {(item.status === 'PENDING' || item.status === 'CONFIRMED') && (
+                <Button secondary label={t('appointment.cancel')} onPress={() => confirmCancel(item.id)} />
+              )}
             </GlassSurface>
           ))}
           <Button secondary label={t('common.retry')} onPress={retry} />
         </>
       )}
       <Button label={t('notice.title')} onPress={() => router.push('/notifications')} />
+      <Button label={t('records.payments')} onPress={() => router.push('/payments')} />
       <Button label={t('records.reports')} onPress={() => router.push('/reports')} />
       <Button label={t('records.messages')} onPress={() => router.push('/messages')} />
-      <Button secondary hint={t('services.bookHint')} label={t('auth.website')} onPress={() => openWebsite('/mypage')} />
       <Button secondary label={t('auth.signOut')} onPress={() => controller.logout()} />
     </>
   );
