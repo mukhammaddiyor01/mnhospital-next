@@ -1,5 +1,9 @@
 # Next steps
 
+## Patient phone edit — 2026-12-02
+
+On a disposable Android test account, verify My page phone edit with a valid changed number, invalid format, duplicate number, retry and screen exit during a slow request; then re-open My page and verify the server value. Do not edit a real patient's contact details. The phone is the only native profile field edited so far; name, email and clinical profile fields need separate contracts and privacy review. The device shifted to another foreground app during this turn, so registration browser and phone edit UI were not validated on device. Keep the registration return check and appointment cancellation test gate below open.
+
 ## Registration handoff — 2026-12-02
 
 Check on Android and iOS that My page opens `/account/join` inside the Expo browser, closes back to native My page, and permits a newly registered test patient to sign in through the native session route. Use only a disposable test account. Registration currently starts a separate web session; native session creation is not inferred from browser completion. Review the backend duplicate-account exception logging and re-run a reachable dependency audit before release. Card payment still needs a server-confirmed payment handoff/return contract; social OAuth needs its own native redirect contract. Continue the My page and appointment-cancel device checks below.

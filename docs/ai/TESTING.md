@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-02 native phone edit
+
+- Node 22.20.0: `npm run mobile:typecheck`, `npm run test:mobile:session` (phone normalization, minimal mutation and response check, expected patient token, stale refresh rejection), `npm run test:mobile:a11y`, `npm run test:mobile:localization` (339 keys), and `git diff --check` passed. Android (1259 modules) and iOS (1265 modules) Metro exports passed after the final session guard change.
+- Android SM-A516N was connected and Expo Go opened from the existing Metro server. A screenshot showed the Home screen, but the foreground app changed to Instagram before My page could be inspected. No registration browser, phone edit, actual GraphQL mutation, signup, payment, or iOS device behavior was validated. No real patient contact was changed. The temporary screenshots were removed.
+
 ## 2026-12-02 in-app registration handoff
 
 - Node 22.20.0: `npm run mobile:typecheck`, `npm run test:mobile:localization` (334 keys), `git diff --check`, Android Metro export (1257 modules), and iOS Metro export (1263 modules) passed. Expo selected `expo-web-browser` ~58.1.0. The first install attempt under Node 20.10.0 failed on Expo's `parseEnv`; retry with Node 22 passed.

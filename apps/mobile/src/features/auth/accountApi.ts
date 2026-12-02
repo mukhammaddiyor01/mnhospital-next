@@ -43,3 +43,10 @@ export async function cancelAppointment(accessToken: string, appointmentId: stri
     'mutation($id: String!) { cancelAppointment(appointmentId: $id) { _id } }',
     { id: appointmentId });
 }
+
+export async function updatePhone(accessToken: string, patientId: string, phone: string): Promise<void> {
+  const data = await authorizedQuery(accessToken,
+    'mutation($input: MemberUpdate!) { updateMember(input: $input) { memberPhone } }',
+    { input: { _id: patientId, memberPhone: phone } });
+  if (data.updateMember?.memberPhone !== phone) throw new SessionError('unavailable');
+}

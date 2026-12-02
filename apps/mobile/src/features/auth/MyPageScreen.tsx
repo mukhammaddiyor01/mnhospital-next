@@ -12,6 +12,7 @@ import type { SessionFailure } from './sessionModel';
 import { failureOf, useSession } from './SessionProvider';
 import { useAccountViewModel } from './useAccountViewModel';
 import { useRegistration } from './useRegistration';
+import { usePhoneEditor } from './usePhoneEditor';
 
 const failureKeys = {
   rejected: 'auth.rejected', throttled: 'auth.throttled', disabled: 'auth.disabled', unavailable: 'common.unavailable',
@@ -65,6 +66,7 @@ function AccountView() {
   const { t, locale } = useMobileLocalization();
   const { controller } = useSession();
   const { account, orders, failed, reload, cancel, cancellingId, cancelFailed } = useAccountViewModel();
+  const phoneEditor = usePhoneEditor(reload);
   // The server decides whether the appointment can still be cancelled.
   const confirmCancel = (appointmentId: string) => Alert.alert(t('appointment.cancel'), t('appointment.cancelHelp'), [
     { text: t('common.close'), style: 'cancel' },
@@ -85,8 +87,25 @@ function AccountView() {
           <GlassSurface style={styles.card}>
             <Badge>{t('nav.myPage')}</Badge>
             <Title>{account.name}</Title>
-            {account.phone && <Body>{account.phone}</Body>}
+            {account.phone && !phoneEditor.editing && <Body>{account.phone}</Body>}
             {account.mail && <Body>{account.mail}</Body>}
+            {phoneEditor.editing ? (
+              <>
+                <TextInput accessibilityLabel={t('profile.phone')} autoComplete="tel" keyboardType="phone-pad"
+                  maxLength={24} onChangeText={phoneEditor.changePhone} placeholder={t('profile.phone')}
+                  placeholderTextColor={theme.muted} style={[styles.input, { color: theme.text, borderColor: theme.line, backgroundColor: theme.card }]}
+                  value={phoneEditor.phone} />
+                {phoneEditor.error && <Text accessibilityRole="alert" style={[styles.body, { color: theme.text }]}>
+                  {t(phoneEditor.error === 'invalid' ? 'profile.invalidPhone' : 'profile.saveFailed')}
+                </Text>}
+                {phoneEditor.saving ? <ActivityIndicator accessibilityLabel={t('common.loading')} color={theme.primary} /> : (
+                  <>
+                    <Button label={t('profile.savePhone')} onPress={() => { void phoneEditor.save(); }} />
+                    <Button secondary label={t('common.close')} onPress={phoneEditor.close} />
+                  </>
+                )}
+              </>
+            ) : <Button secondary label={t('profile.editPhone')} onPress={() => phoneEditor.begin(account.phone)} />}
           </GlassSurface>
           {orders.length > 0 && <SectionHeader title={t('booking.orders')} />}
           {orders.map((order) => <OrderCard key={order.id} order={order} />)}

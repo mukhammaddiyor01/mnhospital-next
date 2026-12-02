@@ -1,5 +1,7 @@
 # Security
 
+Phone editing uses the server's PATIENT guard and token-derived owner. The GraphQL input `_id` is required by the existing schema but explicitly ignored by the resolver for authority. `accessTokenFor` checks the expected patient and session generation before sending the mutation, so a delayed refresh cannot turn an old view's request into a write by a newly signed-in patient. `expireIfPatient` does not clear a different patient's session after an old request fails. No phone value, GraphQL variables, or raw server error is logged.
+
 The mobile registration button opens only the configured HTTPS origin's fixed `/account/join` path in Expo WebBrowser. It passes no token, patient ID, password, or clinical data through the URL. The resulting browser session is separate from the native SecureStore session; returning to the app requires native sign-in. The existing backend signup duplicate-account catch logs an exception message, which needs a backend privacy review before release. Card payment and social login still require separate handoff and return-flow reviews.
 
 Store mobile credentials only in Expo SecureStore. Never log tokens, passwords, patient/staff details, GraphQL variables, or raw server errors. Public API URL alone may be exposed through `EXPO_PUBLIC_`; private keys stay on the server or deployment storage. Notifications must use generic text without clinical details. Wipe owned private caches on account switch/logout. The historical credential finding and release restrictions remain documented in `docs/SECURITY_AUDIT.md`.

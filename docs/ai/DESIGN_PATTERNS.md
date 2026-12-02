@@ -23,3 +23,5 @@ Catalog filters live in route params (`useListFilter.ts`); results remount on a 
 Appointment cancellation follows the same boundary: `MyPageScreen` asks for confirmation and renders feedback; `useAppointmentCancellation` serializes the action and maps failure to UI state; `accountApi` owns the verified GraphQL mutation. The server remains authoritative for ownership and cancellability.
 
 `useAccountViewModel` owns the My page's account/order reads and reload lifecycle. A new reload cancels the previous request, and leaving the screen aborts the active request. `MyPageScreen` renders the current state and sends user actions to the hooks.
+
+For phone editing, `phoneModel` normalizes and validates user input, `accountApi` sends the minimal mutation, `usePhoneEditor` owns pending/error state and refresh, and `MyPageScreen` renders the form. `sessionController.accessTokenFor` rejects a request whose expected patient no longer owns the native session, including a session switch during refresh; `expireIfPatient` avoids clearing a different patient's session after a stale error.

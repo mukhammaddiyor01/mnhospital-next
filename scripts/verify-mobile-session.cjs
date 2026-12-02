@@ -14,7 +14,8 @@ const load = (name, requireDependency) => {
 const model = load('sessionModel');
 const { createSessionController } = load('sessionController', () => model);
 const query = load('authorizedQuery', (name) => (name.includes('sessionModel') ? model : {}));
-const { parseAccount } = load('accountApi', (name) => (name.includes('sessionModel') ? model : query));
+const { parseAccount, updatePhone } = load('accountApi', (name) => (name.includes('sessionModel') ? model : query));
+const phone = load('phoneModel');
 const booking = load('../booking/bookingModel', () => ({}));
 const checkout = load('../booking/checkoutModel', () => ({}));
 const records = load('../records/recordsModel', () => ({}));
@@ -48,6 +49,9 @@ async function main() {
   for (const bad of [null, {}, { ...make(1), accessExpiresAt: 'x' }]) assert.throws(() => model.parseSession(bad));
   assert.deepEqual([400, 401, 403, 404, 429, 500].map(model.failureFor),
     ['rejected', 'rejected', 'unavailable', 'disabled', 'throttled', 'unavailable']);
+  assert.equal(phone.preparePhone('010-1234-5678'), '01012345678');
+  assert.equal(phone.preparePhone('+82 (10) 1234 5678'), '+821012345678');
+  assert.equal(phone.preparePhone('123'), null);
 
   // Concurrent callers share one rotation and the new pair is stored
   let run = setup();
@@ -56,6 +60,10 @@ async function main() {
   assert.deepEqual(await Promise.all([run.controller.accessToken(), run.controller.accessToken()]), ['a2', 'a2']);
   assert.equal(run.state.refreshes, 1);
   assert.equal(run.state.stored.refreshToken, 'r2');
+  await assert.rejects(run.controller.accessTokenFor('another-patient'), { reason: 'rejected' });
+  assert.equal(await run.controller.accessTokenFor('p'), 'a2');
+  await run.controller.expireIfPatient('another-patient');
+  assert.equal(run.state.owner, 'p');
 
   // Rejected clears the session; a temporary failure keeps it
   run = setup({ api: { refresh: fail('rejected') } }, make(1));
@@ -76,7 +84,7 @@ async function main() {
   let release;
   run = setup({ api: { refresh: () => new Promise((resolve) => { release = resolve; }), logout: fail('unavailable') } });
   await run.controller.login('nick', 'secret');
-  const late = run.controller.accessToken();
+  const late = run.controller.accessTokenFor('p');
   await run.controller.logout();
   release(make(9, 10 * 60_000));
   await assert.rejects(late);
@@ -88,6 +96,14 @@ async function main() {
   assert.equal(parseAccount({ data }).name, 'n');
   assert.throws(() => parseAccount({ errors: [{ code: 'UNAUTHENTICATED' }], data: null }), { reason: 'rejected' });
   assert.throws(() => parseAccount({ data: null, errors: [{}] }), { reason: 'unavailable' });
+  query.authorizedQuery = async (_token, operation, variables) => {
+    assert.match(operation, /updateMember\(input:/);
+    assert.deepEqual(variables, { input: { _id: 'patient', memberPhone: '01012345678' } });
+    return { updateMember: { memberPhone: '01012345678' } };
+  };
+  await updatePhone('token', 'patient', '01012345678');
+  query.authorizedQuery = async () => ({ updateMember: { memberPhone: 'other' } });
+  await assert.rejects(updatePhone('token', 'patient', '01012345678'), { reason: 'unavailable' });
 
   // Booking rules
   assert.equal(booking.clinicMonth(Date.parse('2026-11-30T16:00:00Z')), '2026-12');

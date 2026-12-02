@@ -58,6 +58,11 @@ export function createSessionController(api: SessionApi, storage: SessionStorage
     return rotating;
   };
 
+  const getAccessToken = async () => {
+    if (!session) throw new SessionError('rejected');
+    return (expiresSoon(session, now()) ? await rotate() : session).accessToken;
+  };
+
   return {
     // Private data is shown only after the server accepts the stored credentials.
     async restore() {
@@ -74,9 +79,16 @@ export function createSessionController(api: SessionApi, storage: SessionStorage
       const next = await keep(await api.login(nick, password), owner);
       onChange(next.patientId);
     },
-    async accessToken() {
-      if (!session) throw new SessionError('rejected');
-      return (expiresSoon(session, now()) ? await rotate() : session).accessToken;
+    accessToken: getAccessToken,
+    async accessTokenFor(patientId: string) {
+      if (session?.patientId !== patientId) throw new SessionError('rejected');
+      const owner = generation;
+      const token = await getAccessToken();
+      if (owner !== generation || session?.patientId !== patientId) throw new SessionError('rejected');
+      return token;
+    },
+    async expireIfPatient(patientId: string) {
+      if (session?.patientId === patientId) await drop();
     },
     // Local sign-out is immediate; server revocation is attempted and not claimed if it fails.
     async logout() {

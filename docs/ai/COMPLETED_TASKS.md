@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-02: Added native My page phone editing using the verified PATIENT-only `updateMember` contract, with session-owner binding, client validation, duplicate-tap guard, generic failure, and refresh after save. Device interaction remains unverified.
+
 - 2026-12-02: Opened the existing public registration page with Expo's in-app browser from native My page, with localized handoff and generic failure feedback. Browser signup does not create a native session; device validation remains open.
 
 - 2026-11-25: Created the local `mobile` branch and added the initial Expo workspace, welcome view, view-model, design tokens, and monorepo guidance. npm install, mobile typecheck, Android bundle export, Expo dependency check, and web build passed; device validation remains open (see `TESTING.md`).

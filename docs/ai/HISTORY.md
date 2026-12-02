@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-02: Added an in-app patient phone edit slice and bound its token request to the current session owner.
+
 - 2026-12-02: Added the in-app registration browser handoff; native sign-in remains a separate action after web signup.
 
 - 2026-11-25: Initial mobile branch and staged monorepo layout. Web remains at root while the Expo workspace is introduced.
