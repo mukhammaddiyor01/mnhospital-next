@@ -43,3 +43,4 @@
 - 2026-12-01: Review pass without a device.
 - 2026-12-01: Removed five unused translation keys; typecheck, localization test (330 keys) and Android export passed.
 - 2026-12-02: Signed-in device pass; payments and appointment cancel.
+- 2026-12-02: Prevented duplicate appointment cancel taps and exposed generic failure feedback; live cancellation remains untested.

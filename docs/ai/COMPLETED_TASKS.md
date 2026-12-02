@@ -39,3 +39,4 @@
 - 2026-12-01: Added mobile comments, likes, doctor follow, notifications, advertisements, live chat and an app icon; not yet run on a device.
 - 2026-12-01: Fixed repeated read marking in mobile chat and ported the booking-detail style fix to `apps/web`.
 - 2026-12-02: Added payments history and appointment cancel to mobile; removed the My page website shortcut.
+- 2026-12-02: Added pending and generic failure feedback to mobile appointment cancellation so repeated taps do not submit duplicate mutations.

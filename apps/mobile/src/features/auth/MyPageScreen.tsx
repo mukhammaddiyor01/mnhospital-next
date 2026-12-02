@@ -68,6 +68,8 @@ function AccountView() {
   const [account, setAccount] = useState<Account | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [failed, setFailed] = useState(false);
+  const [cancellingId, setCancellingId] = useState<string | null>(null);
+  const [cancelFailed, setCancelFailed] = useState(false);
 
   const load = useCallback((signal: AbortSignal) => {
     setFailed(false);
@@ -99,10 +101,17 @@ function AccountView() {
       text: t('appointment.cancel'),
       style: 'destructive',
       onPress: () => {
+        if (cancellingId) return;
+        setCancellingId(appointmentId);
+        setCancelFailed(false);
         controller.accessToken()
           .then((token) => authorizedQuery(token, 'mutation($id: String!) { cancelAppointment(appointmentId: $id) { _id } }', { id: appointmentId }))
-          .catch((cause: unknown) => { if (failureOf(cause) === 'rejected') controller.expire(); })
-          .finally(retry);
+          .then(() => retry())
+          .catch((cause: unknown) => {
+            if (failureOf(cause) === 'rejected') controller.expire();
+            else setCancelFailed(true);
+          })
+          .finally(() => setCancellingId(null));
       },
     },
   ]);
@@ -124,12 +133,13 @@ function AccountView() {
           {orders.map((order) => <OrderCard key={order.id} order={order} />)}
           <SectionHeader title={`${t('nav.appointments')} (${account.total})`} />
           {!account.appointments.length && <Body muted>{t('common.empty')}</Body>}
+          {cancelFailed && <Text accessibilityRole="alert" style={[styles.body, { color: theme.text }]}>{t('common.unavailable')}</Text>}
           {account.appointments.map((item) => (
             <GlassSurface key={item.id} style={styles.card}>
               <Text style={[styles.heading, { color: theme.navy }]}>{new Date(item.startsAt).toLocaleString(locale, { timeZone: 'Asia/Seoul' })}</Text>
               <Text style={[styles.body, { color: theme.text }]}>{item.status.replace(/_/g, ' ')} · {item.code}</Text>
               {(item.status === 'PENDING' || item.status === 'CONFIRMED') && (
-                <Button secondary label={t('appointment.cancel')} onPress={() => confirmCancel(item.id)} />
+                <Button secondary label={t('appointment.cancel')} disabled={cancellingId !== null} onPress={() => confirmCancel(item.id)} />
               )}
             </GlassSurface>
           ))}

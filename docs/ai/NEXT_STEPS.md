@@ -35,3 +35,7 @@ A judgement, not a measurement: patient screens written about 90% (missing card 
 ### Leaving the app — 2026-12-02
 
 Remaining website exits for a patient: card payment (Eximbay SDK runs in a browser; in-app needs a WebView dependency and the return flow, sandbox only today), account signup (`/account/join`; native signup needs a backend contract review first, see `NATIVE_SESSION_DESIGN.md`) and social login. Patient profile view/edit is not in the app.
+
+### After the 2026-12-02 cancel feedback fix
+
+The local `mobile` branch and GitHub are synchronized through the preceding payment-history commit. Next verify appointment cancellation and its generic failure feedback with a disposable test appointment on Android, then check the account refresh and payment history after the server transition. Do not submit a mutation against a real patient booking. The current fix has typecheck, session regression and bundle-export evidence only.

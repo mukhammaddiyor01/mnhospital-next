@@ -31,18 +31,20 @@ export function Badge({ children }: { children: ReactNode }) {
   );
 }
 
-export function Button({ label, onPress, hint, secondary }: {
-  label: string; onPress: () => void; hint?: string; secondary?: boolean;
+export function Button({ label, onPress, hint, secondary, disabled = false }: {
+  label: string; onPress: () => void; hint?: string; secondary?: boolean; disabled?: boolean;
 }) {
   const theme = useTheme();
   return (
     <Pressable
       accessibilityHint={hint}
       accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [styles.button, secondary
         ? { borderWidth: 1, borderColor: theme.primary, backgroundColor: theme.primarySoft }
-        : { backgroundColor: theme.primary }, { opacity: pressed ? 0.8 : 1 }]}
+        : { backgroundColor: theme.primary }, { opacity: disabled ? 0.5 : pressed ? 0.8 : 1 }]}
     >
       <Text style={[styles.buttonText, { color: secondary ? theme.primary : theme.onPrimary }]}>{label}</Text>
     </Pressable>

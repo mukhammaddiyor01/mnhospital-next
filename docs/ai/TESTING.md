@@ -272,3 +272,10 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 - Changed after seeing it: chat screens now show the input first and newest messages first.
 - Not checked: signed-in like, follow, comment, message send, notifications, reports, checkout actions, advertisements (none visible in the scrolled area), light mode, KR/UZ, iOS.
 - Later on 2026-12-02, signed in by the user: notifications (two entries, unread marker and "Mark all as read"), messages (empty list), payments (one cash payment), and My page (the website-cancelled appointment showed CANCELLED while its booking order stayed PENDING) all loaded. Appointment cancel from the app, comment posting, like, follow, sending messages and chat were not run.
+
+## 2026-12-02 appointment cancel feedback
+
+- The mobile cancel action now disables repeated submissions and displays a localized generic failure on a temporary server error. An authenticated rejection still expires the session; the account reload runs only after a successful cancel.
+- Node 22.23.5 mobile typecheck, session/catalog/localization/accessibility checks, and Android/iOS Metro exports were run before this fix; repeat validation results for the fix are recorded below.
+- After the fix, Node 22.23.5 `mobile:typecheck` and `test:mobile:session` passed. Android (1250 modules) and iOS (1256 modules) Metro exports passed from `apps/mobile`. The first export attempt from the repository root failed because Expo is installed in the mobile workspace; rerunning from that workspace passed.
+- The connected Android device was detected, but no live cancel mutation was submitted. A bundle export does not establish that the updated button or failure feedback works on a device.
