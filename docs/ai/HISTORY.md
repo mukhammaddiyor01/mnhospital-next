@@ -45,3 +45,4 @@
 - 2026-12-02: Signed-in device pass; payments and appointment cancel.
 - 2026-12-02: Prevented duplicate appointment cancel taps and exposed generic failure feedback; live cancellation remains untested.
 - 2026-12-02: Moved appointment cancel request and pending/error orchestration out of the My page view; server policy unchanged.
+- 2026-12-02: Separated My page read lifecycle from presentation and ignored late reloads after leaving the screen.

@@ -284,3 +284,8 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 
 - Node 22.23.5 `mobile:typecheck`, `test:mobile:session`, and `git diff --check` passed. Offline Android (1251 modules) and iOS (1257 modules) Metro exports passed after moving the mutation to `accountApi` and orchestration to `useAppointmentCancellation`.
 - No live cancellation or device UI interaction was repeated. The server still decides appointment ownership and cancellability; this change only moves client responsibilities between modules.
+
+## 2026-12-02 My page view-model
+
+- Node 22.23.5 `mobile:typecheck` and `test:mobile:session` passed after moving account/order requests into `useAccountViewModel`; `git diff --check` passed. Offline Android (1252 modules) and iOS (1258 modules) Metro exports passed.
+- No live account switch, slow-request navigation, cancellation, or device UI run was performed for this refactor. The screen remains keyed by patient ID; the hook aborts stale reads when reloading or leaving focus.

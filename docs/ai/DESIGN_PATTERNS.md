@@ -21,3 +21,5 @@ The public catalog's adapter integration harness compiles the real model and ada
 Catalog filters live in route params (`useListFilter.ts`); results remount on a filter change so stale pages cannot mix. `buildInquiry` in the model owns the per-resolver input shapes.
 
 Appointment cancellation follows the same boundary: `MyPageScreen` asks for confirmation and renders feedback; `useAppointmentCancellation` serializes the action and maps failure to UI state; `accountApi` owns the verified GraphQL mutation. The server remains authoritative for ownership and cancellability.
+
+`useAccountViewModel` owns the My page's account/order reads and reload lifecycle. A new reload cancels the previous request, and leaving the screen aborts the active request. `MyPageScreen` renders the current state and sends user actions to the hooks.

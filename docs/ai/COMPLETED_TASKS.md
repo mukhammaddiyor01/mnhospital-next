@@ -41,3 +41,4 @@
 - 2026-12-02: Added payments history and appointment cancel to mobile; removed the My page website shortcut.
 - 2026-12-02: Added pending and generic failure feedback to mobile appointment cancellation so repeated taps do not submit duplicate mutations.
 - 2026-12-02: Separated appointment cancellation transport, request orchestration, and confirmation view into readable adapter/hook/screen modules.
+- 2026-12-02: Moved My page account/order loading and retry into a view-model hook with cancellation on reload and screen exit.

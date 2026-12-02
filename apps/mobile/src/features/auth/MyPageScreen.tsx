@@ -1,5 +1,5 @@
-import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { router } from 'expo-router';
+import { useState } from 'react';
 import { ActivityIndicator, Alert, StyleSheet, Text, TextInput } from 'react-native';
 import { radius, spacing, type } from '@mnhospital/design-tokens';
 import { Badge, Body, Button, SectionHeader, Title } from '../../ui/components';
@@ -7,14 +7,11 @@ import { openWebsite } from '../../ui/Footer';
 import { GlassSurface } from '../../ui/glass';
 import { Page } from '../../ui/page';
 import { useTheme } from '../../ui/theme';
-import { fetchOrders } from '../booking/bookingApi';
-import type { Order } from '../booking/bookingModel';
 import { OrderCard } from '../booking/OrderCard';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
-import { fetchAccount, type Account } from './accountApi';
 import type { SessionFailure } from './sessionModel';
 import { failureOf, useSession } from './SessionProvider';
-import { useAppointmentCancellation } from './useAppointmentCancellation';
+import { useAccountViewModel } from './useAccountViewModel';
 
 const failureKeys = {
   rejected: 'auth.rejected', throttled: 'auth.throttled', disabled: 'auth.disabled', unavailable: 'common.unavailable',
@@ -60,39 +57,12 @@ function SignIn() {
   );
 }
 
-// Account data lives only in this component's state and is dropped on sign-out or account change.
+// This view is keyed by patient ID, so private state is dropped on account change.
 function AccountView() {
   const theme = useTheme();
   const { t, locale } = useMobileLocalization();
   const { controller } = useSession();
-  const [account, setAccount] = useState<Account | null>(null);
-  const [orders, setOrders] = useState<Order[]>([]);
-  const [failed, setFailed] = useState(false);
-
-  const load = useCallback((signal: AbortSignal) => {
-    setFailed(false);
-    controller.accessToken()
-      .then((token) => Promise.all([fetchAccount(token, signal), fetchOrders(token, signal)]))
-      .then(([result, list]) => {
-        if (signal.aborted) return;
-        setAccount(result);
-        setOrders(list);
-      })
-      .catch((cause: unknown) => {
-        if (signal.aborted) return;
-        if (failureOf(cause) === 'rejected') controller.expire();
-        else setFailed(true);
-      });
-  }, [controller]);
-  // Reload on every visit so a booking made a moment ago is listed.
-  useFocusEffect(useCallback(() => {
-    const abort = new AbortController();
-    load(abort.signal);
-    return () => abort.abort();
-  }, [load]));
-
-  const retry = () => load(new AbortController().signal);
-  const { cancel, cancellingId, cancelFailed } = useAppointmentCancellation(retry);
+  const { account, orders, failed, reload, cancel, cancellingId, cancelFailed } = useAccountViewModel();
   // The server decides whether the appointment can still be cancelled.
   const confirmCancel = (appointmentId: string) => Alert.alert(t('appointment.cancel'), t('appointment.cancelHelp'), [
     { text: t('common.close'), style: 'cancel' },
@@ -107,7 +77,7 @@ function AccountView() {
     <>
       {!account && !failed && <ActivityIndicator accessibilityLabel={t('common.loading')} color={theme.primary} />}
       {failed && <Body>{t('common.unavailable')}</Body>}
-      {failed && <Button label={t('common.retry')} onPress={retry} />}
+      {failed && <Button label={t('common.retry')} onPress={reload} />}
       {account && (
         <>
           <GlassSurface style={styles.card}>
@@ -130,7 +100,7 @@ function AccountView() {
               )}
             </GlassSurface>
           ))}
-          <Button secondary label={t('common.retry')} onPress={retry} />
+          <Button secondary label={t('common.retry')} onPress={reload} />
         </>
       )}
       <Button label={t('notice.title')} onPress={() => router.push('/notifications')} />

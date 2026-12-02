@@ -41,3 +41,5 @@ Remaining website exits for a patient: card payment (Eximbay SDK runs in a brows
 The local `mobile` branch and GitHub are synchronized through the preceding payment-history commit. Next verify appointment cancellation and its generic failure feedback with a disposable test appointment on Android, then check the account refresh and payment history after the server transition. Do not submit a mutation against a real patient booking. The current fix has typecheck, session regression and bundle-export evidence only.
 
 The cancellation request is now in `accountApi`, its pending/error lifecycle in `useAppointmentCancellation`, and confirmation rendering in `MyPageScreen`. Device verification with a disposable appointment is still the next gate; bundle export does not close it.
+
+My page account/order requests now live in `useAccountViewModel`. Verify navigation away during a slow reload, account switch, and cancellation refresh on a real Android test session; current evidence covers typecheck, session regression and Metro exports.
