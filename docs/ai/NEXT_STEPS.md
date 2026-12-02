@@ -39,3 +39,5 @@ Remaining website exits for a patient: card payment (Eximbay SDK runs in a brows
 ### After the 2026-12-02 cancel feedback fix
 
 The local `mobile` branch and GitHub are synchronized through the preceding payment-history commit. Next verify appointment cancellation and its generic failure feedback with a disposable test appointment on Android, then check the account refresh and payment history after the server transition. Do not submit a mutation against a real patient booking. The current fix has typecheck, session regression and bundle-export evidence only.
+
+The cancellation request is now in `accountApi`, its pending/error lifecycle in `useAppointmentCancellation`, and confirmation rendering in `MyPageScreen`. Device verification with a disposable appointment is still the next gate; bundle export does not close it.

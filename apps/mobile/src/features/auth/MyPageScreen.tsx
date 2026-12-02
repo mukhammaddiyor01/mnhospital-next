@@ -12,9 +12,9 @@ import type { Order } from '../booking/bookingModel';
 import { OrderCard } from '../booking/OrderCard';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
 import { fetchAccount, type Account } from './accountApi';
-import { authorizedQuery } from './authorizedQuery';
 import type { SessionFailure } from './sessionModel';
 import { failureOf, useSession } from './SessionProvider';
+import { useAppointmentCancellation } from './useAppointmentCancellation';
 
 const failureKeys = {
   rejected: 'auth.rejected', throttled: 'auth.throttled', disabled: 'auth.disabled', unavailable: 'common.unavailable',
@@ -68,8 +68,6 @@ function AccountView() {
   const [account, setAccount] = useState<Account | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [failed, setFailed] = useState(false);
-  const [cancellingId, setCancellingId] = useState<string | null>(null);
-  const [cancelFailed, setCancelFailed] = useState(false);
 
   const load = useCallback((signal: AbortSignal) => {
     setFailed(false);
@@ -94,25 +92,14 @@ function AccountView() {
   }, [load]));
 
   const retry = () => load(new AbortController().signal);
-  // The server decides whether the appointment can still be cancelled; the list is re-read either way.
+  const { cancel, cancellingId, cancelFailed } = useAppointmentCancellation(retry);
+  // The server decides whether the appointment can still be cancelled.
   const confirmCancel = (appointmentId: string) => Alert.alert(t('appointment.cancel'), t('appointment.cancelHelp'), [
     { text: t('common.close'), style: 'cancel' },
     {
       text: t('appointment.cancel'),
       style: 'destructive',
-      onPress: () => {
-        if (cancellingId) return;
-        setCancellingId(appointmentId);
-        setCancelFailed(false);
-        controller.accessToken()
-          .then((token) => authorizedQuery(token, 'mutation($id: String!) { cancelAppointment(appointmentId: $id) { _id } }', { id: appointmentId }))
-          .then(() => retry())
-          .catch((cause: unknown) => {
-            if (failureOf(cause) === 'rejected') controller.expire();
-            else setCancelFailed(true);
-          })
-          .finally(() => setCancellingId(null));
-      },
+      onPress: () => { void cancel(appointmentId); },
     },
   ]);
 

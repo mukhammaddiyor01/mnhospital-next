@@ -279,3 +279,8 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 - Node 22.23.5 mobile typecheck, session/catalog/localization/accessibility checks, and Android/iOS Metro exports were run before this fix; repeat validation results for the fix are recorded below.
 - After the fix, Node 22.23.5 `mobile:typecheck` and `test:mobile:session` passed. Android (1250 modules) and iOS (1256 modules) Metro exports passed from `apps/mobile`. The first export attempt from the repository root failed because Expo is installed in the mobile workspace; rerunning from that workspace passed.
 - The connected Android device was detected, but no live cancel mutation was submitted. A bundle export does not establish that the updated button or failure feedback works on a device.
+
+## 2026-12-02 cancellation layer refactor
+
+- Node 22.23.5 `mobile:typecheck`, `test:mobile:session`, and `git diff --check` passed. Offline Android (1251 modules) and iOS (1257 modules) Metro exports passed after moving the mutation to `accountApi` and orchestration to `useAppointmentCancellation`.
+- No live cancellation or device UI interaction was repeated. The server still decides appointment ownership and cancellability; this change only moves client responsibilities between modules.

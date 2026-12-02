@@ -37,3 +37,9 @@ export function parseAccount(body: unknown): Account {
 export async function fetchAccount(accessToken: string, signal: AbortSignal): Promise<Account> {
   return parseAccount({ data: await authorizedQuery(accessToken, QUERY, { input: { page: 1, limit: 10 } }, signal) });
 }
+
+export async function cancelAppointment(accessToken: string, appointmentId: string): Promise<void> {
+  await authorizedQuery(accessToken,
+    'mutation($id: String!) { cancelAppointment(appointmentId: $id) { _id } }',
+    { id: appointmentId });
+}

@@ -19,3 +19,5 @@ Public services keeps reload ownership in `useServicesViewModel.ts`: retry and p
 The public catalog's adapter integration harness compiles the real model and adapter together with a mocked anonymous transport. It proves the selected fields, request boundary, generic failure mapping, and cleanup behavior without calling a live endpoint or using patient data.
 
 Catalog filters live in route params (`useListFilter.ts`); results remount on a filter change so stale pages cannot mix. `buildInquiry` in the model owns the per-resolver input shapes.
+
+Appointment cancellation follows the same boundary: `MyPageScreen` asks for confirmation and renders feedback; `useAppointmentCancellation` serializes the action and maps failure to UI state; `accountApi` owns the verified GraphQL mutation. The server remains authoritative for ownership and cancellability.
