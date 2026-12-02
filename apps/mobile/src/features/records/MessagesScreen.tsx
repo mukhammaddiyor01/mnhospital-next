@@ -69,20 +69,20 @@ function Chat({ conversationId }: { conversationId: string }) {
 
   return (
     <>
-      <Loading pending={!data} failed={failed} onRetry={reload} />
-      {data?.length === 0 && <Body muted>{t('records.noMessages')}</Body>}
-      {data?.map((message) => (
-        <GlassSurface key={message.id} style={[styles.bubble, message.mine ? styles.mine : styles.theirs]}>
-          <Text selectable style={[styles.body, { color: theme.text }]}>{message.text}</Text>
-          {message.createdAt && <Text style={[styles.small, { color: theme.muted }]}>{new Date(message.createdAt).toLocaleString(locale)}</Text>}
-        </GlassSurface>
-      ))}
       <TextInput accessibilityLabel={t('records.write')} maxLength={MESSAGE_MAX} multiline onChangeText={setDraft}
         placeholder={t('records.write')} placeholderTextColor={theme.muted}
         style={[styles.input, { color: theme.text, borderColor: theme.line, backgroundColor: theme.card }]} value={draft} />
       {unconfirmed && <Text accessibilityRole="alert" style={[styles.body, { color: theme.text }]}>{t('records.unconfirmed')}</Text>}
       {sending ? <ActivityIndicator accessibilityLabel={t('common.loading')} color={theme.primary} />
         : <Button label={t('chat.send')} onPress={send} />}
+      <Loading pending={!data} failed={failed} onRetry={reload} />
+      {data?.length === 0 && <Body muted>{t('records.noMessages')}</Body>}
+      {data && [...data].reverse().map((message) => (
+        <GlassSurface key={message.id} style={[styles.bubble, message.mine ? styles.mine : styles.theirs]}>
+          <Text selectable style={[styles.body, { color: theme.text }]}>{message.text}</Text>
+          {message.createdAt && <Text style={[styles.small, { color: theme.muted }]}>{new Date(message.createdAt).toLocaleString(locale)}</Text>}
+        </GlassSurface>
+      ))}
     </>
   );
 }

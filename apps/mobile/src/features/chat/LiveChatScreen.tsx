@@ -17,21 +17,22 @@ export function LiveChatScreen() {
     <DetailPage title={t('chat.live')}>
       <Body muted>{connected ? `${t('chat.online')}: ${online ?? '—'}` : t('chat.connecting')}</Body>
       <Body muted>{t('chat.publicNotice')}</Body>
-      {!connected && <ActivityIndicator accessibilityLabel={t('chat.connecting')} color={theme.primary} />}
-      {connected && !messages.length && <Body muted>{t('records.noMessages')}</Body>}
-      {messages.map((message) => (
-        <GlassSurface key={message.id} style={styles.bubble}>
-          <Text style={[styles.name, { color: theme.primary }]}>{message.name}</Text>
-          <Text selectable style={[styles.body, { color: theme.text }]}>{message.text}</Text>
-          <Text style={[styles.small, { color: theme.muted }]}>{new Date(message.createdAt).toLocaleString(locale)}</Text>
-        </GlassSurface>
-      ))}
       <TextInput accessibilityLabel={t('records.write')} maxLength={CHAT_MAX} multiline onChangeText={setDraft}
         placeholder={t('records.write')} placeholderTextColor={theme.muted}
         style={[styles.input, { color: theme.text, borderColor: theme.line, backgroundColor: theme.card }]} value={draft} />
       {failed && <Text accessibilityRole="alert" style={[styles.body, { color: theme.text }]}>{t('records.unconfirmed')}</Text>}
       {sending ? <ActivityIndicator accessibilityLabel={t('common.loading')} color={theme.primary} />
         : <Button label={t('chat.send')} onPress={() => send(draft, () => setDraft(''))} />}
+      {!connected && <ActivityIndicator accessibilityLabel={t('chat.connecting')} color={theme.primary} />}
+      {connected && !messages.length && <Body muted>{t('records.noMessages')}</Body>}
+      {/* Newest first, so the latest message is visible without scrolling. */}
+      {[...messages].reverse().map((message) => (
+        <GlassSurface key={message.id} style={styles.bubble}>
+          <Text style={[styles.name, { color: theme.primary }]}>{message.name}</Text>
+          <Text selectable style={[styles.body, { color: theme.text }]}>{message.text}</Text>
+          <Text style={[styles.small, { color: theme.muted }]}>{new Date(message.createdAt).toLocaleString(locale)}</Text>
+        </GlassSurface>
+      ))}
     </DetailPage>
   );
 }

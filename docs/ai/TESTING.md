@@ -264,3 +264,10 @@ Record distinct evidence for web build, mobile typecheck, Metro start, simulator
 
 - Fixed: an open mobile chat marked messages read on every 10-second poll even when nothing was unread; now only for unread incoming messages (`test:mobile:session` covers the flag). Typecheck, mobile tests and Android export passed.
 - Ported the website booking-detail style fix into `apps/web`. `npm run build` passed in a clean copy with `npm ci`. In the local checkout it fails because a stray `apps/web/node_modules/react` duplicates the hoisted React; `npm ci` should clear it (not run).
+
+## 2026-12-02 device pass (Android SM-A516N, Expo Go, wireless adb, signed out)
+
+- Seen and working: Home (hero, counts 14/16, promo offers from the server, discounted services section), doctor detail (new message, like and comment blocks), public live chat (guest connection, history, online count).
+- The test patient session had expired (15-minute idle refresh window), so signed-in screens were not checked yet.
+- Changed after seeing it: chat screens now show the input first and newest messages first.
+- Not checked: signed-in like, follow, comment, message send, notifications, reports, checkout actions, advertisements (none visible in the scrolled area), light mode, KR/UZ, iOS.
