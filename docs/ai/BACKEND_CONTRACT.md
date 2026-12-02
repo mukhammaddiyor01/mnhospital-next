@@ -1,5 +1,9 @@
 # Backend contract
 
+## Registration handoff — 2026-12-02
+
+The current web `signup(input: MemberInput!)` mutation creates a PATIENT account and starts a browser session via `SessionLoginInterceptor`. The backend `MemberInput` requires a 3–30 character nickname, 8–32 character password, and a validated phone; `member.service.ts` forces the PATIENT role. Its browser response does not provide the native refresh credential required by mobile session restoration. Mobile therefore opens the existing `/account/join` page in an Expo in-app browser and requires a separate native sign-in afterward. No browser cookie or signup response is imported into SecureStore. The backend's duplicate-account catch currently logs the raw exception message; review that logging before treating native signup or registration privacy as release-ready.
+
 The API is a separate NestJS GraphQL repository. Current browser auth uses a bearer access JWT and role-scoped HttpOnly refresh cookies. A patient-only native HTTP contract and shared login limits exist on the separate backend branch `codex/native-patient-session` through `1e0e7af`, disabled by default; they are not deployed or connected to mobile. Do not claim mobile login works or reuse browser session modules. Verify role selection, CSRF/origin behavior, and ownership checks before connecting authentication. Request-body role and patient IDs are never authority. See `docs/AUTH_SESSIONS.md` and `docs/ROLE_SESSIONS.md` for browser behavior.
 
 ## Native session audit — 2026-11-26

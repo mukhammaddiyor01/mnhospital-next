@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-02 in-app registration handoff
+
+- Node 22.20.0: `npm run mobile:typecheck`, `npm run test:mobile:localization` (334 keys), `git diff --check`, Android Metro export (1257 modules), and iOS Metro export (1263 modules) passed. Expo selected `expo-web-browser` ~58.1.0. The first install attempt under Node 20.10.0 failed on Expo's `parseEnv`; retry with Node 22 passed.
+- No registration submission, in-app browser interaction, native sign-in after registration, standalone build, or device/iOS UI check was performed. The new package install reported two audit advisories, but `npm audit --omit=dev` could not reach the npm registry, so their current scope was not verified. No payment or social-login flow changed.
+
 Record distinct evidence for web build, mobile typecheck, Metro start, simulator/device launch, browser checks, API contract tests, and backend ownership tests. A passing typecheck is not a device test. The initial welcome screen needs a typecheck and native launch before claiming it runs on a device. Existing web checks remain in `.github/workflows/quality.yml`.
 
 ## 2026-11-25 initial checks

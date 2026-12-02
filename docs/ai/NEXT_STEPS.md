@@ -1,5 +1,9 @@
 # Next steps
 
+## Registration handoff — 2026-12-02
+
+Check on Android and iOS that My page opens `/account/join` inside the Expo browser, closes back to native My page, and permits a newly registered test patient to sign in through the native session route. Use only a disposable test account. Registration currently starts a separate web session; native session creation is not inferred from browser completion. Review the backend duplicate-account exception logging and re-run a reachable dependency audit before release. Card payment still needs a server-confirmed payment handoff/return contract; social OAuth needs its own native redirect contract. Continue the My page and appointment-cancel device checks below.
+
 Next: the catalog tabs, details, images, dark mode and language switching passed an Android Expo Go check (see `TESTING.md`). Still check light mode, pagination, pull-to-refresh, error states, screen reader, dynamic type, the opened booking page, iOS and a standalone build. This supersedes the older welcome/services-only wording below.
 
 Follow the ordered gates in `ROADMAP.md`. Public mobile transport hardening is implemented; an Android Expo Go smoke check passed, while the broader device validation gate remains open. Backend native session release work can progress without treating that gate as passed.
@@ -23,7 +27,7 @@ The planned mobile screens are written. What remains is verification and release
 1. Run on a device: everything added since 2026-11-30 (see `TESTING.md`): payment actions, reports, messages, comments, likes, follow, notifications, advertisements, live chat, in light and dark, KR and UZ. Posting, chat and messages are visible to real users, so use test content only.
 2. Standalone Android install (deferred by the user): JDK 17 and Android SDK, set `android.package` (proposed `uz.mnhospital.app`), release APK with the debug key. Confirm before starting.
 3. Before release: backend rate-limit/IP and log checks, expiry and refresh, account switch, offline sign-out, blocked account, reinstall, iOS, screen reader, large text, store assets and signing.
-4. Not in the app: card payment (website), footer social links, splash screen, push notifications, staff roles, social login and signup.
+4. Not in the app: card payment (website), footer social links, splash screen, push notifications, staff roles, social login and native signup. Website signup opens in an in-app browser; its native sign-in handoff needs a device check.
 5. Server cleanup (user's): block the test patient, cancel test bookings, remove `/root/mnhospital.env.bak`.
 6. The booking-detail style fix is on `master` and now in `apps/web` here. Run `npm ci` locally before a web build (stray duplicate React). CI `verify` fails on the older `verify-doctor-directory` check.
 7. `yarn.lock` was not updated for `expo-blur` and `expo-linear-gradient`; the repository installs with `package-lock.json`.
@@ -34,7 +38,7 @@ A judgement, not a measurement: patient screens written about 90% (missing card 
 
 ### Leaving the app — 2026-12-02
 
-Remaining website exits for a patient: card payment (Eximbay SDK runs in a browser; in-app needs a WebView dependency and the return flow, sandbox only today), account signup (`/account/join`; native signup needs a backend contract review first, see `NATIVE_SESSION_DESIGN.md`) and social login. Patient profile view/edit is not in the app.
+Remaining website exits for a patient: card payment (Eximbay SDK runs in a browser; in-app payment needs a server-confirmed handoff and return flow) and social login. Account signup now opens `/account/join` in an Expo in-app browser, with separate native sign-in afterward; a fully native signup still needs a backend session contract. Patient profile view/edit is not in the app.
 
 ### After the 2026-12-02 cancel feedback fix
 

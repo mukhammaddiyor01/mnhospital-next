@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { ActivityIndicator, Alert, StyleSheet, Text, TextInput } from 'react-native';
 import { radius, spacing, type } from '@mnhospital/design-tokens';
 import { Badge, Body, Button, SectionHeader, Title } from '../../ui/components';
-import { openWebsite } from '../../ui/Footer';
 import { GlassSurface } from '../../ui/glass';
 import { Page } from '../../ui/page';
 import { useTheme } from '../../ui/theme';
@@ -12,6 +11,7 @@ import { useMobileLocalization } from '../localization/MobileLocalizationProvide
 import type { SessionFailure } from './sessionModel';
 import { failureOf, useSession } from './SessionProvider';
 import { useAccountViewModel } from './useAccountViewModel';
+import { useRegistration } from './useRegistration';
 
 const failureKeys = {
   rejected: 'auth.rejected', throttled: 'auth.throttled', disabled: 'auth.disabled', unavailable: 'common.unavailable',
@@ -25,6 +25,7 @@ function SignIn() {
   const [password, setPassword] = useState('');
   const [failure, setFailure] = useState<SessionFailure | null>(null);
   const [sending, setSending] = useState(false);
+  const registration = useRegistration();
   // Same length rules the server validates.
   const ready = nick.trim().length >= 3 && password.length >= 5;
   const submit = async () => {
@@ -52,7 +53,8 @@ function SignIn() {
       {failure && <Text accessibilityRole="alert" style={[styles.body, { color: theme.text }]}>{t(failureKeys[failure])}</Text>}
       {sending ? <ActivityIndicator accessibilityLabel={t('common.loading')} color={theme.primary} />
         : <Button label={t('auth.signIn')} onPress={submit} />}
-      <Button secondary hint={t('services.bookHint')} label={t('auth.join')} onPress={() => openWebsite('/account/join')} />
+      {registration.failed && <Text accessibilityRole="alert" style={[styles.body, { color: theme.text }]}>{t('auth.joinFailed')}</Text>}
+      <Button secondary disabled={registration.opening} hint={t('auth.joinHelp')} label={t('auth.join')} onPress={() => { void registration.open(); }} />
     </GlassSurface>
   );
 }
