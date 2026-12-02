@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-02: Prepared the next-day mobile handoff, corrected stale README/next-step statements, and recorded the separate automated versus device evidence. No new app behavior was added.
+
 - 2026-12-02: Added native My page phone editing using the verified PATIENT-only `updateMember` contract, with session-owner binding, client validation, duplicate-tap guard, generic failure, and refresh after save. Device interaction remains unverified.
 
 - 2026-12-02: Opened the existing public registration page with Expo's in-app browser from native My page, with localized handoff and generic failure feedback. Browser signup does not create a native session; device validation remains open.

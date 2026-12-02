@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-02: Stopped at the user's request; documented the 2026-12-03 resume order and open Android checks.
+
 - 2026-12-02: Added an in-app patient phone edit slice and bound its token request to the current session owner.
 
 - 2026-12-02: Added the in-app registration browser handoff; native sign-in remains a separate action after web signup.

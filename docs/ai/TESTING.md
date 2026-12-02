@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-02 pause and handoff
+
+- This update changes Markdown only. The last mobile code validation remains the native phone edit entry below: Node 22.20.0 typecheck, session/accessibility/localization checks and Android/iOS Metro exports passed. Neither the registration handoff nor phone edit was exercised on the device, and no real patient contact or booking was changed.
+- At pause, `mobile` pointed to pushed `d3e995c` with a clean worktree. This documentation handoff was checked with `git diff --check`; no web build, mobile bundle, live API, or device check was repeated for this Markdown-only change.
+
 ## 2026-12-02 native phone edit
 
 - Node 22.20.0: `npm run mobile:typecheck`, `npm run test:mobile:session` (phone normalization, minimal mutation and response check, expected patient token, stale refresh rejection), `npm run test:mobile:a11y`, `npm run test:mobile:localization` (339 keys), and `git diff --check` passed. Android (1259 modules) and iOS (1265 modules) Metro exports passed after the final session guard change.

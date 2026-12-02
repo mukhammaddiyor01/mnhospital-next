@@ -1,5 +1,14 @@
 # Next steps
 
+## Paused handoff — 2026-12-02 (resume 2026-12-03, Asia/Seoul)
+
+Work stopped at the user's request after `d3e995c` (`feat: edit patient phone in mobile`) was pushed to `origin/mobile`; the `mobile` checkout was clean and synchronized at pause. Start tomorrow by checking branch, remote, status, root/mobile `AGENTS.md`, `SKILLS.md`, the relevant skill, and this handoff. Do not assume a Metro process, ADB connection, or patient session remains active overnight.
+
+1. With the phone available for testing, verify the existing signup button opens `/account/join` in Expo's in-app browser and closes back to native My page. A web signup does not establish a native session. Do not create an account unless using disposable test details.
+2. On a disposable signed-in patient, check native phone editing: invalid format, one valid changed number, duplicate-number failure, return/reload, and leaving during a slow request. Avoid real patient contact changes. Check the account switch guard separately.
+3. With a disposable appointment only, verify appointment cancellation, generic failure feedback, and account/order refresh. Do not mutate a real booking.
+4. Keep card payment and social OAuth on their existing boundaries until server-confirmed handoff/return contracts are reviewed. Recheck the backend signup exception log and dependency advisories before release. Android and iOS exports are recorded in `TESTING.md`; they are not device validation.
+
 ## Patient phone edit — 2026-12-02
 
 On a disposable Android test account, verify My page phone edit with a valid changed number, invalid format, duplicate number, retry and screen exit during a slow request; then re-open My page and verify the server value. Do not edit a real patient's contact details. The phone is the only native profile field edited so far; name, email and clinical profile fields need separate contracts and privacy review. The device shifted to another foreground app during this turn, so registration browser and phone edit UI were not validated on device. Keep the registration return check and appointment cancellation test gate below open.
@@ -12,7 +21,7 @@ Next: the catalog tabs, details, images, dark mode and language switching passed
 
 Follow the ordered gates in `ROADMAP.md`. Public mobile transport hardening is implemented; an Android Expo Go smoke check passed, while the broader device validation gate remains open. Backend native session release work can progress without treating that gate as passed.
 
-Use `SKILLS.md` and the nearest `AGENTS.md` for the next feature. The mobile welcome screen still needs device/simulator validation; the native session contract remains the gate before login. The web move to `apps/web` remains a separate migration.
+The following older roadmap notes remain for historical context. Native patient login and the `apps/web` move were implemented later; their remaining device, backend and release gates are tracked in the current handoff above and `TESTING.md`.
 
 1. Continue device validation. Android 13 Samsung SM-A516N in Expo Go passed the portrait welcome screen, EN/KR/UZ switching, Korean/Uzbek wrapping, cross-route Korean state, Home navigation, and generic no-API retry state. Still check a reachable HTTPS catalog, pagination uniqueness, pull-to-refresh, timeout, screen-reader labels/order/announcements, dynamic type, 44-point targets, contrast, dark mode, small/large screens, iOS, and a standalone installed build. `simctl` remains unavailable.
 2. Complete the patient-first backend route at `mnhospital` branch `codex/native-patient-session` (`1e0e7af`): use a disposable isolated Mongo database to verify atomic rate counters/session persistence, then verify the real proxy hop, forwarded HTTPS, 8 KiB body limit, and generic errors in a non-production ingress environment. Browser/native mock regressions and log redaction passed. The route remains disabled by default; application data and deployment require explicit authorization.
@@ -42,11 +51,11 @@ A judgement, not a measurement: patient screens written about 90% (missing card 
 
 ### Leaving the app — 2026-12-02
 
-Remaining website exits for a patient: card payment (Eximbay SDK runs in a browser; in-app payment needs a server-confirmed handoff and return flow) and social login. Account signup now opens `/account/join` in an Expo in-app browser, with separate native sign-in afterward; a fully native signup still needs a backend session contract. Patient profile view/edit is not in the app.
+Remaining website exits for a patient: card payment (Eximbay SDK runs in a browser; in-app payment needs a server-confirmed handoff and return flow) and social login. Account signup now opens `/account/join` in an Expo in-app browser, with separate native sign-in afterward; a fully native signup still needs a backend session contract. My page displays basic account details and now edits the phone number; name, email and clinical profile editing remain open.
 
 ### After the 2026-12-02 cancel feedback fix
 
-The local `mobile` branch and GitHub are synchronized through the preceding payment-history commit. Next verify appointment cancellation and its generic failure feedback with a disposable test appointment on Android, then check the account refresh and payment history after the server transition. Do not submit a mutation against a real patient booking. The current fix has typecheck, session regression and bundle-export evidence only.
+Appointment cancellation and its generic failure feedback still need a disposable test appointment on Android, followed by an account refresh and payment history check. Do not submit a mutation against a real patient booking. The code has typecheck, session regression and bundle-export evidence only.
 
 The cancellation request is now in `accountApi`, its pending/error lifecycle in `useAppointmentCancellation`, and confirmation rendering in `MyPageScreen`. Device verification with a disposable appointment is still the next gate; bundle export does not close it.
 
