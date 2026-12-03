@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-03: Paused at the user's request, recorded the 2026-12-04 resume order and the remaining native signup, privacy, device and payment gates. No application code or patient data changed in this handoff.
+
 - 2026-12-03: Replaced the web signup Custom Tab with a native patient registration form and minimal GraphQL request, followed by separate native sign-in. Android Expo Go confirmed form entry, local validation and return to My page; real account creation remains untested.
 
 - 2026-12-03: Updated Expo/Router patch versions and exact transitive dependency overrides. Clean npm install, production audit, fingerprint, web build, typechecks, mobile regressions, and Android/iOS Metro exports passed. USB Android confirmed the signup Custom Tab opens and the form is readable with Chrome Desktop site off; its X returned to Expo Go home, leaving the standalone return gate open.

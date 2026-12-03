@@ -1,5 +1,9 @@
 # Testing
 
+## 2026-12-03 pause and handoff
+
+- This pause update changes Markdown only. Last code evidence is the native registration entry below: typecheck, session/localization/accessibility/catalog regressions, Android/iOS Metro exports, and Android Expo Go UI/navigation check. No real signup, cookie-isolation test, standalone build, iOS device run, or backend/deployment validation was performed. The Metro process was stopped after the device check.
+
 ## 2026-12-03 native registration
 
 - Node 22.20.0 mobile typecheck, mobile session regression (including name/phone/username/password validation and a mocked minimal GraphQL signup request), localization regression (346 keys), accessibility and catalog regressions, and separate Android/iOS Metro exports passed. Web code was not changed; the earlier web build result is in the dependency entry below.

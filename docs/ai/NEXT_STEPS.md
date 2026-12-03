@@ -1,5 +1,14 @@
 # Next steps
 
+## Paused handoff — 2026-12-03 (resume 2026-12-04, Asia/Seoul)
+
+Stopped at the user's request after `c38d7e7` (`feat: register patients in mobile`) was pushed to `origin/mobile`. The `mobile` checkout was clean and synchronized at pause. The Android Expo Go Metro process was stopped; do not assume USB, ADB, API reachability, or a patient session persists tomorrow. Start by checking Git status, remote and branch, then read the root/mobile agent rules, skills, and this handoff. This section supersedes the older signup-browser resume instructions below.
+
+1. Verify native signup against an isolated test backend with disposable details only: one creation, native login, duplicate username/phone, uncertain response, password clearing, and account switch. Confirm the backend revision redacts duplicate-key logs. Check whether the GraphQL signup interceptor's browser cookie is stored or sent by Expo fetch on Android and iOS; if isolation fails, design a native signup endpoint without browser cookie issuance. Do not use a real patient identity.
+2. With disposable patient data, finish the pending phone-edit and appointment-cancel device checks. Never change a real contact or booking for validation.
+3. Review a server-confirmed Eximbay card payment handoff and return contract, then separate social OAuth redirects. Current card payment opens the website; social login has no native path. Keep payment credentials out of an unreviewed WebView.
+4. Standalone Android installation remains deferred by the user; iOS device, release, deployment and clinical privacy gates remain open. Bundle exports and the Android Expo Go UI check do not close them.
+
 ## Resume after native registration — 2026-12-03
 
 The prior Chrome Custom Tab signup return problem is avoided by a native registration form. The USB Android UI, local validation and native Sign in navigation passed, but no account was created. With disposable test details and an isolated test backend, verify one signup and native login, duplicate username/phone feedback, lost-response behavior, password clearing, account switch, backend log redaction, and whether the GraphQL signup response's browser cookie is stored or sent by Expo fetch on Android and iOS. If cookie isolation cannot be established, add a backend native signup route without a browser session. Do not submit a real patient identity. After that, examine a server-confirmed Eximbay card handoff and return flow, then separate social OAuth redirect contracts; neither should acquire credentials or payment data through an unreviewed WebView. Current card payment still opens the website. Standalone Android and iOS device checks remain open.
