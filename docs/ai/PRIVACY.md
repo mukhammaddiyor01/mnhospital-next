@@ -1,5 +1,7 @@
 # Mobile privacy boundaries
 
+Native signup holds full name, phone, username and password only in the mounted form. The password is cleared after a completed or unconfirmed request; all form state is discarded when the screen unmounts. The app requests no role or patient ID, logs no submitted values, and does not explicitly persist signup form fields. The backend creates the account and hashes the password under its own retention policy. The existing GraphQL interceptor may set a browser cookie; verify native fetch cookie behavior and deployed backend log redaction before release.
+
 My page phone edit sends the current phone only to the authenticated GraphQL mutation. The entered value remains in the mounted screen's memory, is not copied to SecureStore or logs, and is discarded when the account view unmounts. The backend retains the updated contact field under its existing account policy; the mobile app does not set retention. Email remains read only in the native view.
 
 Public catalog: services, public doctor profiles and published articles, with their images, are fetched anonymously. No patient ID, token, location, contact, or device identifier is included. The current app does not collect analytics or request camera, microphone, location, contacts, or notification permission.

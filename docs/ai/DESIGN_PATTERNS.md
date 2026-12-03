@@ -1,5 +1,7 @@
 # Design patterns
 
+Native registration uses the existing feature boundary: `register.tsx` selects the screen, `RegisterScreen` renders inputs and feedback, `useRegistrationViewModel` guards submission and clears the password, `registrationApi` sends one HTTPS GraphQL mutation, and `registrationModel` prepares only the four allowed input fields. Browser cookies are not used to establish native identity.
+
 Organize each mobile feature as `app/` route → `src/features/<name>/` view → view-model hook → API adapter → pure model. The initial home feature has a view and view-model only because no API operation is connected. Use explicit function names, small modules, typed inputs, and readable error states. Avoid a generic service layer with no concrete behavior.
 
 For a feature with real data, the route chooses the screen; the screen renders state and forwards events; the view-model controls request lifecycle; the adapter calls GraphQL or device APIs; the model contains pure rules and contract types. Dependencies point toward pure rules. A screen must not call SecureStore or decide server permission, and a model must not import React.

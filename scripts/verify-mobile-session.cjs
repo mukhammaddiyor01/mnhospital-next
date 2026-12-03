@@ -16,6 +16,11 @@ const { createSessionController } = load('sessionController', () => model);
 const query = load('authorizedQuery', (name) => (name.includes('sessionModel') ? model : {}));
 const { parseAccount, updatePhone } = load('accountApi', (name) => (name.includes('sessionModel') ? model : query));
 const phone = load('phoneModel');
+const registration = load('registrationModel', () => phone);
+const registrationApi = load('registrationApi', () => ({
+  createRequestSignal: (signal) => ({ signal, dispose: () => {} }),
+  publicApiUrl: () => 'https://example.test/graphql',
+}));
 const booking = load('../booking/bookingModel', () => ({}));
 const checkout = load('../booking/checkoutModel', () => ({}));
 const records = load('../records/recordsModel', () => ({}));
@@ -52,6 +57,36 @@ async function main() {
   assert.equal(phone.preparePhone('010-1234-5678'), '01012345678');
   assert.equal(phone.preparePhone('+82 (10) 1234 5678'), '+821012345678');
   assert.equal(phone.preparePhone('123'), null);
+  const registrationForm = { fullName: '  Patient Name  ', phone: '+82 (10) 1234 5678', nick: '  patient1  ', password: 'private123' };
+  assert.deepEqual(registration.prepareRegistration(registrationForm).input, {
+    memberFullName: 'Patient Name', memberPhone: '+821012345678', memberNick: 'patient1', memberPassword: 'private123',
+  });
+  for (const [field, value, issue] of [
+    ['fullName', 'a', 'fullName'], ['phone', '123', 'phone'],
+    ['nick', 'ab', 'nick'], ['password', 'short', 'password'],
+  ]) assert.equal(registration.prepareRegistration({ ...registrationForm, [field]: value }).issue, issue);
+  const originalFetch = globalThis.fetch;
+  const registrationInput = registration.prepareRegistration(registrationForm).input;
+  try {
+    let calls = 0;
+    globalThis.fetch = async (url, options) => {
+      calls += 1;
+      assert.equal(url, 'https://example.test/graphql');
+      assert.equal(options.credentials, 'omit');
+      assert.equal(options.headers['Apollo-Require-Preflight'], 'true');
+      const body = JSON.parse(options.body);
+      assert.deepEqual(body.variables, { input: registrationInput });
+      assert.deepEqual(Object.keys(body.variables.input).sort(), ['memberFullName', 'memberNick', 'memberPassword', 'memberPhone']);
+      return { ok: true, json: async () => ({ data: { signup: { _id: 'patient-id' } } }) };
+    };
+    await registrationApi.registerPatient(registrationInput, new AbortController().signal);
+    assert.equal(calls, 1);
+    globalThis.fetch = async () => ({ ok: true, json: async () => ({ errors: [{ message: 'private backend detail' }] }) });
+    await assert.rejects(registrationApi.registerPatient(registrationInput, new AbortController().signal),
+      { message: 'Registration not confirmed' });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 
   // Concurrent callers share one rotation and the new pair is stored
   let run = setup();

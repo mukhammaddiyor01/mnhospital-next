@@ -1,5 +1,9 @@
 # Next steps
 
+## Resume after native registration — 2026-12-03
+
+The prior Chrome Custom Tab signup return problem is avoided by a native registration form. The USB Android UI, local validation and native Sign in navigation passed, but no account was created. With disposable test details and an isolated test backend, verify one signup and native login, duplicate username/phone feedback, lost-response behavior, password clearing, account switch, backend log redaction, and whether the GraphQL signup response's browser cookie is stored or sent by Expo fetch on Android and iOS. If cookie isolation cannot be established, add a backend native signup route without a browser session. Do not submit a real patient identity. After that, examine a server-confirmed Eximbay card handoff and return flow, then separate social OAuth redirect contracts; neither should acquire credentials or payment data through an unreviewed WebView. Current card payment still opens the website. Standalone Android and iOS device checks remain open.
+
 ## Resume after 2026-12-03 USB and dependency pass
 
 The npm dependency maintenance passed the checks listed in `TESTING.md`. On the USB Android device, signup opened in a Chrome Custom Tab from signed-out My page. Chrome Desktop site was enabled; turning it off made the form readable. Both Android Back and the Custom Tab X returned to Expo Go home instead of native My page, including after a fresh Metro launch. `createTask: false` did not resolve it and was removed. Verify this return flow in a standalone Android build when that separate build gate is resumed; then decide whether a native handoff change is needed. Do not submit a registration without disposable details. Next, use only disposable patient/appointment data for phone edit and cancellation checks already listed below. iOS device validation remains a separate release gate.

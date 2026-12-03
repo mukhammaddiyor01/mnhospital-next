@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-03: Moved patient signup entry into the app after the Expo Go Custom Tab failed to return to My page. Kept the server as account authority and the native session separate.
+
 - 2026-12-03: Patched mobile dependency advisories and checked the signed-out signup entry on a USB Android device. Recorded the Custom Tab return gate for the next session.
 
 - 2026-12-02: Stopped at the user's request; documented the 2026-12-03 resume order and open Android checks.

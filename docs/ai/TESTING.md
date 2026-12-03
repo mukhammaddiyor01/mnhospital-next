@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-03 native registration
+
+- Node 22.20.0 mobile typecheck, mobile session regression (including name/phone/username/password validation and a mocked minimal GraphQL signup request), localization regression (346 keys), accessibility and catalog regressions, and separate Android/iOS Metro exports passed. Web code was not changed; the earlier web build result is in the dependency entry below.
+- On USB Android 13 Samsung SM-A516N in Expo Go, the Create an account button opened the new native form. Empty submission showed a local validation message. Sign in returned to the native My page. No signup mutation was sent, no patient account was created, and the successful request or native login after signup was not validated. iOS and standalone installed builds remain untested.
+
 ## 2026-12-03 dependency and USB check
 
 - Node 22.20.0: `npm ci`, production `npm audit --omit=dev --audit-level=moderate` (zero reported vulnerabilities), Expo dependency check, fingerprint generation, web/mobile typecheck, web production build, mobile session/accessibility/localization/catalog regressions, and separate Android and iOS Metro exports passed. The web build printed existing Sass `@import` deprecation warnings. Exports are bundle checks, not installed native builds or iOS device checks.

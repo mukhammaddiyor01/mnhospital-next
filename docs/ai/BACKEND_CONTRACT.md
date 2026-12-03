@@ -1,5 +1,13 @@
 # Backend contract
 
+## Native patient registration — 2026-12-03
+
+| Operation | Arguments and result | Role and authority | Failure and session boundary |
+| --- | --- | --- | --- |
+| `signup(input: MemberInput!) { _id }` | Only `memberFullName`, `memberPhone`, `memberNick`, `memberPassword`; returns created ID | Public; backend forces `PATIENT` and `PHONE`, validates inputs and unique username/phone | Duplicate or other GraphQL/transport failure is shown generically; response loss may mean creation succeeded. No automatic retry. `SessionLoginInterceptor` sets a browser refresh cookie and access token, neither used as a native session. Patient signs in through `/backend/mobile/session/login` afterward. |
+
+The request uses HTTPS, `Apollo-Require-Preflight: true`, no `Origin`, and `credentials: omit`, matching the backend session request check. Contract source: backend `develop` member resolver/service/DTO and session interceptor. The backend `develop` source logs only duplicate error code/name rather than the duplicate value; deployment state is unverified. No live signup mutation was sent during this mobile change.
+
 ## Registration handoff — 2026-12-02
 
 The current web `signup(input: MemberInput!)` mutation creates a PATIENT account and starts a browser session via `SessionLoginInterceptor`. The backend `MemberInput` requires a 3–30 character nickname, 8–32 character password, and a validated phone; `member.service.ts` forces the PATIENT role. Its browser response does not provide the native refresh credential required by mobile session restoration. Mobile therefore opens the existing `/account/join` page in an Expo in-app browser and requires a separate native sign-in afterward. No browser cookie or signup response is imported into SecureStore. The backend's duplicate-account catch currently logs the raw exception message; review that logging before treating native signup or registration privacy as release-ready.
