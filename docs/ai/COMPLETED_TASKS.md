@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-03: Updated Expo/Router patch versions and exact transitive dependency overrides. Clean npm install, production audit, fingerprint, web build, typechecks, mobile regressions, and Android/iOS Metro exports passed. USB Android confirmed the signup Custom Tab opens and the form is readable with Chrome Desktop site off; its X returned to Expo Go home, leaving the standalone return gate open.
+
 - 2026-12-02: Prepared the next-day mobile handoff, corrected stale README/next-step statements, and recorded the separate automated versus device evidence. No new app behavior was added.
 
 - 2026-12-02: Added native My page phone editing using the verified PATIENT-only `updateMember` contract, with session-owner binding, client validation, duplicate-tap guard, generic failure, and refresh after save. Device interaction remains unverified.

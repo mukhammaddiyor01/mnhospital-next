@@ -1,5 +1,7 @@
 # Decisions
 
+- 2026-12-03: Keep exact root overrides for `minimatch` 11.0.8 and `cross-spawn` 7.1.0 while the Expo dependency tree can resolve affected releases. Take Expo 58.1.1 and Expo Router 58.0.34 patch updates recommended by `expo install --check`. Use the npm lockfile as the install source; the legacy `yarn.lock` is not updated by this npm dependency change. Do not downgrade Expo to satisfy an audit suggestion.
+
 - 2026-12-02: Use Expo WebBrowser for the existing web registration page within the mobile experience. The web signup mutation starts a browser session but cannot supply a native refresh credential; the patient signs in natively after closing the browser. Do not use this handoff for card payment or social OAuth until their session/return contracts are verified. Expo SDK 58 selects `expo-web-browser` ~58.1.0; the root npm lockfile remains authoritative.
 
 - 2026-11-25: Use the clean checkout at GitHub HEAD `5f08847` as the branch base; create the local `mobile` branch.

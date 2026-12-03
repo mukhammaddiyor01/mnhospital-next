@@ -1,5 +1,9 @@
 # Next steps
 
+## Resume after 2026-12-03 USB and dependency pass
+
+The npm dependency maintenance passed the checks listed in `TESTING.md`. On the USB Android device, signup opened in a Chrome Custom Tab from signed-out My page. Chrome Desktop site was enabled; turning it off made the form readable. Both Android Back and the Custom Tab X returned to Expo Go home instead of native My page, including after a fresh Metro launch. `createTask: false` did not resolve it and was removed. Verify this return flow in a standalone Android build when that separate build gate is resumed; then decide whether a native handoff change is needed. Do not submit a registration without disposable details. Next, use only disposable patient/appointment data for phone edit and cancellation checks already listed below. iOS device validation remains a separate release gate.
+
 ## Paused handoff — 2026-12-02 (resume 2026-12-03, Asia/Seoul)
 
 Work stopped at the user's request after `d3e995c` (`feat: edit patient phone in mobile`) was pushed to `origin/mobile`; the `mobile` checkout was clean and synchronized at pause. Start tomorrow by checking branch, remote, status, root/mobile `AGENTS.md`, `SKILLS.md`, the relevant skill, and this handoff. Do not assume a Metro process, ADB connection, or patient session remains active overnight.

@@ -1,5 +1,9 @@
 # Security
 
+## Dependency review — 2026-12-03
+
+The npm lockfile now resolves `minimatch` 11.0.8 and `cross-spawn` 7.1.0 through exact root overrides. These address the current minimatch pattern/escape advisories and the cross-spawn Windows batch-file command injection advisory without downgrading Expo. Expo and Expo Router moved to their SDK-recommended patch versions, 58.1.1 and 58.0.34. Node 22.20.0 `npm ci` and `npm audit --omit=dev --audit-level=moderate` passed with zero reported production vulnerabilities. This is dependency evidence only; it does not establish backend, device, or deployed security. Review the overrides against future upstream dependency ranges before removing them.
+
 Phone editing uses the server's PATIENT guard and token-derived owner. The GraphQL input `_id` is required by the existing schema but explicitly ignored by the resolver for authority. `accessTokenFor` checks the expected patient and session generation before sending the mutation, so a delayed refresh cannot turn an old view's request into a write by a newly signed-in patient. `expireIfPatient` does not clear a different patient's session after an old request fails. No phone value, GraphQL variables, or raw server error is logged.
 
 The mobile registration button opens only the configured HTTPS origin's fixed `/account/join` path in Expo WebBrowser. It passes no token, patient ID, password, or clinical data through the URL. The resulting browser session is separate from the native SecureStore session; returning to the app requires native sign-in. The existing backend signup duplicate-account catch logs an exception message, which needs a backend privacy review before release. Card payment and social login still require separate handoff and return-flow reviews.

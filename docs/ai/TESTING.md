@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-03 dependency and USB check
+
+- Node 22.20.0: `npm ci`, production `npm audit --omit=dev --audit-level=moderate` (zero reported vulnerabilities), Expo dependency check, fingerprint generation, web/mobile typecheck, web production build, mobile session/accessibility/localization/catalog regressions, and separate Android and iOS Metro exports passed. The web build printed existing Sass `@import` deprecation warnings. Exports are bundle checks, not installed native builds or iOS device checks.
+- Android 13 Samsung SM-A516N was visible to ADB over USB. Expo Go opened the signed-out app and My page. The Create account action opened `mnhospital.uz/account/join` in a Chrome Custom Tab. Chrome's Desktop site option was checked; after turning it off, the signup form used the readable mobile layout. Android Back and the Custom Tab X both returned to Expo Go home, rather than native My page. The X result repeated after restarting Metro and reopening the experience. An experimental `createTask: false` option did not change this result, so it was removed. Whether a standalone app behaves differently is unverified. No account was created and no patient data was mutated. No device screenshots were committed.
+
 ## 2026-12-02 pause and handoff
 
 - This update changes Markdown only. The last mobile code validation remains the native phone edit entry below: Node 22.20.0 typecheck, session/accessibility/localization checks and Android/iOS Metro exports passed. Neither the registration handoff nor phone edit was exercised on the device, and no real patient contact or booking was changed.
