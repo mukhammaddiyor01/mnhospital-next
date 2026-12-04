@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-04: Reviewed Expo 58.1.1 Android/iOS native fetch cookie handling and corrected the registration adapter comment. Attempted a disposable Android cookie probe; ADB disconnected before its result, so native cookie isolation and real signup remain open. Removed temporary probe files.
+
 - 2026-12-03: Paused at the user's request, recorded the 2026-12-04 resume order and the remaining native signup, privacy, device and payment gates. No application code or patient data changed in this handoff.
 
 - 2026-12-03: Replaced the web signup Custom Tab with a native patient registration form and minimal GraphQL request, followed by separate native sign-in. Android Expo Go confirmed form entry, local validation and return to My page; real account creation remains untested.

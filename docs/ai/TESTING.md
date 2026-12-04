@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-04 signup cookie source and Android probe
+
+- Reviewed the installed Expo 58.1.1 native fetch implementation. `runtime.native.ts` installs Expo fetch globally; `fetch.ts` forwards explicit `credentials: 'omit'`. Android selects `CookieJar.NO_COOKIES` when credentials are not `include`; iOS sets `httpShouldHandleCookies = false` in that case. This is source evidence for the registration request, not a device or backend result.
+- Started a disposable local HTTP cookie probe without patient data. The host endpoint responded, Metro bundled the temporary probe route, and Android Expo Go showed its splash screen. ADB then reported no connected device before the probe result could be read. Cookie storage and resend behavior was **not** confirmed on Android or iOS. No signup mutation, patient account, payment, or application database was touched. The probe route, server, and screenshots were removed and both processes stopped.
+- A later isolated device check should seed a synthetic cookie with `credentials: 'include'`, verify an `omit` request sends none, set a cookie through an `omit` response, and verify the original cookie remains on a final `include` request. Keep the real GraphQL signup and standalone/iOS gates separate.
+
 ## 2026-12-03 pause and handoff
 
 - This pause update changes Markdown only. Last code evidence is the native registration entry below: typecheck, session/localization/accessibility/catalog regressions, Android/iOS Metro exports, and Android Expo Go UI/navigation check. No real signup, cookie-isolation test, standalone build, iOS device run, or backend/deployment validation was performed. The Metro process was stopped after the device check.

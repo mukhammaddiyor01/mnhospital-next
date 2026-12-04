@@ -3,7 +3,7 @@ import type { prepareRegistration } from './registrationModel';
 
 type RegistrationInput = NonNullable<ReturnType<typeof prepareRegistration>['input']>;
 
-// The web signup response sets a browser cookie. Native registration ignores it and uses native login separately.
+// Web signup may set a browser cookie. Ask native fetch to omit cookies, then require a separate native login.
 export async function registerPatient(input: RegistrationInput, signal: AbortSignal): Promise<void> {
   const request = createRequestSignal(signal);
   try {

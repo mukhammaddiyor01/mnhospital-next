@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-04: Audited native signup cookie omission in installed Expo source; recorded an inconclusive Android probe and the remaining isolated device/backend validation gates.
+
 - 2026-12-03: End-of-day mobile handoff written for 2026-12-04; native signup account-creation and release gates remain open.
 
 - 2026-12-03: Moved patient signup entry into the app after the Expo Go Custom Tab failed to return to My page. Kept the server as account authority and the native session separate.

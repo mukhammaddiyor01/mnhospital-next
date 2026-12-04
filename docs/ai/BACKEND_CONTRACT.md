@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | `signup(input: MemberInput!) { _id }` | Only `memberFullName`, `memberPhone`, `memberNick`, `memberPassword`; returns created ID | Public; backend forces `PATIENT` and `PHONE`, validates inputs and unique username/phone | Duplicate or other GraphQL/transport failure is shown generically; response loss may mean creation succeeded. No automatic retry. `SessionLoginInterceptor` sets a browser refresh cookie and access token, neither used as a native session. Patient signs in through `/backend/mobile/session/login` afterward. |
 
-The request uses HTTPS, `Apollo-Require-Preflight: true`, no `Origin`, and `credentials: omit`, matching the backend session request check. Contract source: backend `develop` member resolver/service/DTO and session interceptor. The backend `develop` source logs only duplicate error code/name rather than the duplicate value; deployment state is unverified. No live signup mutation was sent during this mobile change.
+The request uses HTTPS, `Apollo-Require-Preflight: true`, no `Origin`, and `credentials: omit`, matching the backend session request check. Contract source: backend `develop` member resolver/service/DTO and session interceptor. The backend `develop` source logs only duplicate error code/name rather than the duplicate value; deployment state is unverified. Installed Expo 58.1.1 source forwards `omit` to native fetch, where Android uses `CookieJar.NO_COOKIES` and iOS disables HTTP cookie handling. This source review does not prove the actual signup response is isolated on a device. The disposable Android cookie probe was inconclusive after ADB disconnected; no live signup mutation was sent.
 
 ## Registration handoff — 2026-12-02
 

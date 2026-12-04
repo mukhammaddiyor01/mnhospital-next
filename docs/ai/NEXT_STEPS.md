@@ -1,5 +1,9 @@
 # Next steps
 
+## 2026-12-04 cookie isolation handoff
+
+Installed Expo 58.1.1 source indicates that the registration request's `credentials: 'omit'` disables native cookie handling on Android and iOS. A disposable local cookie probe reached the host and bundled in Expo Go, but ADB disconnected while the splash screen was visible, so no device result was observed. Temporary probe files and processes were removed. Reconnect the Android device and finish the synthetic include/omit/after probe, then repeat on iOS or a suitable native build. Do not treat source inspection, Metro bundling, or the splash screen as proof of cookie isolation. Next, use an isolated test backend and disposable account details for the signup/login/duplicate/lost-response checks below. Keep real patient data, application database, card payment, and deployment out of this validation.
+
 ## Paused handoff — 2026-12-03 (resume 2026-12-04, Asia/Seoul)
 
 Stopped at the user's request after `c38d7e7` (`feat: register patients in mobile`) was pushed to `origin/mobile`. The `mobile` checkout was clean and synchronized at pause. The Android Expo Go Metro process was stopped; do not assume USB, ADB, API reachability, or a patient session persists tomorrow. Start by checking Git status, remote and branch, then read the root/mobile agent rules, skills, and this handoff. This section supersedes the older signup-browser resume instructions below.
