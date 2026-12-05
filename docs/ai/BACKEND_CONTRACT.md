@@ -1,5 +1,20 @@
 # Backend contract
 
+## Native card handoff audit — 2026-12-05
+
+Read-only source review of the separate backend checkout at `master` commit `8d53363` and this monorepo's web/mobile checkout code:
+
+| Step | Existing contract | Native consequence |
+| --- | --- | --- |
+| Choose payment | `chooseBookingPayment` requires PATIENT and resolves the order owner from the authenticated member. It accepts `EXIMBAY` only when online test mode is enabled, creates pending payment attempts, and reserves appointments. | Native currently invokes only the `CASH` choice. It must not invent an amount, provider result, or successful booking. |
+| Prepare gateway | `prepareEximbayPayment(paymentId)` requires PATIENT, checks payment/order ownership, pending status, reservation, and `SANDBOX` mode, then returns `fgkey` and SDK payload. The web calls the Eximbay JavaScript SDK. | There is no server-issued native launch URL or native SDK contract. The current web payment page requires a browser PATIENT session; the SecureStore native credential does not create one. |
+| Provider callback | Eximbay `return_url` and `status_url` point to backend routes. Backend verifies with Eximbay, compares stored order ID, amount, currency, transaction ID and final status, and changes a pending payment to PAID with a conditional update. | The provider callback, not an app redirect or URL parameter, is payment authority. Repeated callbacks should not settle twice. |
+| Return | The backend return route redirects to the web result page. That page re-queries an owned payment under a web PATIENT session. | No verified app return link or session-independent handoff exists. The mobile checkout button therefore still opens the website; native payment remains gated. |
+
+Before adding a native card action, design a backend-owned, short-lived, single-use handoff bound to the authenticated patient's pending payment. The backend must supply only an approved HTTPS launch target, retain Eximbay credentials and payment decisions, and handle the provider status callback idempotently. A verified app link may return the patient to the same order, but the app must re-query `getMyBookingCheckout` using its current native session and show the server status; a return link is never proof of payment. Define expiry, cancellation, account switch, multiple payment attempts, and closed/expired reservations before implementation. Validate the sandbox and both installed app platforms separately. Do not place a bearer token, refresh token, patient details, or clinical content in a URL or gateway log.
+
+Eximbay's [current API reference](https://developer.eximbay.com/eximbay/api_list/reference.html) describes server-side verification of the status response and amount/currency matching. [Expo WebBrowser documentation](https://docs.expo.dev/versions/latest/sdk/webbrowser/) describes browser redirect behavior; it does not supply the missing backend payment handoff. This is a proposed native contract, not an implemented endpoint or a tested payment.
+
 ## Native patient registration — 2026-12-03
 
 | Operation | Arguments and result | Role and authority | Failure and session boundary |

@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-05: Audited the existing Eximbay sandbox callback, web SDK, and native checkout boundaries without a phone or payment mutation. Recorded the missing native handoff/return contract and server-owned result rules; implementation remains gated.
+
 - 2026-12-04: Reviewed Expo 58.1.1 Android/iOS native fetch cookie handling and corrected the registration adapter comment. Attempted a disposable Android cookie probe; ADB disconnected before its result, so native cookie isolation and real signup remain open. Removed temporary probe files.
 
 - 2026-12-03: Paused at the user's request, recorded the 2026-12-04 resume order and the remaining native signup, privacy, device and payment gates. No application code or patient data changed in this handoff.

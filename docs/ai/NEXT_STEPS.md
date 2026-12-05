@@ -1,5 +1,9 @@
 # Next steps
 
+## 2026-12-05 offline payment handoff
+
+The read-only card-payment contract audit is in `BACKEND_CONTRACT.md`. Native card checkout remains gated because the existing Eximbay sandbox flow needs a web PATIENT session and browser JavaScript SDK, while its return goes to a web page. Next independent work: design and test a backend-issued, short-lived, patient-bound launch/return contract in an isolated environment, then add the native adapter/view and installed-app return checks. The app must re-read owned checkout state after return and never trust a return URL as a paid result. Do not touch real payment or patient data. Signup cookie and disposable-account device checks in the 2026-12-04 handoff remain open; Android ADB was not used today. Keep social OAuth as its own later contract.
+
 ## 2026-12-04 cookie isolation handoff
 
 Installed Expo 58.1.1 source indicates that the registration request's `credentials: 'omit'` disables native cookie handling on Android and iOS. A disposable local cookie probe reached the host and bundled in Expo Go, but ADB disconnected while the splash screen was visible, so no device result was observed. Temporary probe files and processes were removed. Reconnect the Android device and finish the synthetic include/omit/after probe, then repeat on iOS or a suitable native build. Do not treat source inspection, Metro bundling, or the splash screen as proof of cookie isolation. Next, use an isolated test backend and disposable account details for the signup/login/duplicate/lost-response checks below. Keep real patient data, application database, card payment, and deployment out of this validation.

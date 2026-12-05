@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-05: Reviewed card-payment handoff read-only and documented why the web sandbox flow cannot yet be treated as a native, in-app payment.
+
 - 2026-12-04: Audited native signup cookie omission in installed Expo source; recorded an inconclusive Android probe and the remaining isolated device/backend validation gates.
 
 - 2026-12-03: End-of-day mobile handoff written for 2026-12-04; native signup account-creation and release gates remain open.

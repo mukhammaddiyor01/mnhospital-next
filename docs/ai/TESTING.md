@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-05 offline card-payment contract review
+
+- Read the separate backend `master` commit `8d53363` (checkout resolver/service, Eximbay service, return/status controller, payment verification), web payment page/SDK hook/result page, and mobile checkout adapter/view read-only. The backend checkout has pre-existing deleted AI-chat spec files; none were changed. Compared the local flow with the official Eximbay API reference and Expo WebBrowser documentation.
+- Found no native gateway launch endpoint or verified return link. The current web page needs a browser PATIENT session, while native uses its own credential. The mobile app still opens the website for card payment. No payment, account, database, environment, deployment, web build, native typecheck, Metro export, or device run occurred in this documentation-only audit. `git diff --check` is the documentation validation for this change.
+
 ## 2026-12-04 signup cookie source and Android probe
 
 - Reviewed the installed Expo 58.1.1 native fetch implementation. `runtime.native.ts` installs Expo fetch globally; `fetch.ts` forwards explicit `credentials: 'omit'`. Android selects `CookieJar.NO_COOKIES` when credentials are not `include`; iOS sets `httpShouldHandleCookies = false` in that case. This is source evidence for the registration request, not a device or backend result.

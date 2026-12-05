@@ -1,5 +1,7 @@
 # Decisions
 
+- 2026-12-05: Keep native Eximbay card payment gated. The existing sandbox flow prepares a browser JavaScript SDK payload, redirects provider results to a web PATIENT page, and has no native launch/return contract. Design a server-issued, short-lived, patient-bound handoff before changing mobile checkout; any app return is only a prompt to re-read the server-owned payment state. Do not copy web cookies, SDK scripts, or card fields into React Native.
+
 - 2026-12-03: Replace the Expo Go Custom Tab signup handoff with a native patient form using the verified public `signup` GraphQL contract. Request only the four required fields, do not accept a role/patient ID, ignore the browser session cookie, and require separate native login. Keep an uncertain-result message because account creation is not idempotent. Card payment and social OAuth remain separate contract work.
 
 - 2026-12-03: Keep exact root overrides for `minimatch` 11.0.8 and `cross-spawn` 7.1.0 while the Expo dependency tree can resolve affected releases. Take Expo 58.1.1 and Expo Router 58.0.34 patch updates recommended by `expo install --check`. Use the npm lockfile as the install source; the legacy `yarn.lock` is not updated by this npm dependency change. Do not downgrade Expo to satisfy an audit suggestion.
