@@ -1,5 +1,9 @@
 # Next steps
 
+## 2026-12-06 owner-bound request handoff
+
+My page, appointment cancellation, and checkout now use the initiating patient's session for token access and rejected-session cleanup. Typecheck, session regression, and Android/iOS Metro exports passed; no device or live API flow was run. With two disposable patients on an installed app, verify switching accounts while a read or mutation is delayed, then check that the new account remains signed in and no old private data appears. Use disposable appointments/orders only for mutation checks. The native card handoff still needs the backend contract and sandbox tests below; signup cookie isolation and real account creation remain separate device/backend gates. Do not treat the exports as those results.
+
 ## 2026-12-05 offline payment handoff
 
 The read-only card-payment contract audit is in `BACKEND_CONTRACT.md`. Native card checkout remains gated because the existing Eximbay sandbox flow needs a web PATIENT session and browser JavaScript SDK, while its return goes to a web page. Next independent work: design and test a backend-issued, short-lived, patient-bound launch/return contract in an isolated environment, then add the native adapter/view and installed-app return checks. The app must re-read owned checkout state after return and never trust a return URL as a paid result. Do not touch real payment or patient data. Signup cookie and disposable-account device checks in the 2026-12-04 handoff remain open; Android ADB was not used today. Keep social OAuth as its own later contract.

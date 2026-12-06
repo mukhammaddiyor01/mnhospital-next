@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-06: Bound My page, appointment cancellation, and checkout requests/rejection handling to the originating patient session. Added a cross-account late-rejection regression case; Node 22 typecheck, session test, and Android/iOS bundle exports passed without a phone.
+
 - 2026-12-05: Audited the existing Eximbay sandbox callback, web SDK, and native checkout boundaries without a phone or payment mutation. Recorded the missing native handoff/return contract and server-owned result rules; implementation remains gated.
 
 - 2026-12-04: Reviewed Expo 58.1.1 Android/iOS native fetch cookie handling and corrected the registration adapter comment. Attempted a disposable Android cookie probe; ADB disconnected before its result, so native cookie isolation and real signup remain open. Removed temporary probe files.

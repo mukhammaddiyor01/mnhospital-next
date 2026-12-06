@@ -7,7 +7,7 @@ import { failureOf, useSession } from './SessionProvider';
 import { useAppointmentCancellation } from './useAppointmentCancellation';
 
 export function useAccountViewModel() {
-  const { controller } = useSession();
+  const { controller, patientId } = useSession();
   const [account, setAccount] = useState<Account | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [failed, setFailed] = useState(false);
@@ -15,13 +15,13 @@ export function useAccountViewModel() {
   const focused = useRef(false);
 
   const reload = useCallback(() => {
-    if (!focused.current) return;
+    if (!focused.current || !patientId) return;
     activeRequest.current?.abort();
     const request = new AbortController();
     activeRequest.current = request;
     setFailed(false);
 
-    controller.accessToken()
+    controller.accessTokenFor(patientId)
       .then((token) => Promise.all([
         fetchAccount(token, request.signal),
         fetchOrders(token, request.signal),
@@ -33,13 +33,13 @@ export function useAccountViewModel() {
       })
       .catch((cause: unknown) => {
         if (request.signal.aborted) return;
-        if (failureOf(cause) === 'rejected') controller.expire();
+        if (failureOf(cause) === 'rejected') void controller.expireIfPatient(patientId);
         else setFailed(true);
       })
       .finally(() => {
         if (activeRequest.current === request) activeRequest.current = null;
       });
-  }, [controller]);
+  }, [controller, patientId]);
 
   useFocusEffect(useCallback(() => {
     focused.current = true;

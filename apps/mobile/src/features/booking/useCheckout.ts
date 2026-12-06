@@ -5,7 +5,7 @@ import { applyPromo, cancelOrder, chooseCash, fetchCheckout } from './checkoutAp
 import type { Checkout } from './checkoutModel';
 
 export function useCheckout(orderId: string) {
-  const { controller } = useSession();
+  const { controller, patientId } = useSession();
   const [checkout, setCheckout] = useState<Checkout | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [actionFailed, setActionFailed] = useState(false);
@@ -13,18 +13,19 @@ export function useCheckout(orderId: string) {
   const lock = useRef(false);
 
   const fail = (cause: unknown, show: (value: boolean) => void) => {
-    if (failureOf(cause) === 'rejected') controller.expire();
+    if (failureOf(cause) === 'rejected' && patientId) void controller.expireIfPatient(patientId);
     else show(true);
   };
   const load = useCallback(async (signal?: AbortSignal) => {
+    if (!patientId) return;
     setLoadFailed(false);
     try {
-      const result = await fetchCheckout(await controller.accessToken(), orderId, signal);
+      const result = await fetchCheckout(await controller.accessTokenFor(patientId), orderId, signal);
       if (!signal?.aborted) setCheckout(result);
     } catch (cause) {
       if (!signal?.aborted) fail(cause, setLoadFailed);
     }
-  }, [controller, orderId]);
+  }, [controller, orderId, patientId]);
   // Reload on return, for example after paying on the website.
   useFocusEffect(useCallback(() => {
     const abort = new AbortController();
@@ -34,13 +35,13 @@ export function useCheckout(orderId: string) {
 
   // The server state is read again after every change, whether it succeeded or not.
   const act = async (change: (token: string) => Promise<void>) => {
-    if (lock.current) return false;
+    if (lock.current || !patientId) return false;
     lock.current = true;
     setBusy(true);
     setActionFailed(false);
     let done = false;
     try {
-      await change(await controller.accessToken());
+      await change(await controller.accessTokenFor(patientId));
       done = true;
     } catch (cause) {
       fail(cause, setActionFailed);

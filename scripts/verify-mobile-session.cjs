@@ -100,6 +100,15 @@ async function main() {
   await run.controller.expireIfPatient('another-patient');
   assert.equal(run.state.owner, 'p');
 
+  // A late rejection from the previous patient must not sign out the new patient.
+  run = setup({ api: { login: async (nick) => ({ ...make(1, 10 * 60_000), patientId: nick }) } });
+  await run.controller.login('first-patient', 'secret');
+  await run.controller.login('second-patient', 'secret');
+  await run.controller.expireIfPatient('first-patient');
+  assert.equal(run.state.owner, 'second-patient');
+  assert.equal(await run.controller.accessTokenFor('second-patient'), 'a1');
+  await assert.rejects(run.controller.accessTokenFor('first-patient'), { reason: 'rejected' });
+
   // Rejected clears the session; a temporary failure keeps it
   run = setup({ api: { refresh: fail('rejected') } }, make(1));
   await assert.rejects(run.controller.restore());

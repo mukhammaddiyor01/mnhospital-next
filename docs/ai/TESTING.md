@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-06 owner-bound private mobile requests
+
+- Node 22.20.0: `npm run mobile:typecheck`, `npm run test:mobile:session` (`MOBILE_SESSION_VERIFIED`, including a new old-patient rejection after account switch case), and `git diff --check` passed. Separate offline Android and iOS Metro exports passed into temporary `/tmp` output directories. The first typecheck also passed under the shell's Node 20.10.0, but Node 22.20.0 was used for the supported-runtime checks.
+- My page, appointment cancellation, and checkout hooks were changed to bind credentials and rejection handling to the patient who started the request. No backend, web, API, application database, patient record, payment, or device was touched. Typecheck and bundle exports do not prove live account-switch, late network response, or installed-app behavior.
+
 ## 2026-12-05 offline card-payment contract review
 
 - Read the separate backend `master` commit `8d53363` (checkout resolver/service, Eximbay service, return/status controller, payment verification), web payment page/SDK hook/result page, and mobile checkout adapter/view read-only. The backend checkout has pre-existing deleted AI-chat spec files; none were changed. Compared the local flow with the official Eximbay API reference and Expo WebBrowser documentation.
