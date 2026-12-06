@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-06: Synchronized mobile handoff documentation with GitHub and recorded the first standalone test APK preflight and remaining install gate.
+
 - 2026-12-06: Prevented stale private mobile requests from expiring a different patient's session after account switch; recorded automated and remaining device evidence separately.
 
 - 2026-12-05: Reviewed card-payment handoff read-only and documented why the web sandbox flow cannot yet be treated as a native, in-app payment.

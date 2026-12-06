@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-06 sync and test APK preflight
+
+At this handoff, `mobile` and `origin/mobile` were synchronized at `145f439` before this documentation update, with a clean worktree. The user asked when the app can be installed as an APK; a standalone APK has **not** been built or installed. The last Android/iOS results are Metro bundle exports, not native builds. `apps/mobile/app.json` has no `android.package`, and the mobile workspace has no `eas.json` or generated `android/` project. The checked machine has no EAS CLI in `PATH`, no Android SDK at the standard user path, and only JDK 25/27 registered. These observations do not establish that cloud build credentials or other SDK locations are absent.
+
+Next build slice: choose the final Android application ID, add a test-only EAS APK profile and review which public API URL is bundled, set up Expo/EAS access without storing credentials in Git, then run an Android test build. Keep signing credentials private. If the build succeeds, install the APK by a direct download link or ADB when a phone is available. Verify that it launches as a standalone app, then run the disposable-account, cookie, account-switch, checkout and navigation checks already listed below. Do not label the APK production-ready or infer payment/signup success from installation. Local builds instead require a supported JDK and Android SDK. The previously deferred standalone-install gate remains open until an APK is actually installed and observed.
+
 ## 2026-12-06 owner-bound request handoff
 
 My page, appointment cancellation, and checkout now use the initiating patient's session for token access and rejected-session cleanup. Typecheck, session regression, and Android/iOS Metro exports passed; no device or live API flow was run. With two disposable patients on an installed app, verify switching accounts while a read or mutation is delayed, then check that the new account remains signed in and no old private data appears. Use disposable appointments/orders only for mutation checks. The native card handoff still needs the backend contract and sandbox tests below; signup cookie isolation and real account creation remain separate device/backend gates. Do not treat the exports as those results.

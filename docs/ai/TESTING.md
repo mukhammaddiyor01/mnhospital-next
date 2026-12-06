@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-06 APK readiness and push handoff
+
+- Read-only preflight: `mobile` was clean and matched `origin/mobile` at `145f439`; `apps/mobile/app.json` lacks `android.package`, and no mobile `eas.json` or generated `android/` directory exists. `eas` was not in `PATH`; `/usr/libexec/java_home -V` listed JDK 25/27, and the standard user Android SDK path was absent. This was a local path/tool check, not a full system inventory.
+- No APK, native Gradle build, EAS cloud build, signing, install, or phone launch was performed. The last code checks remain the Node 22 typecheck, session regression and separate Android/iOS Metro exports recorded below. This documentation change requires `git diff --check`; it does not require repeating those builds.
+
 ## 2026-12-06 owner-bound private mobile requests
 
 - Node 22.20.0: `npm run mobile:typecheck`, `npm run test:mobile:session` (`MOBILE_SESSION_VERIFIED`, including a new old-patient rejection after account switch case), and `git diff --check` passed. Separate offline Android and iOS Metro exports passed into temporary `/tmp` output directories. The first typecheck also passed under the shell's Node 20.10.0, but Node 22.20.0 was used for the supported-runtime checks.
