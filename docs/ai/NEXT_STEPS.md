@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-07 preview APK build handoff
+
+The `mobile` branch now has `apps/mobile/eas.json` profile `preview` and Android package `uz.mnhospital.preview`. Its checked-in public API/asset URLs are blank, so the first APK is a standalone shell for launch/no-configuration checks, not a live patient test. Expo config, Node 22 typecheck, and Android/iOS Metro exports passed. EAS CLI 28.2.0 ran, but `eas whoami` reported `Not logged in`; no APK was built or installed.
+
+Next: sign in to Expo on this machine without sharing a password/token in chat, link the Expo project if prompted, and run `npx eas-cli build:inspect --platform android --stage archive --profile preview --output /tmp/mnhospital-eas-archive` from `apps/mobile` to confirm local env/credentials are absent. Then run `npx eas-cli build --platform android --profile preview`, review the actual public URL configuration and signing, download/install the APK, and observe standalone launch. Use an isolated HTTPS test backend and disposable patients for the signup-cookie, account-switch, appointment, and checkout gates below. The native card handoff and production release remain separate. Do not count a Metro export or EAS queue entry as an installed APK.
+
 ## 2026-12-06 sync and test APK preflight
 
 At this handoff, `mobile` and `origin/mobile` were synchronized at `145f439` before this documentation update, with a clean worktree. The user asked when the app can be installed as an APK; a standalone APK has **not** been built or installed. The last Android/iOS results are Metro bundle exports, not native builds. `apps/mobile/app.json` has no `android.package`, and the mobile workspace has no `eas.json` or generated `android/` project. The checked machine has no EAS CLI in `PATH`, no Android SDK at the standard user path, and only JDK 25/27 registered. These observations do not establish that cloud build credentials or other SDK locations are absent.

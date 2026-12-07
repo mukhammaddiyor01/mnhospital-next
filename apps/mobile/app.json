@@ -19,7 +19,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/img/icon.png",
         "backgroundColor": "#FFFFFF"
-      }
+      },
+      "package": "uz.mnhospital.preview"
     },
     "icon": "./assets/img/icon.png"
   }

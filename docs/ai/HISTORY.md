@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-07: Added the first isolated Android test APK configuration and recorded its cloud-build, archive-review and device-install gates.
+
 - 2026-12-06: Synchronized mobile handoff documentation with GitHub and recorded the first standalone test APK preflight and remaining install gate.
 
 - 2026-12-06: Prevented stale private mobile requests from expiring a different patient's session after account switch; recorded automated and remaining device evidence separately.

@@ -2,6 +2,8 @@
 
 ## Mobile workspace
 
+The first Android test APK uses `apps/mobile/eas.json` profile `preview` and the separate package ID `uz.mnhospital.preview`. Its public API and asset URLs are intentionally empty; this build can check standalone launch and public no-configuration screens but cannot verify live patient flows. Configure only an isolated HTTPS test API for later clinical validation. From `apps/mobile`, sign in to Expo locally, inspect the EAS build archive for excluded local files, then run `npx eas-cli build --platform android --profile preview`. A successful cloud build yields an installable APK; it is not a production release or a device test until installed and observed. See `docs/ai/NEXT_STEPS.md` for open gates.
+
 The `mobile` branch is a monorepo: the Next.js Pages Router lives in `apps/web`, Expo lives in `apps/mobile`, and platform-neutral tokens live in `packages/design-tokens`. Read [the architecture and gates](docs/ai/ARCHITECTURE.md) before connecting private API flows.
 
 Work follows the ordered [mobile delivery roadmap](docs/ai/ROADMAP.md), with [privacy boundaries](docs/ai/PRIVACY.md) and validation recorded separately.

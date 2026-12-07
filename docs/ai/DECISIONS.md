@@ -1,5 +1,7 @@
 # Decisions
 
+- 2026-12-07: Give the first installable Android test build its own `uz.mnhospital.preview` package ID and EAS `preview` APK profile. Leave public API/asset URLs empty so the first standalone shell cannot accidentally exercise the live patient backend. Keep production identity, signing and API configuration separate; do not add local env files or credentials to Git.
+
 - 2026-12-05: Keep native Eximbay card payment gated. The existing sandbox flow prepares a browser JavaScript SDK payload, redirects provider results to a web PATIENT page, and has no native launch/return contract. Design a server-issued, short-lived, patient-bound handoff before changing mobile checkout; any app return is only a prompt to re-read the server-owned payment state. Do not copy web cookies, SDK scripts, or card fields into React Native.
 
 - 2026-12-03: Replace the Expo Go Custom Tab signup handoff with a native patient form using the verified public `signup` GraphQL contract. Request only the four required fields, do not accept a role/patient ID, ignore the browser session cookie, and require separate native login. Keep an uncertain-result message because account creation is not idempotent. Card payment and social OAuth remain separate contract work.

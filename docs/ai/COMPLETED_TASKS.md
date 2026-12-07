@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-07: Prepared a separate Android preview package and EAS APK profile with empty public API URLs; Expo config, Node 22 typecheck and Android/iOS Metro exports passed. Cloud build and install remain open because Expo CLI is not logged in.
+
 - 2026-12-06: Confirmed the previously completed mobile code commits were already pushed, recorded APK build prerequisites and an install/test handoff. No APK or native install was claimed.
 
 - 2026-12-06: Bound My page, appointment cancellation, and checkout requests/rejection handling to the originating patient session. Added a cross-account late-rejection regression case; Node 22 typecheck, session test, and Android/iOS bundle exports passed without a phone.
