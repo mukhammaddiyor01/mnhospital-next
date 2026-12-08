@@ -1,9 +1,15 @@
 # Testing
 
+## 2026-12-08 USB Android Expo Go check
+
+- ADB detected Android 13 Samsung SM-A516N over USB. Node 22.20.0 Metro started, `adb reverse tcp:8081 tcp:8081` connected Expo Go, and the public Home screen rendered after an Android bundle of 1419 modules. This is an Expo Go device check, not a standalone APK install. No private screen, signup, booking, payment, or patient mutation was tested.
+- The attempted no-configuration check was inconclusive: despite empty shell `EXPO_PUBLIC_API_URL`/`EXPO_PUBLIC_ASSET_URL` and `EXPO_NO_DOTENV=1`, the served Metro bundle included the ignored local `.env.local` module with public production URLs. Home displayed catalog totals (14 services, 16 doctors). The same result followed a Metro cache clear and Expo Go force-stop. The local env file was not changed or committed. Do not use this run as evidence that the blank-URL preview APK cannot contact the backend; inspect the actual EAS archive and generated build configuration before distributing an APK.
+- The temporary screenshots were deleted; Metro, ADB reverse, and the Expo Go test session were stopped. No APK, EAS archive inspection, or standalone launch occurred.
+
 ## 2026-12-07 preview APK configuration
 
 - Expo SDK 58 config resolved the Android package as `uz.mnhospital.preview`; a local JSON check confirmed the EAS `preview` profile has internal distribution, `android.buildType: apk`, and empty public API/asset URLs. `git check-ignore -v` confirmed `apps/mobile/.env.local`, `android/`, and `ios/` are ignored. Only documented `.env.example` files appeared in the tracked env-name listing.
-- Node 22.20.0 `npm run mobile:typecheck` passed. Separate Android and iOS Metro exports passed with empty public URL variables and `EXPO_NO_DOTENV=1`, writing only temporary `/tmp` outputs. These are bundle checks, not native compilation or installed-app behavior.
+- Node 22.20.0 `npm run mobile:typecheck` passed. Separate Android and iOS Metro exports passed with empty public URL shell variables and `EXPO_NO_DOTENV=1`, writing only temporary `/tmp` outputs. The resulting embedded URL values were not inspected; the 2026-12-08 Metro check showed that an ignored `.env.local` can still enter a local bundle. These are bundle checks, not native compilation or installed-app behavior.
 - A temporary EAS CLI 28.2.0 invocation succeeded; `eas whoami` returned `Not logged in`. No EAS project link, archive inspection, cloud build, APK signing, download, installation, device launch, or patient API call occurred. `git diff --check` is the final whitespace check.
 
 ## 2026-12-06 APK readiness and push handoff

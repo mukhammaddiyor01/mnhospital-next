@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-08: Verified USB Expo Go public Home rendering and corrected the blank-URL test evidence after finding local public URLs embedded from `.env.local`.
+
 - 2026-12-07: Added the first isolated Android test APK configuration and recorded its cloud-build, archive-review and device-install gates.
 
 - 2026-12-06: Synchronized mobile handoff documentation with GitHub and recorded the first standalone test APK preflight and remaining install gate.

@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-08 USB Android handoff
+
+ADB connected to the Android 13 Samsung SM-A516N, and Expo Go rendered the public Home screen through USB Metro. This does not close the standalone APK gate. The attempted blank-URL run picked up public production URLs from the ignored local `.env.local` even with empty shell variables and `EXPO_NO_DOTENV=1`; a cache clear and Expo Go restart did not change that observation. Do not treat the previous empty-variable Metro exports as proof of an API-free APK. No local env file or patient data was changed.
+
+Next: sign in to Expo locally without sharing credentials in chat. Inspect the EAS archive and the preview build configuration to confirm `.env.local` is absent and both embedded public URLs are blank, then build the preview APK. Install it on the connected phone and verify standalone launch plus the no-configuration public state before any isolated-backend patient tests. Keep Expo Go, native APK, and live clinical validation as separate results.
+
 ## 2026-12-07 preview APK build handoff
 
 The `mobile` branch now has `apps/mobile/eas.json` profile `preview` and Android package `uz.mnhospital.preview`. Its checked-in public API/asset URLs are blank, so the first APK is a standalone shell for launch/no-configuration checks, not a live patient test. Expo config, Node 22 typecheck, and Android/iOS Metro exports passed. EAS CLI 28.2.0 ran, but `eas whoami` reported `Not logged in`; no APK was built or installed.

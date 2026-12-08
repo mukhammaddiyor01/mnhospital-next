@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-08: Reconnected the USB Android device and observed the public Home screen in Expo Go. Found that the local ignored `.env.local` entered the served Metro bundle despite empty shell public URL values; recorded the remaining EAS archive and standalone APK verification gates. No app code or private data changed.
+
 - 2026-12-07: Prepared a separate Android preview package and EAS APK profile with empty public API URLs; Expo config, Node 22 typecheck and Android/iOS Metro exports passed. Cloud build and install remain open because Expo CLI is not logged in.
 
 - 2026-12-06: Confirmed the previously completed mobile code commits were already pushed, recorded APK build prerequisites and an install/test handoff. No APK or native install was claimed.
