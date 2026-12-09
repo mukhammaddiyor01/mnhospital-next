@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-09 connected auth APK preflight
+
+- The installed preview deliberately has empty public API URLs, which explains why its native sign-in and signup cannot reach a backend. A read-only production GraphQL `__typename` probe returned HTTP 200; a POST of empty JSON to the native login route returned HTTP 400, indicating the route responds. Neither request used account details or changed application data. Live schema introspection was inconclusive (HTTP 400); no signup or login with credentials was attempted.
+- Rebuilt the clean temporary source with only public `https://mnhospital.uz/graphql` and `https://mnhospital.uz/backend` URLs. Gradle `app:assembleRelease --rerun-tasks` passed. The 35 MB APK has package `uz.mnhospital.preview`, version 0.1.0, and the same Android Debug signing certificate as the installed blank-URL preview. Exact URL strings appear once each in the embedded Hermes bundle; `.env.local` is absent. SHA-256 `462a63f96a93411c5604e71646e572b37781d9ab66432fde02f5edcc85f141cf`. The binary is Git-ignored under `apps/mobile/builds/`.
+- Wi-Fi ADB disconnected before installation. USB ADB reconnected, but both streamed and non-streaming `adb install -r` remained pending with only about 773 MB free on `/data`; they were interrupted without uninstalling the old package. The existing API-free app remains installed. No connected-app UI, sign-in, signup, cookie isolation, patient flow, or account mutation has been verified.
+
 ## 2026-12-09 patched dependencies and local Android APK
 
 - In a clean temporary Git archive of `84f8e8b`, patched root overrides resolved `cross-spawn` 7.1.1 and `minimatch` 11.0.10. `npm ci --ignore-scripts` and `npm audit --omit=dev` reported zero vulnerabilities; the canonical patched lockfile also returned zero in `npm audit --omit=dev --audit-level=moderate`. Node 22.20.0 mobile typecheck and `test:mobile:session` passed; Android and iOS Metro exports passed. The web `npm run build` passed in that archive, with expected no-Git-repository warnings because the archive has no `.git`. These checks covered the dependency patch, not live patient flows.

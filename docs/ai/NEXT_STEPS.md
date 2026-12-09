@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-09 connected login/signup build handoff
+
+The current installed preview has empty API URLs, so sign-in and signup cannot work in it. A second debug-signed APK with public live API/asset URLs was built at `apps/mobile/builds/preview-connected-2026-12-09.apk` (SHA-256 `462a63f96a93411c5604e71646e572b37781d9ab66432fde02f5edcc85f141cf`). It has not replaced the installed app because Android package installation stalled with about 773 MB free. The old package is intact. No credential or patient mutation was sent.
+
+Next: after the user frees at least 2 GB on the phone, retry `adb install -r` with the connected APK. If storage cannot be freed, uninstalling the old preview would clear its local app data and requires the user's explicit approval under `AGENTS.md`. After installation, observe public catalog loading and native sign-in/signup form navigation without entering real patient details. Use disposable identities and an isolated backend to validate actual registration, login, cookie isolation, account switch, and error handling; the deployed backend revision and signup-log redaction are not confirmed. The connected build points to the live endpoint, so submitting signup there would create a real account.
+
 ## 2026-12-09 local APK handoff
 
 A 35 MB debug-signed local release APK was built from a clean Git archive and saved at `apps/mobile/builds/preview-local-2026-12-09.apk`; SHA-256 `2527c06a1bf0f3ef673a26dd8f4222b89920c288f52dfc1e0d00968b35a2b17e`. This is not the EAS-signed preview artifact. The first Wi-Fi ADB install failed with only 533 MB free on `/data`; after the user freed space, the second install succeeded. Standalone Home rendered with `—` catalog totals, Services showed the generic missing-API-URL state, and a force-stop/reopen returned to MainActivity without Expo Go or Metro. No patient flow was run.
