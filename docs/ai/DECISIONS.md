@@ -1,5 +1,7 @@
 # Decisions
 
+- 2026-12-09: Update exact root overrides to `cross-spawn` 7.1.1 and `minimatch` 11.0.10 after new advisories affected the previous pins. Build a local Android test APK from a clean Git archive without `.env.local` when Expo login is unavailable; keep its debug signature and binary outside Git, and treat EAS signing and archive inspection as separate release gates.
+
 - 2026-12-07: Give the first installable Android test build its own `uz.mnhospital.preview` package ID and EAS `preview` APK profile. Leave public API/asset URLs empty so the first standalone shell cannot accidentally exercise the live patient backend. Keep production identity, signing and API configuration separate; do not add local env files or credentials to Git.
 
 - 2026-12-05: Keep native Eximbay card payment gated. The existing sandbox flow prepares a browser JavaScript SDK payload, redirects provider results to a web PATIENT page, and has no native launch/return contract. Design a server-issued, short-lived, patient-bound handoff before changing mobile checkout; any app return is only a prompt to re-read the server-owned payment state. Do not copy web cookies, SDK scripts, or card fields into React Native.

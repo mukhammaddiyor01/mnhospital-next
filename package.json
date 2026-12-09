@@ -23,8 +23,8 @@
 		"test:seo:http": "node scripts/verify-seo-http.cjs"
 	},
 	"overrides": {
-		"cross-spawn": "7.1.0",
-		"minimatch": "11.0.8",
+		"cross-spawn": "7.1.1",
+		"minimatch": "11.0.10",
 		"postcss": "8.5.30",
 		"source-map-js": "1.2.2"
 	}

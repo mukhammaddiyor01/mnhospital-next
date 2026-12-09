@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-09: Updated exact dependency overrides and produced the first local Android test APK. After an initial device-storage failure, installed it and observed public standalone screens; private-flow and EAS gates remain open.
+
 - 2026-12-08: Verified USB Expo Go public Home rendering and corrected the blank-URL test evidence after finding local public URLs embedded from `.env.local`.
 
 - 2026-12-07: Added the first isolated Android test APK configuration and recorded its cloud-build, archive-review and device-install gates.

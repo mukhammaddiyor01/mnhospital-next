@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-09 local APK handoff
+
+A 35 MB debug-signed local release APK was built from a clean Git archive and saved at `apps/mobile/builds/preview-local-2026-12-09.apk`; SHA-256 `2527c06a1bf0f3ef673a26dd8f4222b89920c288f52dfc1e0d00968b35a2b17e`. This is not the EAS-signed preview artifact. The first Wi-Fi ADB install failed with only 533 MB free on `/data`; after the user freed space, the second install succeeded. Standalone Home rendered with `—` catalog totals, Services showed the generic missing-API-URL state, and a force-stop/reopen returned to MainActivity without Expo Go or Metro. No patient flow was run.
+
+Next: keep this local debug-signed APK for public standalone regression only. For patient flows, configure an isolated HTTPS test backend and disposable accounts, then verify signup-cookie isolation, account switching, booking, checkout, and app return on an installed build. Do not use real patient data. Expo cloud build still needs user login and EAS archive inspection. Its signing key will differ from this local debug key; do not replace or uninstall the installed package without checking whether it now contains user data. The isolated-backend signup, account-switch, payment, and iOS device gates remain open.
+
 ## 2026-12-08 USB Android handoff
 
 ADB connected to the Android 13 Samsung SM-A516N, and Expo Go rendered the public Home screen through USB Metro. This does not close the standalone APK gate. The attempted blank-URL run picked up public production URLs from the ignored local `.env.local` even with empty shell variables and `EXPO_NO_DOTENV=1`; a cache clear and Expo Go restart did not change that observation. Do not treat the previous empty-variable Metro exports as proof of an API-free APK. No local env file or patient data was changed.
