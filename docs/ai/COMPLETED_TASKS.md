@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-09: Updated the Android test phone in place with the connected public-API APK after storage increased. ADB reported install success, the installed APK hash matched the new artifact, and MainActivity opened. Public Home loaded catalog totals; the user reported signing in personally and My page displayed private content. Controlled authentication, signup, and privacy checks remain open.
+
 - 2026-12-09: Traced the sign-in/signup failure to the intentionally blank API URL in the installed preview. Built and inspected a separate live-public-API test APK without credentials; installation and auth device validation remain open because the phone has insufficient free storage.
 
 - 2026-12-09: Patched new `cross-spawn` and `minimatch` advisories with a clean audit and web/mobile checks. Built a local debug-signed Android test APK from a clean archive and kept it Git-ignored. After the user freed phone storage, installed it over Wi-Fi ADB and observed standalone Home and Services no-configuration screens without Expo Go or Metro.

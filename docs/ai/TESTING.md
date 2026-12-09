@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-09 connected APK installation
+
+- USB ADB detected Android 13 Samsung SM-A516N. Free `/data` space rose from 758 MB to about 1.0 GB. `adb install -r --no-streaming apps/mobile/builds/preview-connected-2026-12-09.apk` pushed the 35 MB APK and returned `Success` without uninstalling the old package. The installed `base.apk` SHA-256 matched `462a63f96a93411c5604e71646e572b37781d9ab66432fde02f5edcc85f141cf`; `adb shell monkey -p uz.mnhospital.preview 1` opened `MainActivity`. About 0.9 GB remained on `/data`.
+- Public Home rendered live catalog totals for services, doctors, and articles. The user reported signing in personally after installation; My page then displayed private account and booking content. This is an observed signed-in screen plus user-reported sign-in, not a controlled authentication, ownership, or privacy test. The assistant did not submit credentials, registration, or a mutation. No signup, cookie isolation, account switch, or error case was validated. Temporary device screenshots were deleted and no private values were recorded in the repository.
+
 ## 2026-12-09 connected auth APK preflight
 
 - The installed preview deliberately has empty public API URLs, which explains why its native sign-in and signup cannot reach a backend. A read-only production GraphQL `__typename` probe returned HTTP 200; a POST of empty JSON to the native login route returned HTTP 400, indicating the route responds. Neither request used account details or changed application data. Live schema introspection was inconclusive (HTTP 400); no signup or login with credentials was attempted.

@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-09: Replaced the API-free Android preview with the connected test APK, verified its installed hash, launch, and public catalog, and observed My page after the user's self-reported sign-in. Signup and privacy validation gates remain open.
+
 - 2026-12-09: Prepared a connected local APK for the existing native login/signup code; retained the API-free installed app after storage-blocked update attempts.
 
 - 2026-12-09: Updated exact dependency overrides and produced the first local Android test APK. After an initial device-storage failure, installed it and observed public standalone screens; private-flow and EAS gates remain open.
