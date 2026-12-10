@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-10 session switch race handoff
+
+The native session controller now ties refresh to the current login generation, serializes SecureStore reads/writes/clears, and ignores stale restore or refresh completions after account change. Delayed two-account regressions, Node 22 mobile typecheck, and separate Android/iOS Metro exports passed. This code is not in the APK currently installed on the user's phone.
+
+Next: validate refresh, logout, and account switch on an installed build with two disposable patients and an isolated HTTPS backend. Confirm that the new account retains its session and no old private response appears after delayed requests; include app restart and temporary storage/network failures. Do not switch or clear the user's signed-in production account for this test. The backend persistence/ingress, signup cookie isolation, iOS device, and release gates remain open.
+
 ## 2026-12-10 Android Expo Go signup navigation
 
 The current mobile branch rendered the native signup form in Expo Go on the connected Android phone. Empty submission produced a local validation message, and Sign in returned to the native sign-in form. No credentials or account mutation were sent. The phone still has the prior connected standalone APK, with roughly 799 MB free before this Expo Go check; the revised auth guard was not installed as an APK.

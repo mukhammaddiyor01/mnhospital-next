@@ -135,6 +135,75 @@ async function main() {
   assert.equal(run.state.stored, null);
   assert.equal(run.state.owner, null);
 
+  // A pending refresh belongs to its original patient, even after account switch.
+  const pendingRefreshes = [];
+  run = setup({ api: {
+    login: async (nick) => ({ ...make(1), patientId: nick }),
+    refresh: (current) => new Promise((resolve) => pendingRefreshes.push({ patientId: current.patientId, resolve })),
+  } });
+  await run.controller.login('first', 'secret');
+  const firstAccess = run.controller.accessTokenFor('first');
+  const firstGenericAccess = run.controller.accessToken();
+  await run.controller.login('second', 'secret');
+  const secondAccess = run.controller.accessTokenFor('second');
+  assert.deepEqual(pendingRefreshes.map((item) => item.patientId), ['first', 'second']);
+  pendingRefreshes[0].resolve({ ...make(2, 10 * 60_000), patientId: 'first' });
+  await assert.rejects(firstAccess, { reason: 'rejected' });
+  await assert.rejects(firstGenericAccess, { reason: 'rejected' });
+  const secondConcurrentAccess = run.controller.accessTokenFor('second');
+  assert.equal(pendingRefreshes.length, 2);
+  pendingRefreshes[1].resolve({ ...make(3, 10 * 60_000), patientId: 'second' });
+  assert.deepEqual(await Promise.all([secondAccess, secondConcurrentAccess]), ['a3', 'a3']);
+  assert.equal(run.state.owner, 'second');
+  assert.equal(run.state.stored.patientId, 'second');
+
+  // A stale storage write must not delete the credential saved by a new login.
+  let releaseOldWrite;
+  let oldWriteStarted;
+  const oldWriteReady = new Promise((resolve) => { oldWriteStarted = resolve; });
+  const oldWriteGate = new Promise((resolve) => { releaseOldWrite = resolve; });
+  const storageOrder = [];
+  run = setup({
+    api: {
+      login: async (nick) => ({ ...make(3, 10 * 60_000), patientId: nick }),
+      refresh: async () => ({ ...make(2, 10 * 60_000), patientId: 'first' }),
+    },
+    storage: {
+      write: async (value) => {
+        if (value.patientId === 'first') { oldWriteStarted(); await oldWriteGate; }
+        storageOrder.push(`write:${value.patientId}`);
+        run.state.stored = value;
+      },
+      clear: async () => { storageOrder.push('clear'); run.state.stored = null; },
+    },
+  }, { ...make(1), patientId: 'first' });
+  const staleRestore = run.controller.restore();
+  await oldWriteReady;
+  const replacementLogin = run.controller.login('second', 'secret');
+  await new Promise((resolve) => setImmediate(resolve));
+  releaseOldWrite();
+  await assert.rejects(staleRestore, { reason: 'rejected' });
+  await replacementLogin;
+  assert.deepEqual(storageOrder, ['write:first', 'clear', 'write:second']);
+  assert.equal(run.state.stored.patientId, 'second');
+  assert.equal(run.state.owner, 'second');
+
+  // A restore read started before login must not clear the new patient's view.
+  let releaseOldRead;
+  const oldReadGate = new Promise((resolve) => { releaseOldRead = resolve; });
+  run = setup({
+    api: { login: async () => ({ ...make(4, 10 * 60_000), patientId: 'second' }) },
+    storage: { read: () => oldReadGate },
+  });
+  const oldRestore = run.controller.restore();
+  await new Promise((resolve) => setImmediate(resolve));
+  const currentLogin = run.controller.login('second', 'secret');
+  await new Promise((resolve) => setImmediate(resolve));
+  releaseOldRead(null);
+  await Promise.all([oldRestore, currentLogin]);
+  assert.equal(run.state.owner, 'second');
+  assert.equal(run.state.stored.patientId, 'second');
+
   // Account response
   const data = { getMyMemberProfile: { memberNick: 'n' }, getMyAppointments: { list: [], metaCounter: [] } };
   assert.equal(parseAccount({ data }).name, 'n');

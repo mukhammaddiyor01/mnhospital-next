@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-10 mobile session generation isolation
+
+- Node 22.20.0 `npm run test:mobile:session` passed with delayed two-account refresh, stale SecureStore write, and stale restore-read regressions. The tests assert that the new patient keeps the stored credential and owner, old token requests reject, and a new rotation remains shared after the old promise settles. `npm run mobile:typecheck` passed.
+- Separate Android and iOS `expo export` runs passed (1259 Android modules; iOS export passed). `git diff --check` passed. These are synthetic/controller and bundle checks, not an installed native build, real backend rotation, account switch, or patient-data test. No real credentials or application data were used.
+
 ## 2026-12-10 Expo Go auth navigation on Android
 
 - ADB detected the Android 13 Samsung SM-A516N over Wi-Fi. Node 22 Metro served the current `mobile` branch to Expo Go through an ADB reverse port; the Android bundle completed with 1419 modules. The native Create an account form rendered. Submitting it empty showed the local full-name validation message. The Sign in button returned to the native sign-in form.

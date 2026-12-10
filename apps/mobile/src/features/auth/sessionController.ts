@@ -17,58 +17,70 @@ export function createSessionController(api: SessionApi, storage: SessionStorage
   now: () => number = Date.now) {
   let session: Session | null = null;
   let generation = 0;
-  let rotating: Promise<Session> | null = null;
+  let rotating: { owner: number; promise: Promise<Session> } | null = null;
+  let storageTail: Promise<void> = Promise.resolve();
+
+  // A late write from an old session must finish before the new session is cleared or saved.
+  const useStorage = <T,>(operation: () => Promise<T>): Promise<T> => {
+    const result = storageTail.then(operation, operation);
+    storageTail = result.then(() => {}, () => {});
+    return result;
+  };
 
   const drop = async () => {
     generation += 1;
     session = null;
+    rotating = null;
     onChange(null);
-    await storage.clear().catch(() => {});
+    await useStorage(() => storage.clear()).catch(() => {});
   };
 
   // Persist before use: a rotated credential that was not saved can never be retried.
   const keep = async (next: Session, owner: number) => {
     if (owner !== generation) throw new SessionError('rejected');
     try {
-      await storage.write(next);
+      await useStorage(() => storage.write(next));
     } catch {
-      await drop();
+      if (owner === generation) await drop();
       throw new SessionError('rejected');
     }
-    if (owner !== generation) {
-      await storage.clear().catch(() => {});
-      throw new SessionError('rejected');
-    }
+    if (owner !== generation) throw new SessionError('rejected');
     session = next;
     return next;
   };
 
   const rotate = () => {
-    if (rotating) return rotating;
     const current = session;
     const owner = generation;
+    if (rotating?.owner === owner) return rotating.promise;
     if (!current) return Promise.reject(new SessionError('rejected'));
-    rotating = api.refresh(current)
+    const promise = api.refresh(current)
       .then((next) => keep(next, owner))
       .catch(async (cause: unknown) => {
         if (owner === generation && cause instanceof SessionError && cause.reason === 'rejected') await drop();
         throw cause;
       })
-      .finally(() => { rotating = null; });
-    return rotating;
+      .finally(() => { if (rotating?.promise === promise) rotating = null; });
+    rotating = { owner, promise };
+    return promise;
   };
 
   const getAccessToken = async () => {
-    if (!session) throw new SessionError('rejected');
-    return (expiresSoon(session, now()) ? await rotate() : session).accessToken;
+    const current = session;
+    const owner = generation;
+    if (!current) throw new SessionError('rejected');
+    const active = expiresSoon(current, now()) ? await rotate() : current;
+    if (owner !== generation || session?.patientId !== active.patientId) throw new SessionError('rejected');
+    return active.accessToken;
   };
 
   return {
     // Private data is shown only after the server accepts the stored credentials.
     async restore() {
       const owner = generation;
-      const stored = await storage.read().catch(() => null);
-      if (!stored || owner !== generation) return onChange(null);
+      const stored = await useStorage(() => storage.read()).catch(() => null);
+      if (owner !== generation) return;
+      if (!stored) return onChange(null);
       session = stored;
       const next = await rotate();
       onChange(next.patientId);

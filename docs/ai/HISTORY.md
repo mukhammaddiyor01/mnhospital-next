@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-10: Prevented a stale mobile refresh or storage completion from interfering with a replacement patient session; kept server authorization final.
+
 - 2026-12-10: Checked native signup navigation and empty-form validation on Android Expo Go; left the signed-in standalone app and production account untouched.
 
 - 2026-12-10: Added a synchronous native sign-in request guard and pending form controls; kept backend session and signup authority unchanged.

@@ -1,5 +1,7 @@
 # Design patterns
 
+Native session rotation belongs to one session generation. A new login or logout detaches the previous generation's pending refresh, while SecureStore reads, writes, and clears run in order. An old refresh or restore cannot publish an owner or remove a newer credential. Access-token retrieval checks the generation again after an awaited refresh. The backend still validates each token and patient ownership.
+
 Sign-in submission uses a synchronous in-flight guard in the screen to reject rapid duplicate taps before React renders the pending state. While login or registration is pending, the corresponding form fields and route-changing action are disabled. The session controller still owns credential persistence and account identity; the backend still decides whether login or signup succeeds. These UI guards do not make signup idempotent or replace server rate limiting.
 
 Native registration uses the existing feature boundary: `register.tsx` selects the screen, `RegisterScreen` renders inputs and feedback, `useRegistrationViewModel` guards submission and clears the password, `registrationApi` sends one HTTPS GraphQL mutation, and `registrationModel` prepares only the four allowed input fields. Browser cookies are not used to establish native identity.
