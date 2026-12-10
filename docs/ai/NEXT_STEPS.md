@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-10 auth request guard handoff
+
+Sign-in now rejects rapid duplicate taps before React's pending state renders. Login and registration inputs plus their alternate route action are disabled while their request is pending. Node 22 mobile typecheck and separate Android/iOS Metro exports passed. No new APK was built or installed; the connected APK on the phone still contains the previous UI.
+
+Next: validate this revised interaction on an installed build with a disposable account and isolated HTTPS backend. Check rapid sign-in taps, pending navigation, temporary failure, terminal rejection, signup uncertainty, and account switching without real patient data. Keep the previously documented cookie isolation, deployed backend, and iOS device gates open. Do not replace the user's currently signed-in app merely to test this UI change; inspect its local data and signing/update path first.
+
 ## 2026-12-09 connected login/signup build handoff
 
 The first installed preview had empty API URLs, so sign-in and signup could not work in it. A second debug-signed APK with public live API/asset URLs was built at `apps/mobile/builds/preview-connected-2026-12-09.apk` (SHA-256 `462a63f96a93411c5604e71646e572b37781d9ab66432fde02f5edcc85f141cf`). After free space rose to about 1.0 GB, `adb install -r --no-streaming` returned `Success` on the USB Android 13 Samsung SM-A516N. The installed APK hash matches this file, MainActivity opened, and no app data was cleared. About 0.9 GB remained afterward. Public Home showed catalog totals. The user reported signing in personally, and My page displayed private content; the assistant did not submit credentials or mutations.

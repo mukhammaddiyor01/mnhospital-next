@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-10 auth form request guard
+
+- Node 22.20.0 `npm run mobile:typecheck` passed. Separate Android and iOS `expo export` runs passed and wrote bundles to temporary directories. `git diff --check` passed. These confirm TypeScript and Metro bundling, not a native build or installed-app behavior.
+- Reviewed the mounted sign-in form: its previous `sending` state could lag a rapid second tap. A synchronous ref now blocks that second request, and both auth forms disable editing and the alternate route button while pending. No credentials, signup, backend mutation, device UI, or patient data were used for this check.
+
 ## 2026-12-09 connected APK installation
 
 - USB ADB detected Android 13 Samsung SM-A516N. Free `/data` space rose from 758 MB to about 1.0 GB. `adb install -r --no-streaming apps/mobile/builds/preview-connected-2026-12-09.apk` pushed the 35 MB APK and returned `Success` without uninstalling the old package. The installed `base.apk` SHA-256 matched `462a63f96a93411c5604e71646e572b37781d9ab66432fde02f5edcc85f141cf`; `adb shell monkey -p uz.mnhospital.preview 1` opened `MainActivity`. About 0.9 GB remained on `/data`.

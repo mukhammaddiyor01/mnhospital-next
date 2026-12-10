@@ -27,16 +27,16 @@ export function RegisterScreen() {
         ) : (
           <>
             <Body muted>{t('auth.joinNativeHelp')}</Body>
-            <TextInput accessibilityLabel={t('auth.fullName')} autoComplete="name" maxLength={100}
+            <TextInput accessibilityLabel={t('auth.fullName')} autoComplete="name" editable={!registration.pending} maxLength={100}
               onChangeText={(value) => registration.change('fullName', value)} placeholder={t('auth.fullName')}
               placeholderTextColor={theme.muted} style={inputStyle} value={registration.form.fullName} />
-            <TextInput accessibilityLabel={t('profile.phone')} autoComplete="tel" keyboardType="phone-pad" maxLength={24}
+            <TextInput accessibilityLabel={t('profile.phone')} autoComplete="tel" editable={!registration.pending} keyboardType="phone-pad" maxLength={24}
               onChangeText={(value) => registration.change('phone', value)} placeholder={t('profile.phone')}
               placeholderTextColor={theme.muted} style={inputStyle} value={registration.form.phone} />
-            <TextInput accessibilityLabel={t('auth.nick')} autoCapitalize="none" autoComplete="username" autoCorrect={false} maxLength={30}
+            <TextInput accessibilityLabel={t('auth.nick')} autoCapitalize="none" autoComplete="username" autoCorrect={false} editable={!registration.pending} maxLength={30}
               onChangeText={(value) => registration.change('nick', value)} placeholder={t('auth.nick')}
               placeholderTextColor={theme.muted} style={inputStyle} value={registration.form.nick} />
-            <TextInput accessibilityLabel={t('auth.password')} autoCapitalize="none" autoComplete="new-password" maxLength={32}
+            <TextInput accessibilityLabel={t('auth.password')} autoCapitalize="none" autoComplete="new-password" editable={!registration.pending} maxLength={32}
               onChangeText={(value) => registration.change('password', value)} placeholder={t('auth.password')}
               placeholderTextColor={theme.muted} secureTextEntry style={inputStyle} value={registration.form.password} />
             {registration.issue && <Text accessibilityRole="alert" style={[styles.message, { color: theme.text }]}>
@@ -47,7 +47,7 @@ export function RegisterScreen() {
             </Text>}
             {registration.pending ? <ActivityIndicator accessibilityLabel={t('common.loading')} color={theme.primary} /> :
               <Button label={t('auth.join')} onPress={() => { void registration.submit(); }} />}
-            <Button secondary label={t('auth.signIn')} onPress={signIn} />
+            <Button secondary disabled={registration.pending} label={t('auth.signIn')} onPress={signIn} />
           </>
         )}
       </GlassSurface>

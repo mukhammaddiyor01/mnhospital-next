@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ActivityIndicator, Alert, StyleSheet, Text, TextInput } from 'react-native';
 import { radius, spacing, type } from '@mnhospital/design-tokens';
 import { Badge, Body, Button, SectionHeader, Title } from '../../ui/components';
@@ -25,16 +25,19 @@ function SignIn() {
   const [password, setPassword] = useState('');
   const [failure, setFailure] = useState<SessionFailure | null>(null);
   const [sending, setSending] = useState(false);
+  const inFlight = useRef(false);
   // Same length rules the server validates.
   const ready = nick.trim().length >= 3 && password.length >= 5;
   const submit = async () => {
-    if (!ready || sending) return;
+    if (!ready || inFlight.current) return;
+    inFlight.current = true;
     setSending(true);
     setFailure(null);
     try {
       await controller.login(nick.trim(), password);
     } catch (cause) {
       setFailure(failureOf(cause));
+      inFlight.current = false;
       setSending(false);
       setPassword('');
     }
@@ -44,15 +47,15 @@ function SignIn() {
     <GlassSurface style={styles.card}>
       <Title>{t('auth.title')}</Title>
       <Body muted>{t('auth.patientOnly')}</Body>
-      <TextInput accessibilityLabel={t('auth.nick')} autoCapitalize="none" autoComplete="username" autoCorrect={false}
+      <TextInput accessibilityLabel={t('auth.nick')} autoCapitalize="none" autoComplete="username" autoCorrect={false} editable={!sending}
         maxLength={30} onChangeText={setNick} placeholder={t('auth.nick')} placeholderTextColor={theme.muted} style={input} value={nick} />
-      <TextInput accessibilityLabel={t('auth.password')} autoCapitalize="none" autoComplete="current-password" maxLength={32}
+      <TextInput accessibilityLabel={t('auth.password')} autoCapitalize="none" autoComplete="current-password" editable={!sending} maxLength={32}
         onChangeText={setPassword} onSubmitEditing={submit} placeholder={t('auth.password')} placeholderTextColor={theme.muted}
         secureTextEntry style={input} value={password} />
       {failure && <Text accessibilityRole="alert" style={[styles.body, { color: theme.text }]}>{t(failureKeys[failure])}</Text>}
       {sending ? <ActivityIndicator accessibilityLabel={t('common.loading')} color={theme.primary} />
         : <Button label={t('auth.signIn')} onPress={submit} />}
-      <Button secondary hint={t('auth.joinNativeHelp')} label={t('auth.join')} onPress={() => router.push('/register')} />
+      <Button secondary disabled={sending} hint={t('auth.joinNativeHelp')} label={t('auth.join')} onPress={() => router.push('/register')} />
     </GlassSurface>
   );
 }
