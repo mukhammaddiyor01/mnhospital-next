@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-10 Expo Go auth navigation on Android
+
+- ADB detected the Android 13 Samsung SM-A516N over Wi-Fi. Node 22 Metro served the current `mobile` branch to Expo Go through an ADB reverse port; the Android bundle completed with 1419 modules. The native Create an account form rendered. Submitting it empty showed the local full-name validation message. The Sign in button returned to the native sign-in form.
+- No registration or login credentials were entered, and no signup/login mutation was submitted by this check. Pending-request controls and duplicate-login prevention could not be exercised without a disposable account and isolated backend. This was Expo Go UI validation, not a rebuilt or installed standalone APK test. Temporary screenshots were deleted, and Metro and ADB reverse were stopped.
+
 ## 2026-12-10 auth form request guard
 
 - Node 22.20.0 `npm run mobile:typecheck` passed. Separate Android and iOS `expo export` runs passed and wrote bundles to temporary directories. `git diff --check` passed. These confirm TypeScript and Metro bundling, not a native build or installed-app behavior.

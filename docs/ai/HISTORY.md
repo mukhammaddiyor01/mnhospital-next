@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-10: Checked native signup navigation and empty-form validation on Android Expo Go; left the signed-in standalone app and production account untouched.
+
 - 2026-12-10: Added a synchronous native sign-in request guard and pending form controls; kept backend session and signup authority unchanged.
 
 - 2026-12-09: Replaced the API-free Android preview with the connected test APK, verified its installed hash, launch, and public catalog, and observed My page after the user's self-reported sign-in. Signup and privacy validation gates remain open.

@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-10 Android Expo Go signup navigation
+
+The current mobile branch rendered the native signup form in Expo Go on the connected Android phone. Empty submission produced a local validation message, and Sign in returned to the native sign-in form. No credentials or account mutation were sent. The phone still has the prior connected standalone APK, with roughly 799 MB free before this Expo Go check; the revised auth guard was not installed as an APK.
+
+Next: with an isolated HTTPS backend and disposable accounts, validate one pending sign-in, rapid duplicate taps, failure recovery, signup uncertainty, cookie isolation, and account switch. Rebuild and install a separately reviewed APK when device storage and signing/update path permit; keep Expo Go evidence separate from standalone and iOS checks. Do not alter the user's currently signed-in production account or submit a live signup for validation.
+
 ## 2026-12-10 auth request guard handoff
 
 Sign-in now rejects rapid duplicate taps before React's pending state renders. Login and registration inputs plus their alternate route action are disabled while their request is pending. Node 22 mobile typecheck and separate Android/iOS Metro exports passed. No new APK was built or installed; the connected APK on the phone still contains the previous UI.

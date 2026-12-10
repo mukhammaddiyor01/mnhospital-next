@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-10: Opened the current signup form in Android Expo Go, observed empty-form validation and the native Sign in return path without credentials or a server mutation. The latest auth guard has Expo Go UI evidence only; standalone APK and controlled session checks remain open.
+
 - 2026-12-10: Guarded rapid duplicate native sign-in submissions and froze login/registration form interactions during pending requests. Node 22 mobile typecheck and Android/iOS Metro exports passed; the revised UI is not yet installed on a device.
 
 - 2026-12-09: Updated the Android test phone in place with the connected public-API APK after storage increased. ADB reported install success, the installed APK hash matched the new artifact, and MainActivity opened. Public Home loaded catalog totals; the user reported signing in personally and My page displayed private content. Controlled authentication, signup, and privacy checks remain open.
