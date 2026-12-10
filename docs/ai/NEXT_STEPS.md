@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-10 private action ownership handoff
+
+Remaining mobile private reads and actions now request the initiating patient's token and expire only that patient's rejected session. Private reader state and public comment drafts are reset across account changes. Node 22 typecheck, synthetic session regression, and Android/iOS Metro exports passed. The installed Android APK predates this code; no private device flow was exercised.
+
+Next: use two disposable patient accounts on an isolated HTTPS backend and a reviewed installed build to delay a read and a mutation across account switch. Confirm that old data/drafts never appear under the new account, a late rejection does not sign out the new account, and an already submitted action is attributed only to its original account. Keep real patient data and the user's current signed-in app out of this test. Signup cookie isolation, native backend persistence/ingress, iOS, and release gates remain open.
+
 ## 2026-12-10 session switch race handoff
 
 The native session controller now ties refresh to the current login generation, serializes SecureStore reads/writes/clears, and ignores stale restore or refresh completions after account change. Delayed two-account regressions, Node 22 mobile typecheck, and separate Android/iOS Metro exports passed. This code is not in the APK currently installed on the user's phone.

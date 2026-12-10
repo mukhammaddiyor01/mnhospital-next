@@ -10,7 +10,7 @@ import { useMobileLocalization } from '../localization/MobileLocalizationProvide
 import { createComment, fetchComments } from './socialApi';
 import { COMMENT_MAX, type Comment, type SocialKind } from './socialModel';
 
-export function Comments({ kind, id }: { kind: SocialKind; id: string }) {
+function AccountComments({ kind, id }: { kind: SocialKind; id: string }) {
   const theme = useTheme();
   const { t, locale } = useMobileLocalization();
   const { patientId, controller } = useSession();
@@ -34,15 +34,16 @@ export function Comments({ kind, id }: { kind: SocialKind; id: string }) {
   // No automatic retry: the comment may already be published.
   const send = async () => {
     const content = draft.trim();
-    if (!content || lock.current) return;
+    if (!content || lock.current || !patientId) return;
+    const owner = patientId;
     lock.current = true;
     setSending(true);
     setError(false);
     try {
-      await createComment(await controller.accessToken(), kind, id, content);
+      await createComment(await controller.accessTokenFor(owner), kind, id, content);
       setDraft('');
     } catch (cause) {
-      if (failureOf(cause) === 'rejected') controller.expire();
+      if (failureOf(cause) === 'rejected') void controller.expireIfPatient(owner);
       else setError(true);
     }
     lock.current = false;
@@ -76,6 +77,12 @@ export function Comments({ kind, id }: { kind: SocialKind; id: string }) {
       ) : <Button secondary label={t('auth.signIn')} onPress={() => router.navigate('/my-page')} />}
     </GlassSurface>
   );
+}
+
+export function Comments({ kind, id }: { kind: SocialKind; id: string }) {
+  const { patientId } = useSession();
+  // A draft belongs to the account that entered it, even on a public detail screen.
+  return <AccountComments key={`${patientId ?? 'guest'}:${kind}:${id}`} kind={kind} id={id} />;
 }
 
 const styles = StyleSheet.create({

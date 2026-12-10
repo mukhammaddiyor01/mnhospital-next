@@ -30,7 +30,7 @@ export function useLiveChat() {
     let retry: ReturnType<typeof setTimeout> | undefined;
     setMessages([]);
     const connect = async () => {
-      const token = patientId ? await controller.accessToken().catch(() => null) : null;
+      const token = patientId ? await controller.accessTokenFor(patientId).catch(() => null) : null;
       if (stopped) return;
       const client = new WebSocket(chatUrl(publicApiUrl(process.env.EXPO_PUBLIC_API_URL), token));
       socket.current = client;

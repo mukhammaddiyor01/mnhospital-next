@@ -5,30 +5,30 @@ import { clinicMonth, requestKey, shiftMonth } from './bookingModel';
 
 // Loads one server list for the current selection; a newer selection cancels the older request.
 function useAvailability(load: ((token: string, signal: AbortSignal) => Promise<string[]>) | null, key: string) {
-  const { controller } = useSession();
+  const { controller, patientId } = useSession();
   const [items, setItems] = useState<string[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [revision, setRevision] = useState(0);
   useEffect(() => {
     setItems(null);
     setFailed(false);
-    if (!load) return;
+    if (!load || !patientId) return;
     const abort = new AbortController();
-    controller.accessToken()
+    controller.accessTokenFor(patientId)
       .then((token) => load(token, abort.signal))
       .then((result) => { if (!abort.signal.aborted) setItems(result); })
       .catch((cause: unknown) => {
         if (abort.signal.aborted) return;
-        if (failureOf(cause) === 'rejected') controller.expire();
+        if (failureOf(cause) === 'rejected') void controller.expireIfPatient(patientId);
         else setFailed(true);
       });
     return () => abort.abort();
-  }, [key, revision]);
+  }, [controller, patientId, key, revision]);
   return { items, failed, retry: () => setRevision((value) => value + 1) };
 }
 
 export function useBooking(visit: Visit | null) {
-  const { controller } = useSession();
+  const { controller, patientId } = useSession();
   const thisMonth = clinicMonth(Date.now());
   const [month, setMonth] = useState(thisMonth);
   const [date, setDate] = useState('');
@@ -49,19 +49,20 @@ export function useBooking(visit: Visit | null) {
   useEffect(() => { setDate(''); setSlot(''); setCreated(null); changed(); }, [id]);
 
   const submit = async () => {
-    if (!visit || !slot || lock.current) return;
+    if (!patientId || !visit || !slot || lock.current) return;
+    const owner = patientId;
     lock.current = true;
     setSending(true);
     setFailed(false);
     key.current ||= requestKey(Date.now());
     try {
-      const token = await controller.accessToken();
+      const token = await controller.accessTokenFor(owner);
       setCreated(await createBooking(token, {
         ...visit, requestedStartAt: slot, patientNote: note.trim() || undefined, idempotencyKey: key.current,
       }));
       setNote('');
     } catch (cause) {
-      if (failureOf(cause) === 'rejected') controller.expire();
+      if (failureOf(cause) === 'rejected') void controller.expireIfPatient(owner);
       else setFailed(true);
     } finally {
       lock.current = false;

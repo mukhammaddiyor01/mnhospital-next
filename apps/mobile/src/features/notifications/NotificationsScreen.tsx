@@ -20,18 +20,19 @@ async function fetchNotices(token: string, signal: AbortSignal) {
 function Notices() {
   const theme = useTheme();
   const { t, locale } = useMobileLocalization();
-  const { controller } = useSession();
+  const { controller, patientId } = useSession();
   const { data, failed, reload } = usePrivate(fetchNotices, 'notifications');
   const [broken, setBroken] = useState(false);
   const lock = useRef(false);
   const change = async (query: string, variables: Record<string, unknown>) => {
-    if (lock.current) return;
+    if (lock.current || !patientId) return;
+    const owner = patientId;
     lock.current = true;
     setBroken(false);
     try {
-      await authorizedQuery(await controller.accessToken(), query, variables);
+      await authorizedQuery(await controller.accessTokenFor(owner), query, variables);
     } catch (cause) {
-      if (failureOf(cause) === 'rejected') controller.expire();
+      if (failureOf(cause) === 'rejected') void controller.expireIfPatient(owner);
       else setBroken(true);
     }
     lock.current = false;

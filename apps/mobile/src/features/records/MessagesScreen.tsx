@@ -36,7 +36,7 @@ function Conversations() {
 function Chat({ conversationId }: { conversationId: string }) {
   const theme = useTheme();
   const { t, locale } = useMobileLocalization();
-  const { controller } = useSession();
+  const { controller, patientId } = useSession();
   const { data, failed, reload } = usePrivate(async (token, signal) => {
     const messages = await fetchMessages(token, conversationId, signal);
     // Opening the chat reads it; a failure here must not hide the messages.
@@ -51,15 +51,16 @@ function Chat({ conversationId }: { conversationId: string }) {
   // No automatic retry: a lost response may still have been delivered.
   const send = async () => {
     const content = draft.trim();
-    if (!content || lock.current) return;
+    if (!content || lock.current || !patientId) return;
+    const owner = patientId;
     lock.current = true;
     setSending(true);
     setUnconfirmed(false);
     try {
-      await sendMessage(await controller.accessToken(), conversationId, content);
+      await sendMessage(await controller.accessTokenFor(owner), conversationId, content);
       setDraft('');
     } catch (cause) {
-      if (failureOf(cause) === 'rejected') controller.expire();
+      if (failureOf(cause) === 'rejected') void controller.expireIfPatient(owner);
       else setUnconfirmed(true);
     }
     lock.current = false;

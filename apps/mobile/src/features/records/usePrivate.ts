@@ -4,13 +4,16 @@ import { failureOf, useSession } from '../auth/SessionProvider';
 
 // Loads private data while the screen is focused; an optional interval keeps a chat current.
 export function usePrivate<T>(load: (token: string, signal: AbortSignal) => Promise<T>, key: string, everyMs?: number) {
-  const { controller } = useSession();
+  const { controller, patientId } = useSession();
   const [data, setData] = useState<T | null>(null);
   const [failed, setFailed] = useState(false);
   const [revision, setRevision] = useState(0);
   useFocusEffect(useCallback(() => {
+    setData(null);
+    setFailed(false);
+    if (!patientId) return;
     const abort = new AbortController();
-    const run = () => controller.accessToken()
+    const run = () => controller.accessTokenFor(patientId)
       .then((token) => load(token, abort.signal))
       .then((result) => {
         if (abort.signal.aborted) return;
@@ -19,7 +22,7 @@ export function usePrivate<T>(load: (token: string, signal: AbortSignal) => Prom
       })
       .catch((cause: unknown) => {
         if (abort.signal.aborted) return;
-        if (failureOf(cause) === 'rejected') controller.expire();
+        if (failureOf(cause) === 'rejected') void controller.expireIfPatient(patientId);
         else setFailed(true);
       });
     run();
@@ -28,6 +31,6 @@ export function usePrivate<T>(load: (token: string, signal: AbortSignal) => Prom
       abort.abort();
       if (timer) clearInterval(timer);
     };
-  }, [key, revision]));
-  return { data, failed, reload: () => setRevision((value) => value + 1) };
+  }, [controller, patientId, key, revision, everyMs]));
+  return { data: patientId ? data : null, failed, reload: () => setRevision((value) => value + 1) };
 }

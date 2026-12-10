@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-10: Bound remaining mobile private reads/actions to the initiating patient session and scoped terminal rejection cleanup. Cleared private reader data and unsent public comment drafts on account change; Node 22 typecheck, session regression, and Android/iOS Metro exports passed. Live two-account validation remains open.
+
 - 2026-12-10: Isolated mobile refresh promises by session generation and serialized SecureStore operations across login/logout. Added delayed two-account regressions; Node 22 session test, mobile typecheck, and Android/iOS Metro exports passed. Installed-device account switching remains open.
 
 - 2026-12-10: Opened the current signup form in Android Expo Go, observed empty-form validation and the native Sign in return path without credentials or a server mutation. The latest auth guard has Expo Go UI evidence only; standalone APK and controlled session checks remain open.

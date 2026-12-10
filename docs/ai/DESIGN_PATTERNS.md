@@ -1,5 +1,7 @@
 # Design patterns
 
+Private mobile reads and actions capture the patient ID when they start, obtain credentials through `accessTokenFor(patientId)`, and use `expireIfPatient(patientId)` for terminal rejection. `PrivatePage` and booking/checkout views remount by account; the reusable private reader also clears old data on focus or owner change. Public detail comments remount their draft by account, and a delayed doctor-message action navigates only for its initiating account. The backend still enforces ownership for every operation.
+
 Native session rotation belongs to one session generation. A new login or logout detaches the previous generation's pending refresh, while SecureStore reads, writes, and clears run in order. An old refresh or restore cannot publish an owner or remove a newer credential. Access-token retrieval checks the generation again after an awaited refresh. The backend still validates each token and patient ownership.
 
 Sign-in submission uses a synchronous in-flight guard in the screen to reject rapid duplicate taps before React renders the pending state. While login or registration is pending, the corresponding form fields and route-changing action are disabled. The session controller still owns credential persistence and account identity; the backend still decides whether login or signup succeeds. These UI guards do not make signup idempotent or replace server rate limiting.

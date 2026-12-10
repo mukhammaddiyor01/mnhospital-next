@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-10 patient-bound private mobile actions
+
+- Node 22.20.0 `npm run mobile:typecheck` and `npm run test:mobile:session` passed. Separate Android and iOS `expo export` runs passed. `git diff --check` passed, and a source search found no remaining `controller.accessToken()` or unconditional `controller.expire()` call sites in `apps/mobile/src`.
+- Reviewed the owner-captured request paths and keyed private view boundaries. These are code, synthetic session, and bundle checks only. No installed-app account switch, delayed live response, private backend mutation, Android APK build, or iOS device check was performed; the user's signed-in account was not changed.
+
 ## 2026-12-10 mobile session generation isolation
 
 - Node 22.20.0 `npm run test:mobile:session` passed with delayed two-account refresh, stale SecureStore write, and stale restore-read regressions. The tests assert that the new patient keeps the stored credential and owner, old token requests reject, and a new rotation remains shared after the old promise settles. `npm run mobile:typecheck` passed.

@@ -9,19 +9,20 @@ import type { SocialKind } from './socialModel';
 
 function Buttons({ kind, id }: { kind: SocialKind; id: string }) {
   const { t } = useMobileLocalization();
-  const { controller } = useSession();
+  const { controller, patientId } = useSession();
   const { data, failed, reload } = usePrivate((token, signal) => fetchMine(token, kind, id, signal), `${kind}:${id}`);
   const [broken, setBroken] = useState(false);
   const lock = useRef(false);
   // The server's state is read back after every change.
   const act = async (change: (token: string) => Promise<void>) => {
-    if (lock.current) return;
+    if (lock.current || !patientId) return;
+    const owner = patientId;
     lock.current = true;
     setBroken(false);
     try {
-      await change(await controller.accessToken());
+      await change(await controller.accessTokenFor(owner));
     } catch (cause) {
-      if (failureOf(cause) === 'rejected') controller.expire();
+      if (failureOf(cause) === 'rejected') void controller.expireIfPatient(owner);
       else setBroken(true);
     }
     lock.current = false;
