@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-11 updated Android test APK handoff
+
+Built `apps/mobile/builds/preview-connected-2026-12-11.apk` from clean `mobile` HEAD `5e351cf`. It contains the 2026-12-10 auth/session changes and the two public live API/asset URLs. Package and Android Debug signing certificate match the installed preview, so an in-place update is technically possible. No phone was connected, no APK was installed, and the user's current signed-in app was not touched. This build alone does not validate the newer session behavior.
+
+Next: prepare an isolated HTTPS backend and two disposable patient accounts, then review device storage and the signed-in app's data before any APK replacement. On the installed updated build, delay a private read and mutation across account switch and verify that the new account never sees old data, a late rejection cannot log it out, and the submitted action belongs only to the initiating account. Check native signup cookie isolation separately. Keep the live production account, payment, iOS, and release gates untouched.
+
 ## 2026-12-10 private action ownership handoff
 
 Remaining mobile private reads and actions now request the initiating patient's token and expire only that patient's rejected session. Private reader state and public comment drafts are reset across account changes. Node 22 typecheck, synthetic session regression, and Android/iOS Metro exports passed. The installed Android APK predates this code; no private device flow was exercised.

@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-11: Prepared the updated Android test APK without a phone and recorded its artifact, signer, public configuration, and remaining isolated-device validation gates.
+
 - 2026-12-10: Applied initiating-patient session binding across remaining mobile private actions and owner-scoped view state without changing backend authority.
 
 - 2026-12-10: Prevented a stale mobile refresh or storage completion from interfering with a replacement patient session; kept server authorization final.

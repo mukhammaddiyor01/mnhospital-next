@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-11 Android test APK build and inspection
+
+- Created a clean Git archive from `mobile` HEAD `5e351cf`; no `.env.local` was copied. Node 22 `npm ci`, Expo Android prebuild, and Java 17 Gradle `app:assembleRelease` passed (532 tasks; 6m 25s). Android SDK Platform/Build Tools 37.0.0 and NDK 27.1.12297006 were used. This was a local native build, not an EAS cloud build.
+- The 100,443,565-byte APK is `uz.mnhospital.preview`, version 0.1.0, target SDK 36. SHA-256: `1f407badfd3cc730ae420166204d7895ee969668fda822ff4fff0072a3d94bdb`. `apksigner verify` passed; certificate SHA-256 `fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c` matches the prior connected APK. This is an Android Debug signer, not a production release key. The artifact is Git-ignored under `apps/mobile/builds/`.
+- Exact byte inspection found each expected public URL once in APK entries and no `.env.local` entry. This is a narrow artifact inspection, not proof that all runtime data is private. No phone, app account, backend request, signup, or patient data was used. The previously installed 2026-12-09 APK was not replaced, so current code has no installed-app validation.
+
 ## 2026-12-10 patient-bound private mobile actions
 
 - Node 22.20.0 `npm run mobile:typecheck` and `npm run test:mobile:session` passed. Separate Android and iOS `expo export` runs passed. `git diff --check` passed, and a source search found no remaining `controller.accessToken()` or unconditional `controller.expire()` call sites in `apps/mobile/src`.

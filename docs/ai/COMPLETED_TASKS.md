@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-11: Built and inspected an updated local Android test APK from clean `mobile` source, preserving the existing debug-signing identity and embedding only the intended public URLs. Saved the ignored artifact for later controlled device testing; no phone installation or patient flow was performed.
+
 - 2026-12-10: Bound remaining mobile private reads/actions to the initiating patient session and scoped terminal rejection cleanup. Cleared private reader data and unsent public comment drafts on account change; Node 22 typecheck, session regression, and Android/iOS Metro exports passed. Live two-account validation remains open.
 
 - 2026-12-10: Isolated mobile refresh promises by session generation and serialized SecureStore operations across login/logout. Added delayed two-account regressions; Node 22 session test, mobile typecheck, and Android/iOS Metro exports passed. Installed-device account switching remains open.
