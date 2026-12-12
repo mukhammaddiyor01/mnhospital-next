@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-12 private polling handoff
+
+The reusable private reader now waits for one focused request to finish before another polling tick can start. Android/iOS Metro exports and mobile typecheck passed; the 2026-12-11 APK predates this correction, and no phone or backend was used today.
+
+Next: prepare an isolated HTTPS backend and two disposable patient accounts before rebuilding and installing another test APK. Exercise delayed chat polls, account switch, refresh, logout, signup cookie isolation, and a private mutation on the installed build. Confirm that old data cannot reappear, no new-account session is expired by an old response, and a mutation belongs only to its initiating account. Do not use the current signed-in production account for these checks. iOS device, native backend persistence/ingress, card handoff, and release gates remain open.
+
 ## 2026-12-11 updated Android test APK handoff
 
 Built `apps/mobile/builds/preview-connected-2026-12-11.apk` from clean `mobile` HEAD `5e351cf`. It contains the 2026-12-10 auth/session changes and the two public live API/asset URLs. Package and Android Debug signing certificate match the installed preview, so an in-place update is technically possible. No phone was connected, no APK was installed, and the user's current signed-in app was not touched. This build alone does not validate the newer session behavior.

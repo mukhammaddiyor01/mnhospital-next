@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-12 focused private polling
+
+- Reviewed the chat's ten-second private reader: interval ticks could overlap one another, allowing an older response to replace a newer result. The hook now skips ticks while a read is pending and checks cancellation after token acquisition as well as after the read.
+- Node 22 `npm run mobile:typecheck` passed. Separate Android `expo export` (1259 modules) and iOS `expo export` (1265 modules) passed, writing only to temporary directories. These verify TypeScript and Metro bundling; no installed APK, native UI, delayed network fixture, real backend, or account-switch behavior was exercised.
+
 ## 2026-12-11 Android test APK build and inspection
 
 - Created a clean Git archive from `mobile` HEAD `5e351cf`; no `.env.local` was copied. Node 22 `npm ci`, Expo Android prebuild, and Java 17 Gradle `app:assembleRelease` passed (532 tasks; 6m 25s). Android SDK Platform/Build Tools 37.0.0 and NDK 27.1.12297006 were used. This was a local native build, not an EAS cloud build.

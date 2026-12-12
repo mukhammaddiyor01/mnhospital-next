@@ -13,20 +13,27 @@ export function usePrivate<T>(load: (token: string, signal: AbortSignal) => Prom
     setFailed(false);
     if (!patientId) return;
     const abort = new AbortController();
-    const run = () => controller.accessTokenFor(patientId)
-      .then((token) => load(token, abort.signal))
-      .then((result) => {
+    let pending = false;
+    const run = async () => {
+      if (pending || abort.signal.aborted) return;
+      pending = true;
+      try {
+        const token = await controller.accessTokenFor(patientId);
+        if (abort.signal.aborted) return;
+        const result = await load(token, abort.signal);
         if (abort.signal.aborted) return;
         setData(result);
         setFailed(false);
-      })
-      .catch((cause: unknown) => {
+      } catch (cause) {
         if (abort.signal.aborted) return;
         if (failureOf(cause) === 'rejected') void controller.expireIfPatient(patientId);
         else setFailed(true);
-      });
-    run();
-    const timer = everyMs ? setInterval(run, everyMs) : null;
+      } finally {
+        pending = false;
+      }
+    };
+    void run();
+    const timer = everyMs ? setInterval(() => { void run(); }, everyMs) : null;
     return () => {
       abort.abort();
       if (timer) clearInterval(timer);

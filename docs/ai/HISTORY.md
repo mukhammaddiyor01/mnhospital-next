@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-12: Prevented overlapping private chat polls from applying out of order and recorded the remaining device and backend checks.
+
 - 2026-12-11: Prepared the updated Android test APK without a phone and recorded its artifact, signer, public configuration, and remaining isolated-device validation gates.
 
 - 2026-12-10: Applied initiating-patient session binding across remaining mobile private actions and owner-scoped view state without changing backend authority.
