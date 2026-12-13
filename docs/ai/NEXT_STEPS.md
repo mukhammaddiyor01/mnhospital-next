@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-13 native restore failure handoff
+
+SecureStore read failure now produces a retryable unavailable state instead of silently appearing as an empty session. Synthetic regression, mobile typecheck, and Android/iOS Metro exports passed. No device or backend was used, and the existing APK does not contain the 2026-12-12 or 2026-12-13 fixes.
+
+Next: prepare an isolated HTTPS backend and two disposable patient accounts. Build a new reviewed test APK for that backend, then exercise startup storage failure/retry, session refresh/logout, delayed chat reads, account switch, and one private mutation on a device. Verify that the new account retains its credential and no previous account's data reappears. Signup cookie isolation, native backend persistence/ingress, iOS device, card handoff, and release gates remain open. Do not use the currently signed-in production account for these tests.
+
 ## 2026-12-12 private polling handoff
 
 The reusable private reader now waits for one focused request to finish before another polling tick can start. Android/iOS Metro exports and mobile typecheck passed; the 2026-12-11 APK predates this correction, and no phone or backend was used today.

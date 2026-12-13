@@ -118,6 +118,13 @@ async function main() {
   assert.equal(run.state.stored.refreshToken, 'r1');
   assert.equal(run.state.owner, null);
 
+  // A transient SecureStore read failure is retryable and does not erase credentials.
+  run = setup({ storage: { read: async () => { throw new Error('temporarily locked'); } } }, make(1));
+  await assert.rejects(run.controller.restore(), { reason: 'unavailable' });
+  assert.equal(run.state.stored.refreshToken, 'r1');
+  assert.equal(run.state.owner, null);
+  assert.equal(run.state.refreshes, 0);
+
   // A credential that cannot be saved is not used
   run = setup({ storage: { write: async () => { throw new Error('full'); } } });
   await assert.rejects(run.controller.login('nick', 'secret'));
@@ -201,6 +208,22 @@ async function main() {
   await new Promise((resolve) => setImmediate(resolve));
   releaseOldRead(null);
   await Promise.all([oldRestore, currentLogin]);
+  assert.equal(run.state.owner, 'second');
+  assert.equal(run.state.stored.patientId, 'second');
+
+  // A failed read from a stale restore cannot replace the newer login's state.
+  let failOldRead;
+  const failedOldReadGate = new Promise((_, reject) => { failOldRead = reject; });
+  run = setup({
+    api: { login: async () => ({ ...make(5, 10 * 60_000), patientId: 'second' }) },
+    storage: { read: () => failedOldReadGate },
+  });
+  const failedRestore = run.controller.restore();
+  await new Promise((resolve) => setImmediate(resolve));
+  const newerLogin = run.controller.login('second', 'secret');
+  await new Promise((resolve) => setImmediate(resolve));
+  failOldRead(new Error('temporarily locked'));
+  await Promise.all([failedRestore, newerLogin]);
   assert.equal(run.state.owner, 'second');
   assert.equal(run.state.stored.patientId, 'second');
 

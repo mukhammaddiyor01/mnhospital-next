@@ -78,7 +78,13 @@ export function createSessionController(api: SessionApi, storage: SessionStorage
     // Private data is shown only after the server accepts the stored credentials.
     async restore() {
       const owner = generation;
-      const stored = await useStorage(() => storage.read()).catch(() => null);
+      let stored: Session | null;
+      try {
+        stored = await useStorage(() => storage.read());
+      } catch {
+        if (owner !== generation) return;
+        throw new SessionError('unavailable');
+      }
       if (owner !== generation) return;
       if (!stored) return onChange(null);
       session = stored;

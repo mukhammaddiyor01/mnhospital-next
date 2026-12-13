@@ -1,5 +1,7 @@
 # Design patterns
 
+Native session restore distinguishes an absent credential from a storage read failure. Only a successful read returning `null` means no stored session; a failed read becomes a retryable unavailable state without publishing an account or clearing SecureStore. A restore from an older session generation remains inert after a newer login.
+
 The focused private reader runs at most one read at a time. A polling tick is skipped while its previous token/read request is pending; leaving the screen aborts the active request and prevents a delayed token lookup from starting a read. This keeps chat polling responses in request order within one patient view. Account-scoped remounting and server ownership checks remain separate protections.
 
 Private mobile reads and actions capture the patient ID when they start, obtain credentials through `accessTokenFor(patientId)`, and use `expireIfPatient(patientId)` for terminal rejection. `PrivatePage` and booking/checkout views remount by account; the reusable private reader also clears old data on focus or owner change. Public detail comments remount their draft by account, and a delayed doctor-message action navigates only for its initiating account. The backend still enforces ownership for every operation.

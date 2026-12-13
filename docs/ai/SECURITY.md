@@ -1,5 +1,7 @@
 # Security
 
+2026-12-13 restore read failure: A failed SecureStore read is no longer treated as an empty session. The controller reports a generic retryable failure and leaves the stored credential untouched; a stale read failure after account replacement is ignored. Synthetic regressions passed. This does not prove native storage behavior, backend refresh, or device account switching.
+
 2026-12-12 private polling boundary: The reusable focused private reader now serializes its periodic reads and checks cancellation after credential lookup. A slow earlier chat response cannot overwrite a newer poll in the same mounted view, and a blurred view does not start a private read after a delayed token lookup. This is code and bundle evidence only; installed-device behavior and backend ownership still require the isolated two-account test.
 
 2026-12-10 private action ownership: Booking availability/creation, reports/messages/payments, notifications, likes/follows, comments, doctor-message navigation, and live-chat token acquisition now use the initiating patient's session where applicable. A delayed terminal rejection calls `expireIfPatient` instead of clearing whichever account is current. Private list data and comment drafts reset across owner changes. Server role/ownership checks remain final; an already submitted mutation can still complete for its original account and must be exercised with disposable patients before release. No live patient mutation was used for this change.

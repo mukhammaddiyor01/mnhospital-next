@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-13: Made native session restoration treat a SecureStore read failure as retryable while preserving the stored credential and ignoring stale failures after account replacement. Session regressions, mobile typecheck, and Android/iOS Metro exports passed; device validation remains open.
+
 - 2026-12-12: Serialized focused private polling and stopped a delayed token lookup from starting a read after screen exit. Mobile typecheck and separate Android/iOS Metro exports passed; installed chat and two-account validation remain open.
 
 - 2026-12-11: Built and inspected an updated local Android test APK from clean `mobile` source, preserving the existing debug-signing identity and embedding only the intended public URLs. Saved the ignored artifact for later controlled device testing; no phone installation or patient flow was performed.

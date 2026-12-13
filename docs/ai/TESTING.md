@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-13 native restore read failure
+
+- The session harness now rejects a simulated SecureStore read failure as `unavailable`, verifies the stored credential and signed-out view state are unchanged, and verifies that no refresh request starts. A delayed failed read after a replacement login is ignored and the new account remains current. `npm run test:mobile:session` passed (`MOBILE_SESSION_VERIFIED`).
+- Node 22 `npm run mobile:typecheck` passed. Separate Android and iOS `expo export` runs passed into temporary directories. These checks do not validate Android/iOS SecureStore, an installed APK, a real backend, or a two-account device flow.
+
 ## 2026-12-12 focused private polling
 
 - Reviewed the chat's ten-second private reader: interval ticks could overlap one another, allowing an older response to replace a newer result. The hook now skips ticks while a read is pending and checks cancellation after token acquisition as well as after the read.
