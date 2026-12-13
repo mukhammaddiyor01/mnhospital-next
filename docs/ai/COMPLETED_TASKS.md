@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-13: Kept mobile public live chat usable as Guest while removing patient tokens from its WebSocket URL and clearing public drafts on account change. Updated EN/KR/UZ notice; backend Guest tests, mobile regressions, localization, typecheck, and Android/iOS Metro exports passed. Live-device and authenticated web-socket review remain open.
+
 - 2026-12-13: Made native session restoration treat a SecureStore read failure as retryable while preserving the stored credential and ignoring stale failures after account replacement. Session regressions, mobile typecheck, and Android/iOS Metro exports passed; device validation remains open.
 
 - 2026-12-12: Serialized focused private polling and stopped a delayed token lookup from starting a read after screen exit. Mobile typecheck and separate Android/iOS Metro exports passed; installed chat and two-account validation remain open.

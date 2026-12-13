@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-13 mobile Guest live chat
+
+- Read backend `master` socket gateway and focused tests without editing its checkout. `npm test -- --runInBand --no-cache apps/mnhospital-api/src/socket/socket.gateway.spec.ts` passed: 1 suite, 8 tests, including Guest send/history and no private participant event delivery. The backend checkout had two pre-existing deleted AI-chat spec files; they were not touched.
+- Mobile `npm run test:mobile:session` passed (`MOBILE_SESSION_VERIFIED`), including a URL regression that removes a supplied query/fragment. `npm run test:mobile:localization` passed (346 keys), the mobile accessibility check passed, and Node 22 `npm run mobile:typecheck` passed. Separate Android and iOS `expo export` runs passed into temporary directories.
+- These are source, mocked backend, TypeScript, and Metro checks. No updated APK was built or installed, no physical device or live WebSocket was used, and no patient account or clinical data was touched. Web authenticated token-query behavior and deployed proxy logs were not tested.
+
 ## 2026-12-13 native restore read failure
 
 - The session harness now rejects a simulated SecureStore read failure as `unavailable`, verifies the stored credential and signed-out view state are unchanged, and verifies that no refresh request starts. A delayed failed read after a replacement login is ignored and the new account remains current. `npm run test:mobile:session` passed (`MOBILE_SESSION_VERIFIED`).

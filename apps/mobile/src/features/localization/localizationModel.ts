@@ -117,7 +117,7 @@ const messages = {
   'notice.readAll': ['Mark all as read', '모두 읽음 처리', 'Hammasini o‘qilgan qilish'],
   'chat.online': ['Online', '접속 중', 'Onlayn'],
   'chat.connecting': ['Connecting…', '연결 중…', 'Ulanmoqda…'],
-  'chat.publicNotice': ['This chat is public. Do not share private medical details.', '공개 채팅입니다. 개인 의료 정보를 적지 마세요.', 'Bu chat hammaga ochiq. Shaxsiy tibbiy ma’lumot yozmang.'],
+  'chat.publicNotice': ['This chat is public. Messages appear as Guest. Do not share private medical details.', '공개 채팅입니다. 메시지는 Guest로 표시됩니다. 개인 의료 정보를 적지 마세요.', 'Bu chat hammaga ochiq. Xabarlaringiz Guest nomi bilan ko‘rinadi. Shaxsiy tibbiy ma’lumot yozmang.'],
   'records.payments': ['Payments', '결제 내역', 'To‘lovlar'],
   'appointment.cancel': ['Cancel appointment', '진료 예약 취소', 'Qabulni bekor qilish'],
   'appointment.cancelHelp': ['This cancels the appointment and releases the time. It cannot be undone.', '예약이 취소되고 시간이 해제됩니다. 되돌릴 수 없습니다.', 'Qabul bekor qilinadi va vaqt bo‘shatiladi. Buni qaytarib bo‘lmaydi.'],

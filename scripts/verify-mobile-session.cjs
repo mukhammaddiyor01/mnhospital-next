@@ -290,9 +290,9 @@ async function main() {
   assert.throws(() => notices.parseNotices({}));
 
   // Public chat frames
-  assert.equal(chat_.chatUrl('https://x.test/backend/graphql', null), 'wss://x.test/');
-  assert.equal(chat_.chatUrl('https://x.test/graphql', 'a b'), 'wss://x.test/?token=a%20b');
-  assert.throws(() => chat_.chatUrl('http://x.test', null));
+  assert.equal(chat_.chatUrl('https://x.test/backend/graphql'), 'wss://x.test/');
+  assert.equal(chat_.chatUrl('https://x.test/graphql?token=example#fragment'), 'wss://x.test/');
+  assert.throws(() => chat_.chatUrl('http://x.test'));
   const one = { id: '1', text: 't', name: 'n', createdAt: '2' };
   assert.equal(chat_.parsePacket(JSON.stringify({ event: 'getMessages', list: [one, {}] })).list.length, 1);
   assert.equal(chat_.parsePacket('nope'), null);

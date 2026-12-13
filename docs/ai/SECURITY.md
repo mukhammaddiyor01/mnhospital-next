@@ -1,5 +1,7 @@
 # Security
 
+2026-12-13 mobile public-chat boundary: the native public live-chat WebSocket now uses the backend's existing Guest contract and never puts the patient's bearer token in the handshake URL. The URL model drops input path, query, and fragment; account changes remount the view and clear its draft. Backend source and focused guest/participant tests confirm that a guest can post general messages and does not receive private socket events. Existing web authenticated sockets still use token query parameters and need a separate backend/web contract review; no deployment or proxy-log behavior was verified.
+
 2026-12-13 restore read failure: A failed SecureStore read is no longer treated as an empty session. The controller reports a generic retryable failure and leaves the stored credential untouched; a stale read failure after account replacement is ignored. Synthetic regressions passed. This does not prove native storage behavior, backend refresh, or device account switching.
 
 2026-12-12 private polling boundary: The reusable focused private reader now serializes its periodic reads and checks cancellation after credential lookup. A slow earlier chat response cannot overwrite a newer poll in the same mounted view, and a blurred view does not start a private read after a delayed token lookup. This is code and bundle evidence only; installed-device behavior and backend ownership still require the isolated two-account test.

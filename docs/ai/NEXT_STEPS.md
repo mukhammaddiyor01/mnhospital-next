@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-13 mobile Guest chat handoff
+
+Mobile public live chat now posts as Guest without a patient token in the URL. Backend Guest tests, mobile regressions, localization, typecheck, and Android/iOS Metro exports passed. No updated APK was built or installed. The previously installed Android APK still uses the old mobile chat path.
+
+Next: prepare the isolated HTTPS backend and two disposable patient accounts, then build a reviewed APK for device tests of account switching, restore failure/retry, private reads/mutations, and public Guest chat. Verify the Guest notice and draft reset on the installed app. Review the separate web/backend authenticated socket token-query design before any claim that credentials are absent from all WebSocket URLs. Signup cookie isolation, native backend persistence/ingress, iOS device, card handoff, and release gates remain open; keep the current production account untouched.
+
 ## 2026-12-13 native restore failure handoff
 
 SecureStore read failure now produces a retryable unavailable state instead of silently appearing as an empty session. Synthetic regression, mobile typecheck, and Android/iOS Metro exports passed. No device or backend was used, and the existing APK does not contain the 2026-12-12 or 2026-12-13 fixes.

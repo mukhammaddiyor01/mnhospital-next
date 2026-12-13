@@ -16,10 +16,10 @@ export type ChatPacket =
 
 export const CHAT_MAX = 500;
 
-export function chatUrl(apiUrl: string, token: string | null): string {
+export function chatUrl(apiUrl: string): string {
   const url = new URL(apiUrl);
   if (url.protocol !== 'https:') throw new Error('Chat requires HTTPS');
-  return `wss://${url.host}/${token ? `?token=${encodeURIComponent(token)}` : ''}`;
+  return `wss://${url.host}/`;
 }
 
 const isMessage = (value: any): value is ChatMessage =>

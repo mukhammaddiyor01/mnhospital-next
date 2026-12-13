@@ -1,5 +1,7 @@
 # Design patterns
 
+The public live-chat view-model opens one guest WebSocket while focused and owns retry and acknowledgement state. Its URL model derives only the secure host, stripping source path, query, and fragment. The view remounts by account so an unsent public draft and socket state do not carry into another patient's screen. Private doctor messaging continues through its separate session-bound adapter.
+
 Native session restore distinguishes an absent credential from a storage read failure. Only a successful read returning `null` means no stored session; a failed read becomes a retryable unavailable state without publishing an account or clearing SecureStore. A restore from an older session generation remains inert after a newer login.
 
 The focused private reader runs at most one read at a time. A polling tick is skipped while its previous token/read request is pending; leaving the screen aborts the active request and prevents a delayed token lookup from starting a read. This keeps chat polling responses in request order within one patient view. Account-scoped remounting and server ownership checks remain separate protections.

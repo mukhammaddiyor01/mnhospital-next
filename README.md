@@ -2,6 +2,8 @@
 
 ## Mobile workspace
 
+Mobile public live chat connects as Guest, including while a patient is signed in. It sends no patient token in the WebSocket URL; the screen tells users that messages appear publicly as Guest. Private doctor messaging remains a separate authenticated flow.
+
 A newer phone-free Android test APK from the 2026-12-10 mobile source is at `apps/mobile/builds/preview-connected-2026-12-11.apk` (Git-ignored, SHA-256 `1f407badfd3cc730ae420166204d7895ee969668fda822ff4fff0072a3d94bdb`). It was built and inspected on 2026-12-11 but has not been installed or tested on a phone. The signed-in Android app still runs the older 2026-12-09 APK. Use an isolated HTTPS backend and disposable accounts before testing account-switch or signup behavior; see `docs/ai/NEXT_STEPS.md`.
 
 For auth testing, a second local APK with the public `https://mnhospital.uz/graphql` and asset URLs is at `apps/mobile/builds/preview-connected-2026-12-09.apk` (Git-ignored, SHA-256 `462a63f96a93411c5604e71646e572b37781d9ab66432fde02f5edcc85f141cf`). It replaced the API-free preview on the Android 13 Samsung SM-A516N via `adb install -r`; the installed APK hash matches and MainActivity opened. Public Home showed catalog totals, and the user reported signing in personally; My page then rendered private content. The public URL is embedded in the binary; no private key is included. Signup and controlled session/privacy checks remain open. Signup against this endpoint would create a real account, so use only approved disposable details for validation until backend privacy and cookie-isolation gates are closed.

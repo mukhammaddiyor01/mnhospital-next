@@ -1,5 +1,7 @@
 # Mobile privacy boundaries
 
+Mobile public chat no longer attaches a patient access token to the WebSocket URL. All posts are still public and stored under the server's Guest identity; the on-screen EN/KR/UZ notice makes this visible. Account-scoped remounting discards an unsent public chat draft on account change. This does not change the separate authenticated doctor messaging flow or remove the existing web/backend token-query design.
+
 Patient-bound mobile reads and actions now capture their initiating account before obtaining a token; a late rejection cannot sign out another account. Private reader state clears when its focus or owner changes, and public comment drafts remount with the account so one patient's unsent text is not presented to another. These client controls reduce cross-account display/action races but do not replace backend authorization or an installed two-account test.
 
 Native signup holds full name, phone, username and password only in the mounted form. The password is cleared after a completed or unconfirmed request; all form state is discarded when the screen unmounts. The app requests no role or patient ID, logs no submitted values, and does not explicitly persist signup form fields. The backend creates the account and hashes the password under its own retention policy. The existing GraphQL interceptor may set a browser cookie; verify native fetch cookie behavior and deployed backend log redaction before release.

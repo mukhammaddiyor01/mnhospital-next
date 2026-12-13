@@ -4,11 +4,17 @@ import { radius, spacing, type } from '@mnhospital/design-tokens';
 import { Body, Button, DetailPage } from '../../ui/components';
 import { GlassSurface } from '../../ui/glass';
 import { useTheme } from '../../ui/theme';
+import { useSession } from '../auth/SessionProvider';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
 import { CHAT_MAX } from './chatModel';
 import { useLiveChat } from './useLiveChat';
 
 export function LiveChatScreen() {
+  const { patientId } = useSession();
+  return <LiveChatContent key={patientId ?? 'guest'} />;
+}
+
+function LiveChatContent() {
   const theme = useTheme();
   const { t, locale } = useMobileLocalization();
   const { messages, online, connected, sending, failed, send } = useLiveChat();

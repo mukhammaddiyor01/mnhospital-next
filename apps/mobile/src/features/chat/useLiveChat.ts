@@ -1,12 +1,10 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { useSession } from '../auth/SessionProvider';
 import { publicApiUrl } from '../catalog/catalogApi';
 import { chatUrl, mergeMessages, parsePacket, type ChatMessage } from './chatModel';
 
-// One socket while the screen is focused. The token goes in the URL because the server reads it there.
+// Public chat connects as a guest; no patient credential enters the WebSocket URL.
 export function useLiveChat() {
-  const { patientId, controller } = useSession();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [online, setOnline] = useState<number | null>(null);
   const [connected, setConnected] = useState(false);
@@ -29,10 +27,23 @@ export function useLiveChat() {
     let stopped = false;
     let retry: ReturnType<typeof setTimeout> | undefined;
     setMessages([]);
-    const connect = async () => {
-      const token = patientId ? await controller.accessTokenFor(patientId).catch(() => null) : null;
+    let address: string;
+    try {
+      address = chatUrl(publicApiUrl(process.env.EXPO_PUBLIC_API_URL));
+    } catch {
+      setFailed(true);
+      return;
+    }
+    const connect = () => {
       if (stopped) return;
-      const client = new WebSocket(chatUrl(publicApiUrl(process.env.EXPO_PUBLIC_API_URL), token));
+      let client: WebSocket;
+      try {
+        client = new WebSocket(address);
+      } catch {
+        setFailed(true);
+        retry = setTimeout(connect, 3000);
+        return;
+      }
       socket.current = client;
       client.onmessage = ({ data }) => {
         const packet = parsePacket(data);
@@ -53,7 +64,7 @@ export function useLiveChat() {
         retry = setTimeout(connect, 3000);
       };
     };
-    connect().catch(() => setFailed(true));
+    connect();
     return () => {
       stopped = true;
       if (retry) clearTimeout(retry);
@@ -62,7 +73,7 @@ export function useLiveChat() {
       socket.current?.close();
       socket.current = null;
     };
-  }, [patientId, controller]));
+  }, []));
 
   // No automatic resend: an unacknowledged message may already be saved.
   const send = (text: string, done: () => void) => {

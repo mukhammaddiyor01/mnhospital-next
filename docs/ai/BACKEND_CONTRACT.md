@@ -1,5 +1,11 @@
 # Backend contract
 
+## Mobile public chat credential boundary — 2026-12-13
+
+Read-only backend `master` source review: `socket.gateway.ts` accepts a connection without a `token` query as Guest, saves and broadcasts general chat under the Guest name, and sends private message/read events only to verified participants. The focused `socket.gateway.spec.ts` guest and participant tests passed (8 tests). Mobile public chat now uses only `wss://{api host}/`; no patient token, role, or ID is sent. Signed-in mobile users therefore post as Guest and do not receive private socket events through this public chat. Direct patient-doctor messaging remains an authenticated GraphQL flow.
+
+The existing web and backend authenticated socket contract still uses a token query. Authenticated mobile WebSocket identity would require a reviewed backend handshake contract that avoids credentials in URLs and preserves participant authorization. This change does not claim to fix web token handling or deployed proxy logging.
+
 ## Native card handoff audit — 2026-12-05
 
 Read-only source review of the separate backend checkout at `master` commit `8d53363` and this monorepo's web/mobile checkout code:

@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-13: Separated mobile public Guest chat from patient credentials in the WebSocket handshake; documented the remaining authenticated web/backend socket contract.
+
 - 2026-12-13: Preserved retryable native session state when credential storage cannot be read, with synthetic stale-login coverage.
 
 - 2026-12-12: Prevented overlapping private chat polls from applying out of order and recorded the remaining device and backend checks.

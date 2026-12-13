@@ -1,5 +1,7 @@
 # Decisions
 
+- 2026-12-13: Use the existing backend Guest WebSocket contract for mobile public live chat, including for signed-in patients. This removes patient credentials from mobile WebSocket URLs while retaining public message sending and history. Show the Guest identity in the mobile notice; keep direct doctor messaging authenticated and pursue a separate backend handshake design before restoring authenticated public-chat identity.
+
 - 2026-12-09: Update exact root overrides to `cross-spawn` 7.1.1 and `minimatch` 11.0.10 after new advisories affected the previous pins. Build a local Android test APK from a clean Git archive without `.env.local` when Expo login is unavailable; keep its debug signature and binary outside Git, and treat EAS signing and archive inspection as separate release gates.
 
 - 2026-12-07: Give the first installable Android test build its own `uz.mnhospital.preview` package ID and EAS `preview` APK profile. Leave public API/asset URLs empty so the first standalone shell cannot accidentally exercise the live patient backend. Keep production identity, signing and API configuration separate; do not add local env files or credentials to Git.
