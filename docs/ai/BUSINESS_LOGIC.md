@@ -1,5 +1,7 @@
 # Business logic
 
+A native login that replaces a stored patient session starts only after the previous credential has been removed from SecureStore. If removal fails, the new login request is not sent; the previous account remains the current in-memory owner when one exists, and the user receives a retryable failure. A successful deletion permits the new server login, whose returned patient identity remains authoritative.
+
 Manual native sign-out is complete only after the stored credential is removed. If SecureStore deletion fails, the account remains signed in, private content is hidden while the attempt is pending, and the My page shows a retry message. A successful local deletion hides the account; server revocation is attempted afterward and may fail offline. The backend still enforces token validity.
 
 Mobile public live chat is a Guest conversation even when a patient is signed in. The backend owns the Guest display identity and public message persistence. The app warns that messages are public and appear as Guest; it does not reuse a patient credential for this channel. Direct medical conversations remain separate authenticated, owner-scoped requests.

@@ -109,6 +109,47 @@ async function main() {
   assert.equal(await run.controller.accessTokenFor('second-patient'), 'a1');
   await assert.rejects(run.controller.accessTokenFor('first-patient'), { reason: 'rejected' });
 
+  // Account replacement cannot start login while the old credential cannot be deleted.
+  let clearAllowed = true;
+  let loginCalls = 0;
+  run = setup({
+    api: {
+      login: async (nick) => {
+        loginCalls += 1;
+        return { ...make(1, 10 * 60_000), patientId: nick };
+      },
+    },
+    storage: {
+      clear: async () => {
+        if (!clearAllowed) throw new Error('temporarily locked');
+        run.state.stored = null;
+      },
+    },
+  });
+  await run.controller.login('first', 'secret');
+  clearAllowed = false;
+  await assert.rejects(run.controller.login('second', 'secret'), { reason: 'unavailable' });
+  assert.equal(run.state.owner, 'first');
+  assert.equal(run.state.stored.patientId, 'first');
+  assert.equal(await run.controller.accessTokenFor('first'), 'a1');
+  assert.equal(loginCalls, 1);
+  clearAllowed = true;
+  await run.controller.login('second', 'secret');
+  assert.equal(run.state.owner, 'second');
+  assert.equal(run.state.stored.patientId, 'second');
+  assert.equal(loginCalls, 2);
+
+  // A signed-out retry must also avoid login if an unread old credential cannot be cleared.
+  let attemptedLogin = false;
+  run = setup({
+    api: { login: async () => { attemptedLogin = true; return make(2); } },
+    storage: { clear: async () => { throw new Error('temporarily locked'); } },
+  }, make(1));
+  await assert.rejects(run.controller.login('new', 'secret'), { reason: 'unavailable' });
+  assert.equal(attemptedLogin, false);
+  assert.equal(run.state.owner, null);
+  assert.equal(run.state.stored.refreshToken, 'r1');
+
   // Rejected clears the session; a temporary failure keeps it
   run = setup({ api: { refresh: fail('rejected') } }, make(1));
   await assert.rejects(run.controller.restore());
@@ -143,7 +184,7 @@ async function main() {
   assert.equal(run.state.owner, null);
 
   // Failed local deletion cannot report a successful sign-out or lose the retry path.
-  let allowClear = false;
+  let allowClear = true;
   let revocations = 0;
   run = setup({
     api: {
@@ -158,6 +199,7 @@ async function main() {
     },
   });
   await run.controller.login('nick', 'secret');
+  allowClear = false;
   await assert.rejects(run.controller.logout(), { reason: 'unavailable' });
   assert.equal(run.state.owner, 'p');
   assert.equal(run.state.stored.refreshToken, 'r3');

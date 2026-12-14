@@ -1,5 +1,7 @@
 # Design patterns
 
+Native login and manual sign-out share one credential-deletion transition. It invalidates the old request generation before the serialized SecureStore clear, restores the prior in-memory session if deletion fails, and publishes a signed-out state only after deletion succeeds. Login sends credentials to the server only after this transition; stale refresh completion cannot write after the clear.
+
 Manual sign-out detaches the active session generation before deleting the stored credential, so an older refresh cannot write a replacement during deletion. The account view shows a pending state, then publishes signed-out UI only after the delete succeeds. A delete failure restores the current in-memory session and leaves the keyed private view mounted for retry; the backend remains the authorization authority.
 
 The public live-chat view-model opens one guest WebSocket while focused and owns retry and acknowledgement state. Its URL model derives only the secure host, stripping source path, query, and fragment. The view remounts by account so an unsent public draft and socket state do not carry into another patient's screen. Private doctor messaging continues through its separate session-bound adapter.

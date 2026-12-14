@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-14 account replacement storage failure
+
+- Synthetic tests first sign in patient one, force SecureStore clear failure, and verify a proposed patient-two login is never called. Patient one remains the current owner with the same stored credential and access token. After clear is restored, patient two login succeeds and becomes the stored owner. A second case starts signed out with an unread stored credential, forces clear failure, and verifies that no new login request is sent. `npm run test:mobile:session` passed (`MOBILE_SESSION_VERIFIED`).
+- Node 22 `npm run mobile:typecheck` passed. Separate Android and iOS `expo export` runs passed into temporary directories. No APK was built or installed, no real SecureStore fault or backend account was used, and no device account switch was observed. `git diff --check` is the final whitespace gate.
+
 ## 2026-12-14 manual sign-out storage failure
 
 - The synthetic session harness forces a SecureStore clear failure during manual logout. It verifies a retryable `unavailable` error, retained owner and credential, continued access for that owner, and no premature server revocation call. A second attempt with deletion restored verifies that the owner and stored credential clear and one revocation is attempted. `npm run test:mobile:session` passed (`MOBILE_SESSION_VERIFIED`).

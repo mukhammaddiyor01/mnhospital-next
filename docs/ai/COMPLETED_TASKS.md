@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-14: Reused the manual sign-out credential-deletion boundary for native login and account replacement. A failed deletion now stops the new login request and retains the previous owner for retry; synthetic active-account and failed-restore cases, mobile typecheck, and Android/iOS Metro exports passed. Device validation remains open.
+
 - 2026-12-14: Prevented manual mobile sign-out from appearing successful when SecureStore credential deletion fails. My page hides details during the attempt and shows a retryable failure while keeping the account signed in. Session regressions, localization, accessibility, typecheck, and Android/iOS Metro exports passed; device and backend gates remain open.
 
 - 2026-12-13: Kept mobile public live chat usable as Guest while removing patient tokens from its WebSocket URL and clearing public drafts on account change. Updated EN/KR/UZ notice; backend Guest tests, mobile regressions, localization, typecheck, and Android/iOS Metro exports passed. Live-device and authenticated web-socket review remain open.

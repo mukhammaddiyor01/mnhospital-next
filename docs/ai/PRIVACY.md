@@ -1,5 +1,7 @@
 # Mobile privacy boundaries
 
+Account replacement now stops before calling the login endpoint if SecureStore cannot remove the previous credential. A failed switch keeps the prior in-memory account and stored refresh credential aligned instead of showing a new or signed-out account while an old credential remains on disk. Terminal rejection cleanup and real device storage failure remain open checks.
+
 Manual sign-out no longer presents a completed logout when SecureStore deletion fails. While deletion is pending, My page hides its private details; after failure it retains the signed-in account and shows a retry message. This avoids a false signed-out state with a still-stored refresh credential. Other credential-cleanup paths and actual device-storage failures remain separate release checks.
 
 Mobile public chat no longer attaches a patient access token to the WebSocket URL. All posts are still public and stored under the server's Guest identity; the on-screen EN/KR/UZ notice makes this visible. Account-scoped remounting discards an unsent public chat draft on account change. This does not change the separate authenticated doctor messaging flow or remove the existing web/backend token-query design.

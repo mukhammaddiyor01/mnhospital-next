@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-14 account replacement handoff
+
+Native login and manual sign-out now share a credential-deletion transition. Synthetic storage-failure regressions, mobile typecheck, and Android/iOS Metro exports passed. No phone, private environment, application database, or backend account was used; the installed APK predates these changes.
+
+Next: prepare an isolated HTTPS backend with two disposable patients and a reviewed APK for device tests of normal login/switch/logout/restart, delayed reads and mutations, and a controlled storage-failure fixture. Check that the current signed-in production account is untouched. Terminal-rejection credential cleanup, backend revocation, Guest chat, signup cookie isolation, iOS device, card handoff, and release gates remain open.
+
 ## 2026-12-14 manual sign-out handoff
 
 Manual mobile sign-out now reports a storage deletion failure instead of showing a false signed-out state. Synthetic session regression, localization, accessibility, typecheck, and Android/iOS Metro exports passed. The current installed APK predates this and the other recent fixes; no phone or backend was used today.

@@ -35,6 +35,22 @@ export function createSessionController(api: SessionApi, storage: SessionStorage
     await useStorage(() => storage.clear()).catch(() => {});
   };
 
+  // User-requested account changes must not complete while an old credential remains stored.
+  const clearStoredSession = async () => {
+    const current = session;
+    const owner = ++generation;
+    session = null;
+    rotating = null;
+    try {
+      await useStorage(() => storage.clear());
+    } catch {
+      if (owner === generation) session = current;
+      throw new SessionError('unavailable');
+    }
+    if (owner === generation) onChange(null);
+    return current;
+  };
+
   // Persist before use: a rotated credential that was not saved can never be retried.
   const keep = async (next: Session, owner: number) => {
     if (owner !== generation) throw new SessionError('rejected');
@@ -92,7 +108,7 @@ export function createSessionController(api: SessionApi, storage: SessionStorage
       onChange(next.patientId);
     },
     async login(nick: string, password: string) {
-      await drop();
+      await clearStoredSession();
       const owner = generation;
       const next = await keep(await api.login(nick, password), owner);
       onChange(next.patientId);
@@ -108,20 +124,9 @@ export function createSessionController(api: SessionApi, storage: SessionStorage
     async expireIfPatient(patientId: string) {
       if (session?.patientId === patientId) await drop();
     },
-    // Do not claim sign-out until the stored credential is removed.
+    // Local sign-out is complete only after storage deletion; server revocation is best effort.
     async logout() {
-      const current = session;
-      const owner = ++generation;
-      session = null;
-      rotating = null;
-      try {
-        await useStorage(() => storage.clear());
-      } catch {
-        if (owner === generation) session = current;
-        throw new SessionError('unavailable');
-      }
-      if (owner === generation) onChange(null);
-      // Local sign-out is complete; server revocation is best effort when offline.
+      const current = await clearStoredSession();
       if (current) await api.logout(current).catch(() => {});
     },
     expire: drop,
