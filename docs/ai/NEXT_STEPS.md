@@ -1,5 +1,11 @@
 # Next steps
 
+## Paused handoff — 2026-12-14 (resume 2026-12-15, Asia/Seoul)
+
+Stopped at the user's request after `695792d` (`fix: guard native account replacement`) was pushed to `origin/mobile`. The checkout was clean and the local and remote branch SHAs matched before this handoff update. No phone, APK build/install, live backend, or patient data was used in today's account-replacement work; the installed APK still predates it.
+
+Tomorrow, check branch, remote, status, root/mobile `AGENTS.md`, skills, and this handoff first. The next validation gate is an isolated HTTPS backend, two disposable patients, and a reviewed APK: verify login, account switch, logout/restart, delayed private reads/mutations, Guest chat, and a controlled storage-failure retry without touching the current signed-in production account. If that environment is unavailable, review the remaining terminal-rejection credential cleanup and backend revocation contract in code, recording synthetic checks separately from device results. Signup cookie isolation, iOS device, card handoff, and release gates remain open.
+
 ## 2026-12-14 account replacement handoff
 
 Native login and manual sign-out now share a credential-deletion transition. Synthetic storage-failure regressions, mobile typecheck, and Android/iOS Metro exports passed. No phone, private environment, application database, or backend account was used; the installed APK predates these changes.
