@@ -1,5 +1,7 @@
 # Decisions
 
+- 2026-12-14: Treat manual mobile sign-out as unsuccessful when SecureStore cannot remove the credential. Keep the current account available for retry and show an explicit generic failure instead of presenting a signed-out screen while a refresh secret remains on disk. After successful local removal, hide private state and attempt server revocation on a best-effort basis.
+
 - 2026-12-13: Use the existing backend Guest WebSocket contract for mobile public live chat, including for signed-in patients. This removes patient credentials from mobile WebSocket URLs while retaining public message sending and history. Show the Guest identity in the mobile notice; keep direct doctor messaging authenticated and pursue a separate backend handshake design before restoring authenticated public-chat identity.
 
 - 2026-12-09: Update exact root overrides to `cross-spawn` 7.1.1 and `minimatch` 11.0.10 after new advisories affected the previous pins. Build a local Android test APK from a clean Git archive without `.env.local` when Expo login is unavailable; keep its debug signature and binary outside Git, and treat EAS signing and archive inspection as separate release gates.

@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-14 manual sign-out handoff
+
+Manual mobile sign-out now reports a storage deletion failure instead of showing a false signed-out state. Synthetic session regression, localization, accessibility, typecheck, and Android/iOS Metro exports passed. The current installed APK predates this and the other recent fixes; no phone or backend was used today.
+
+Next: prepare an isolated HTTPS backend and two disposable patient accounts, then build a reviewed test APK for normal logout/restart, account switch, refresh, delayed private reads and a mutation. Use a controlled development fixture to exercise SecureStore deletion failure and retry; do not force a storage fault on the user's signed-in production app. Review the remaining automatic credential-cleanup paths and backend revocation behavior separately. Guest chat, signup cookie isolation, iOS device, native backend persistence/ingress, card handoff, and release gates remain open.
+
 ## 2026-12-13 mobile Guest chat handoff
 
 Mobile public live chat now posts as Guest without a patient token in the URL. Backend Guest tests, mobile regressions, localization, typecheck, and Android/iOS Metro exports passed. No updated APK was built or installed. The previously installed Android APK still uses the old mobile chat path.

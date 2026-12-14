@@ -142,6 +142,33 @@ async function main() {
   assert.equal(run.state.stored, null);
   assert.equal(run.state.owner, null);
 
+  // Failed local deletion cannot report a successful sign-out or lose the retry path.
+  let allowClear = false;
+  let revocations = 0;
+  run = setup({
+    api: {
+      login: async () => make(3, 10 * 60_000),
+      logout: async () => { revocations += 1; },
+    },
+    storage: {
+      clear: async () => {
+        if (!allowClear) throw new Error('temporarily locked');
+        run.state.stored = null;
+      },
+    },
+  });
+  await run.controller.login('nick', 'secret');
+  await assert.rejects(run.controller.logout(), { reason: 'unavailable' });
+  assert.equal(run.state.owner, 'p');
+  assert.equal(run.state.stored.refreshToken, 'r3');
+  assert.equal(await run.controller.accessTokenFor('p'), 'a3');
+  assert.equal(revocations, 0);
+  allowClear = true;
+  await run.controller.logout();
+  assert.equal(run.state.owner, null);
+  assert.equal(run.state.stored, null);
+  assert.equal(revocations, 1);
+
   // A pending refresh belongs to its original patient, even after account switch.
   const pendingRefreshes = [];
   run = setup({ api: {

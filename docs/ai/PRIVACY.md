@@ -1,5 +1,7 @@
 # Mobile privacy boundaries
 
+Manual sign-out no longer presents a completed logout when SecureStore deletion fails. While deletion is pending, My page hides its private details; after failure it retains the signed-in account and shows a retry message. This avoids a false signed-out state with a still-stored refresh credential. Other credential-cleanup paths and actual device-storage failures remain separate release checks.
+
 Mobile public chat no longer attaches a patient access token to the WebSocket URL. All posts are still public and stored under the server's Guest identity; the on-screen EN/KR/UZ notice makes this visible. Account-scoped remounting discards an unsent public chat draft on account change. This does not change the separate authenticated doctor messaging flow or remove the existing web/backend token-query design.
 
 Patient-bound mobile reads and actions now capture their initiating account before obtaining a token; a late rejection cannot sign out another account. Private reader state clears when its focus or owner changes, and public comment drafts remount with the account so one patient's unsent text is not presented to another. These client controls reduce cross-account display/action races but do not replace backend authorization or an installed two-account test.

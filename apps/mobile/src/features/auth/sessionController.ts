@@ -108,10 +108,20 @@ export function createSessionController(api: SessionApi, storage: SessionStorage
     async expireIfPatient(patientId: string) {
       if (session?.patientId === patientId) await drop();
     },
-    // Local sign-out is immediate; server revocation is attempted and not claimed if it fails.
+    // Do not claim sign-out until the stored credential is removed.
     async logout() {
       const current = session;
-      await drop();
+      const owner = ++generation;
+      session = null;
+      rotating = null;
+      try {
+        await useStorage(() => storage.clear());
+      } catch {
+        if (owner === generation) session = current;
+        throw new SessionError('unavailable');
+      }
+      if (owner === generation) onChange(null);
+      // Local sign-out is complete; server revocation is best effort when offline.
       if (current) await api.logout(current).catch(() => {});
     },
     expire: drop,

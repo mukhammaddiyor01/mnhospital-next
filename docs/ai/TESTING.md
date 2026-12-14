@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-14 manual sign-out storage failure
+
+- The synthetic session harness forces a SecureStore clear failure during manual logout. It verifies a retryable `unavailable` error, retained owner and credential, continued access for that owner, and no premature server revocation call. A second attempt with deletion restored verifies that the owner and stored credential clear and one revocation is attempted. `npm run test:mobile:session` passed (`MOBILE_SESSION_VERIFIED`).
+- Node 22 `npm run mobile:typecheck`, `npm run test:mobile:localization` (347 keys), and `npm run test:mobile:a11y` passed. Separate Android and iOS `expo export` runs passed into temporary directories. `git diff --check` is the final source/Markdown whitespace gate.
+- These are synthetic controller, TypeScript, localization, accessibility, and Metro checks. No Android APK was rebuilt or installed; no physical device, real SecureStore failure, app restart, backend revocation, or patient data was used.
+
 ## 2026-12-13 mobile Guest live chat
 
 - Read backend `master` socket gateway and focused tests without editing its checkout. `npm test -- --runInBand --no-cache apps/mnhospital-api/src/socket/socket.gateway.spec.ts` passed: 1 suite, 8 tests, including Guest send/history and no private participant event delivery. The backend checkout had two pre-existing deleted AI-chat spec files; they were not touched.

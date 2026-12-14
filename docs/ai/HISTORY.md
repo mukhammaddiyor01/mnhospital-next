@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-14: Made manual native sign-out depend on successful local credential deletion and added a visible retry path for storage failure.
+
 - 2026-12-13: Separated mobile public Guest chat from patient credentials in the WebSocket handshake; documented the remaining authenticated web/backend socket contract.
 
 - 2026-12-13: Preserved retryable native session state when credential storage cannot be read, with synthetic stale-login coverage.

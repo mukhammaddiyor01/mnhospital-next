@@ -1,5 +1,7 @@
 # Design patterns
 
+Manual sign-out detaches the active session generation before deleting the stored credential, so an older refresh cannot write a replacement during deletion. The account view shows a pending state, then publishes signed-out UI only after the delete succeeds. A delete failure restores the current in-memory session and leaves the keyed private view mounted for retry; the backend remains the authorization authority.
+
 The public live-chat view-model opens one guest WebSocket while focused and owns retry and acknowledgement state. Its URL model derives only the secure host, stripping source path, query, and fragment. The view remounts by account so an unsent public draft and socket state do not carry into another patient's screen. Private doctor messaging continues through its separate session-bound adapter.
 
 Native session restore distinguishes an absent credential from a storage read failure. Only a successful read returning `null` means no stored session; a failed read becomes a retryable unavailable state without publishing an account or clearing SecureStore. A restore from an older session generation remains inert after a newer login.

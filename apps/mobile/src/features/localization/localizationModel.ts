@@ -44,6 +44,7 @@ const messages = {
   'auth.password': ['Password', '비밀번호', 'Parol'],
   'auth.signIn': ['Sign in', '로그인', 'Kirish'],
   'auth.signOut': ['Sign out', '로그아웃', 'Chiqish'],
+  'auth.signOutFailed': ['Sign out could not finish. You are still signed in. Please try again.', '로그아웃을 완료하지 못했습니다. 아직 로그인 상태입니다. 다시 시도해 주세요.', 'Hisobdan chiqish tugamadi. Siz hali tizimga kirgansiz. Qayta urinib ko‘ring.'],
   'auth.join': ['Create an account', '계정 만들기', 'Ro‘yxatdan o‘tish'],
   'auth.fullName': ['Full name', '성함', 'To‘liq ism'],
   'auth.joinNativeHelp': ['Create your patient account here, then sign in securely in the app.', '앱에서 환자 계정을 만든 뒤 안전하게 로그인하세요.', 'Bemor akkauntini shu yerda yarating, so‘ng ilovada xavfsiz kiring.'],

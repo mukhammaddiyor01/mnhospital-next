@@ -67,6 +67,22 @@ function AccountView() {
   const { controller } = useSession();
   const { account, orders, failed, reload, cancel, cancellingId, cancelFailed } = useAccountViewModel();
   const phoneEditor = usePhoneEditor(reload);
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutFailed, setSignOutFailed] = useState(false);
+  const signOutLock = useRef(false);
+  const signOut = async () => {
+    if (signOutLock.current) return;
+    signOutLock.current = true;
+    setSigningOut(true);
+    setSignOutFailed(false);
+    try {
+      await controller.logout();
+    } catch {
+      signOutLock.current = false;
+      setSigningOut(false);
+      setSignOutFailed(true);
+    }
+  };
   // The server decides whether the appointment can still be cancelled.
   const confirmCancel = (appointmentId: string) => Alert.alert(t('appointment.cancel'), t('appointment.cancelHelp'), [
     { text: t('common.close'), style: 'cancel' },
@@ -76,6 +92,8 @@ function AccountView() {
       onPress: () => { void cancel(appointmentId); },
     },
   ]);
+
+  if (signingOut) return <ActivityIndicator accessibilityLabel={t('common.loading')} color={theme.primary} />;
 
   return (
     <>
@@ -128,7 +146,8 @@ function AccountView() {
       <Button label={t('records.payments')} onPress={() => router.push('/payments')} />
       <Button label={t('records.reports')} onPress={() => router.push('/reports')} />
       <Button label={t('records.messages')} onPress={() => router.push('/messages')} />
-      <Button secondary label={t('auth.signOut')} onPress={() => controller.logout()} />
+      {signOutFailed && <Text accessibilityRole="alert" style={[styles.body, { color: theme.text }]}>{t('auth.signOutFailed')}</Text>}
+      <Button secondary label={t('auth.signOut')} onPress={() => { void signOut(); }} />
     </>
   );
 }

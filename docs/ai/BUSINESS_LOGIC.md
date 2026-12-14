@@ -1,5 +1,7 @@
 # Business logic
 
+Manual native sign-out is complete only after the stored credential is removed. If SecureStore deletion fails, the account remains signed in, private content is hidden while the attempt is pending, and the My page shows a retry message. A successful local deletion hides the account; server revocation is attempted afterward and may fail offline. The backend still enforces token validity.
+
 Mobile public live chat is a Guest conversation even when a patient is signed in. The backend owns the Guest display identity and public message persistence. The app warns that messages are public and appear as Guest; it does not reuse a patient credential for this channel. Direct medical conversations remain separate authenticated, owner-scoped requests.
 
 Native patient registration (2026-12-03): a guest enters full name, phone, username and password. The client normalizes the phone and validates lengths for immediate feedback; the server alone decides uniqueness and creates a PATIENT account. The mobile request supplies no role, patient ID or session credential. A confirmed signup shows a separate native sign-in action; registration never treats a browser cookie or the signup response as a native refresh session. If a response is lost, the account may already exist, so the app asks the user to try sign-in before resubmitting. The app does not automatically retry the mutation or retain the password after completion or failure.
