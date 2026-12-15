@@ -1,5 +1,11 @@
 # Next steps
 
+## Paused handoff — 2026-12-15 (resume 2026-12-16, Asia/Seoul)
+
+Stopped at the user's request after `28f34ad` (`fix: submit mobile catalog search by tap`) was pushed to `origin/mobile`. Before this handoff edit, the `mobile` worktree was clean and tracking `origin/mobile`. Android Expo Go public-flow observations and the search fix are recorded in `TESTING.md`; the standalone APK was not rebuilt or installed. Metro was stopped, USB port forwarding removed, and the phone returned to Android Home. Do not assume ADB, Metro, or an app session remains available tomorrow.
+
+Resume by checking Git branch/remote/status, root/mobile agent rules, skills, and this handoff. Next, complete the remaining public device checks that need no patient account: pagination, pull-to-refresh, unavailable/retry, dynamic text and screen-reader behavior. For private session and account-switch validation, first prepare an isolated HTTPS backend, two disposable patients, and a reviewed APK; preserve the signed-in installed app and production data. Terminal-rejection cleanup, signup cookie isolation, iOS device, card handoff, and release gates remain open.
+
 ## 2026-12-15 Android public-flow handoff
 
 Current mobile source ran in Expo Go on the USB-connected Android device with the public HTTPS API. Home totals, Services cards, Procedure selection, unmatched search empty state, and Guest chat connection/notice were observed. The catalog search icon now submits the draft query; its device retest, typecheck, accessibility check, and Android/iOS Metro exports passed. No public message was posted. The installed standalone APK was not rebuilt or changed.
