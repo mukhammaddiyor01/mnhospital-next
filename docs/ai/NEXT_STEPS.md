@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-15 Android public-flow handoff
+
+Current mobile source ran in Expo Go on the USB-connected Android device with the public HTTPS API. Home totals, Services cards, Procedure selection, unmatched search empty state, and Guest chat connection/notice were observed. The catalog search icon now submits the draft query; its device retest, typecheck, accessibility check, and Android/iOS Metro exports passed. No public message was posted. The installed standalone APK was not rebuilt or changed.
+
+Next: prepare the isolated HTTPS backend and two disposable patients before a reviewed APK and account-switch/logout/restart/private-read test. Do not use the current signed-in account or production database for those checks. The broader public gate still needs pagination, pull-to-refresh, error/retry, screen reader, dynamic type, and standalone APK checks. Terminal-rejection credential cleanup, signup cookie isolation, iOS device, card handoff, and release gates remain open.
+
 ## Paused handoff — 2026-12-14 (resume 2026-12-15, Asia/Seoul)
 
 Stopped at the user's request after `695792d` (`fix: guard native account replacement`) was pushed to `origin/mobile`. The checkout was clean and the local and remote branch SHAs matched before this handoff update. No phone, APK build/install, live backend, or patient data was used in today's account-replacement work; the installed APK still predates it.

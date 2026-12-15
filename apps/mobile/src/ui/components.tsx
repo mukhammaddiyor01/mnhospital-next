@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, usePathname } from 'expo-router';
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import {
-  ActivityIndicator, FlatList, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  ActivityIndicator, FlatList, Image, Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { radius, spacing, type } from '@mnhospital/design-tokens';
 import type { CatalogError } from '../features/catalog/catalogModel';
@@ -76,14 +76,21 @@ export function SearchBar({ value, placeholder, onSubmit }: {
   const { t } = useMobileLocalization();
   const [draft, setDraft] = useState(value);
   useEffect(() => setDraft(value), [value]);
+  const submit = () => {
+    onSubmit(draft.trim());
+    Keyboard.dismiss();
+  };
   return (
     <View style={[styles.search, { backgroundColor: theme.card, borderColor: theme.line }]}>
-      <Ionicons color={theme.muted} name="search" size={20} />
+      <Pressable accessibilityLabel={placeholder} accessibilityRole="button" onPress={submit}
+        style={[styles.searchAction, styles.center]}>
+        <Ionicons color={theme.muted} name="search" size={20} />
+      </Pressable>
       <TextInput
         accessibilityLabel={placeholder}
         maxLength={50}
         onChangeText={setDraft}
-        onSubmitEditing={() => onSubmit(draft.trim())}
+        onSubmitEditing={submit}
         placeholder={placeholder}
         placeholderTextColor={theme.muted}
         returnKeyType="search"
@@ -292,6 +299,7 @@ const styles = StyleSheet.create({
   search: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48,
     borderRadius: radius.control, borderWidth: 1, paddingLeft: spacing.md },
   searchInput: { flex: 1, minHeight: 44, fontSize: type.body },
+  searchAction: { width: 44, minHeight: 44 },
   clear: { width: 44, minHeight: 44 },
   chips: { gap: spacing.sm },
   chip: { minHeight: 44, minWidth: 64, paddingHorizontal: spacing.md, borderRadius: radius.control },

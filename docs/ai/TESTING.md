@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-15 Android public catalog and search action
+
+- USB ADB detected Android 13 Samsung SM-A516N. Current `mobile` source ran in Expo Go through `adb reverse tcp:8081`, Node 22 Metro, and the public HTTPS catalog endpoint. Home showed 14 services and 16 doctors; Services loaded public cards, the Procedure chip selected, and an unmatched submitted search reached the empty state. Public live chat connected, displayed the Guest notice and history, and showed one online participant. No message or patient action was sent.
+- On the device, typing a query then dismissing the keyboard left the old cards visible because Search/Enter had not submitted it. After making the magnifier an accessible submit button, clearing the query restored cards; entering an unmatched query and tapping the magnifier changed the list to the empty state. Node 22 `npm run mobile:typecheck` and `npm run test:mobile:a11y` passed. Separate Android and iOS `expo export` runs passed into temporary directories.
+- This is Expo Go public-flow evidence. No APK was built or installed, no isolated backend or disposable patient was available, and no login, account switch, SecureStore failure, private mutation, or iOS device behavior was tested. The installed APK still predates the recent source changes.
+
 ## 2026-12-14 account replacement storage failure
 
 - Synthetic tests first sign in patient one, force SecureStore clear failure, and verify a proposed patient-two login is never called. Patient one remains the current owner with the same stored credential and access token. After clear is restored, patient two login succeeds and becomes the stored owner. A second case starts signed out with an unread stored credential, forces clear failure, and verifies that no new login request is sent. `npm run test:mobile:session` passed (`MOBILE_SESSION_VERIFIED`).
