@@ -1,5 +1,7 @@
 # Mobile privacy boundaries
 
+After a terminal native session rejection, a failed credential deletion leaves private state hidden and a retryable cleanup state in memory. A retry removes the stored credential without displaying or refreshing the rejected account again. This is a client boundary; real SecureStore failure and server revocation still need isolated device/backend checks.
+
 Account replacement now stops before calling the login endpoint if SecureStore cannot remove the previous credential. A failed switch keeps the prior in-memory account and stored refresh credential aligned instead of showing a new or signed-out account while an old credential remains on disk. Terminal rejection cleanup and real device storage failure remain open checks.
 
 Manual sign-out no longer presents a completed logout when SecureStore deletion fails. While deletion is pending, My page hides its private details; after failure it retains the signed-in account and shows a retry message. This avoids a false signed-out state with a still-stored refresh credential. Other credential-cleanup paths and actual device-storage failures remain separate release checks.

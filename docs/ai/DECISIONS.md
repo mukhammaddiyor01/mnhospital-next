@@ -1,5 +1,7 @@
 # Decisions
 
+- 2026-12-16: Keep terminally rejected native sessions hidden while making failed SecureStore deletion retryable. On a same-runtime retry, clear the rejected credential directly instead of sending another refresh request. Do not restore private data or permit a new login until deletion succeeds.
+
 - 2026-12-14: Reuse the manual sign-out storage boundary before native login or account replacement. A failed deletion must stop the new login request and preserve the current account instead of silently leaving an old refresh credential on disk. Terminally rejected sessions still hide private state immediately and require a separate storage-failure device review.
 
 - 2026-12-14: Treat manual mobile sign-out as unsuccessful when SecureStore cannot remove the credential. Keep the current account available for retry and show an explicit generic failure instead of presenting a signed-out screen while a refresh secret remains on disk. After successful local removal, hide private state and attempt server revocation on a best-effort basis.

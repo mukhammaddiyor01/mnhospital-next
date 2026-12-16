@@ -19,6 +19,8 @@ export function createSessionController(api: SessionApi, storage: SessionStorage
   let generation = 0;
   let rotating: { owner: number; promise: Promise<Session> } | null = null;
   let storageTail: Promise<void> = Promise.resolve();
+  // A rejected credential must be deleted before another restore can use storage.
+  let cleanupPending = false;
 
   // A late write from an old session must finish before the new session is cleared or saved.
   const useStorage = <T,>(operation: () => Promise<T>): Promise<T> => {
@@ -28,11 +30,19 @@ export function createSessionController(api: SessionApi, storage: SessionStorage
   };
 
   const drop = async () => {
-    generation += 1;
+    const owner = ++generation;
     session = null;
     rotating = null;
     onChange(null);
-    await useStorage(() => storage.clear()).catch(() => {});
+    try {
+      await useStorage(() => storage.clear());
+      if (owner === generation) cleanupPending = false;
+      return true;
+    } catch {
+      if (owner === generation) cleanupPending = true;
+      // A newer account transition owns its own serialized deletion attempt.
+      return owner !== generation;
+    }
   };
 
   // User-requested account changes must not complete while an old credential remains stored.
@@ -47,7 +57,10 @@ export function createSessionController(api: SessionApi, storage: SessionStorage
       if (owner === generation) session = current;
       throw new SessionError('unavailable');
     }
-    if (owner === generation) onChange(null);
+    if (owner === generation) {
+      cleanupPending = false;
+      onChange(null);
+    }
     return current;
   };
 
@@ -57,7 +70,7 @@ export function createSessionController(api: SessionApi, storage: SessionStorage
     try {
       await useStorage(() => storage.write(next));
     } catch {
-      if (owner === generation) await drop();
+      if (owner === generation && !(await drop())) throw new SessionError('unavailable');
       throw new SessionError('rejected');
     }
     if (owner !== generation) throw new SessionError('rejected');
@@ -73,7 +86,9 @@ export function createSessionController(api: SessionApi, storage: SessionStorage
     const promise = api.refresh(current)
       .then((next) => keep(next, owner))
       .catch(async (cause: unknown) => {
-        if (owner === generation && cause instanceof SessionError && cause.reason === 'rejected') await drop();
+        if (owner === generation && cause instanceof SessionError && cause.reason === 'rejected' && !(await drop())) {
+          throw new SessionError('unavailable');
+        }
         throw cause;
       })
       .finally(() => { if (rotating?.promise === promise) rotating = null; });
@@ -94,6 +109,19 @@ export function createSessionController(api: SessionApi, storage: SessionStorage
     // Private data is shown only after the server accepts the stored credentials.
     async restore() {
       const owner = generation;
+      if (cleanupPending) {
+        try {
+          await useStorage(() => storage.clear());
+        } catch {
+          if (owner === generation) throw new SessionError('unavailable');
+          return;
+        }
+        if (owner === generation) {
+          cleanupPending = false;
+          onChange(null);
+        }
+        return;
+      }
       let stored: Session | null;
       try {
         stored = await useStorage(() => storage.read());

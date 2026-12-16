@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-16: Made terminal native session cleanup retryable after SecureStore deletion fails. The rejected account remains hidden, and a same-runtime retry clears the old credential without another refresh. Synthetic session regressions and mobile typecheck passed; device validation remains open.
+
 - 2026-12-15: Verified current mobile public Home, Services, Procedure filtering, unmatched search, and Guest chat connection in Android Expo Go over USB. Made the catalog magnifier submit the typed query with an accessible button; Android device retest, mobile typecheck, accessibility check, and Android/iOS Metro exports passed. Private account and APK gates remain open.
 
 - 2026-12-14: Reused the manual sign-out credential-deletion boundary for native login and account replacement. A failed deletion now stops the new login request and retains the previous owner for retry; synthetic active-account and failed-restore cases, mobile typecheck, and Android/iOS Metro exports passed. Device validation remains open.

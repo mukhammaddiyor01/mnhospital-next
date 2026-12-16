@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-16: Preserved the native restore retry path when a server-rejected credential cannot be deleted from SecureStore; avoided repeat refresh of that credential during cleanup.
+
 - 2026-12-15: Paused after the public Android Expo Go check and search-button fix; recorded tomorrow's remaining public checks and the isolated private-session gate. No additional app change or device result was claimed.
 
 - 2026-12-15: Observed the live public catalog and Guest chat in Android Expo Go, then added a tappable catalog search submit action and verified its empty result on the device.

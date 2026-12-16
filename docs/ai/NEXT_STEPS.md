@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-16 rejected-session cleanup handoff
+
+Terminal native rejection now hides private state and exposes the existing restore retry if SecureStore deletion fails. A retry clears the pending credential directly instead of refreshing it again. Synthetic session regressions and mobile typecheck passed; Metro export results are in `TESTING.md`. ADB showed no connected phone today, so no device result or new APK is claimed.
+
+Next: with an isolated HTTPS backend, two disposable patients, and a reviewed APK, verify rejection, storage deletion failure/retry, logout/restart, account switch, and delayed private reads without touching the signed-in installed app or production data. Public pagination, refresh, error/retry, screen reader and dynamic text checks still need an attached device. Backend revocation, signup cookie isolation, iOS device, card handoff, and release gates remain open.
+
 ## Paused handoff — 2026-12-15 (resume 2026-12-16, Asia/Seoul)
 
 Stopped at the user's request after `28f34ad` (`fix: submit mobile catalog search by tap`) was pushed to `origin/mobile`. Before this handoff edit, the `mobile` worktree was clean and tracking `origin/mobile`. Android Expo Go public-flow observations and the search fix are recorded in `TESTING.md`; the standalone APK was not rebuilt or installed. Metro was stopped, USB port forwarding removed, and the phone returned to Android Home. Do not assume ADB, Metro, or an app session remains available tomorrow.

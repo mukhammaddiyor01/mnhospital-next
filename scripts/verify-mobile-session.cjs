@@ -159,6 +159,30 @@ async function main() {
   assert.equal(run.state.stored.refreshToken, 'r1');
   assert.equal(run.state.owner, null);
 
+  // A rejected credential stays hidden when deletion fails; retry deletes it without refreshing again.
+  let cleanupAllowed = false;
+  let rejectedRefreshes = 0;
+  run = setup({
+    api: { refresh: async () => { rejectedRefreshes += 1; throw new model.SessionError('rejected'); } },
+    storage: {
+      clear: async () => {
+        if (!cleanupAllowed) throw new Error('temporarily locked');
+        run.state.stored = null;
+      },
+    },
+  }, make(1));
+  await assert.rejects(run.controller.restore(), { reason: 'unavailable' });
+  assert.equal(run.state.owner, null);
+  assert.equal(run.state.stored.refreshToken, 'r1');
+  await assert.rejects(run.controller.accessToken(), { reason: 'rejected' });
+  await assert.rejects(run.controller.restore(), { reason: 'unavailable' });
+  assert.equal(rejectedRefreshes, 1);
+  cleanupAllowed = true;
+  await run.controller.restore();
+  assert.equal(run.state.stored, null);
+  assert.equal(run.state.owner, null);
+  assert.equal(rejectedRefreshes, 1);
+
   // A transient SecureStore read failure is retryable and does not erase credentials.
   run = setup({ storage: { read: async () => { throw new Error('temporarily locked'); } } }, make(1));
   await assert.rejects(run.controller.restore(), { reason: 'unavailable' });

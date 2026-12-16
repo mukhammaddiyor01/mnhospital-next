@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-16 terminal native cleanup retry
+
+- Synthetic controller test: a rejected refresh with SecureStore deletion failure hides the owner, retains the stored credential, and returns `unavailable`. A repeated restore while deletion still fails sends no second refresh. Once deletion succeeds, restore clears storage without refreshing; `npm run test:mobile:session` passed (`MOBILE_SESSION_VERIFIED`). Node 22 `npm run mobile:typecheck` passed.
+- Separate Android and iOS `EXPO_NO_DOTENV=1 npx expo export` runs passed into temporary directories with public URL variables unset. These are Metro bundles, not native builds. ADB listed no connected device; no APK, real SecureStore fault, backend revocation, patient account, or device flow was tested.
+
 ## 2026-12-15 Android public catalog and search action
 
 - USB ADB detected Android 13 Samsung SM-A516N. Current `mobile` source ran in Expo Go through `adb reverse tcp:8081`, Node 22 Metro, and the public HTTPS catalog endpoint. Home showed 14 services and 16 doctors; Services loaded public cards, the Procedure chip selected, and an unmatched submitted search reached the empty state. Public live chat connected, displayed the Guest notice and history, and showed one online participant. No message or patient action was sent.

@@ -1,5 +1,7 @@
 # Design patterns
 
+The native session controller owns a short-lived pending-cleanup state after terminal rejection and SecureStore deletion failure. The provider presents the existing generic restore retry; views do not read or delete credentials. The serialized storage adapter remains the only persistence boundary.
+
 Native login and manual sign-out share one credential-deletion transition. It invalidates the old request generation before the serialized SecureStore clear, restores the prior in-memory session if deletion fails, and publishes a signed-out state only after deletion succeeds. Login sends credentials to the server only after this transition; stale refresh completion cannot write after the clear.
 
 Manual sign-out detaches the active session generation before deleting the stored credential, so an older refresh cannot write a replacement during deletion. The account view shows a pending state, then publishes signed-out UI only after the delete succeeds. A delete failure restores the current in-memory session and leaves the keyed private view mounted for retry; the backend remains the authorization authority.
