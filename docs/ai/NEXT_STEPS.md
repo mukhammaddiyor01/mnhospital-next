@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-16 phone-free public pagination handoff
+
+Public catalog pagination now counts fetched page positions rather than unique cards when deciding whether to show Load more. Synthetic overlapping/empty-page regression and mobile typecheck passed; Metro export results are in `TESTING.md`. No phone, patient account, private environment, or application data was used for this change.
+
+Next: on an attached Android device, verify real Services/Doctors/Articles pagination, duplicate-free cards, pull-to-refresh, and error/retry with a reachable HTTPS public API. Keep screen reader and dynamic text checks open. Private rejection/logout/account-switch tests still require an isolated HTTPS backend, two disposable patients, and a reviewed APK; preserve the signed-in installed app. iOS device, signup cookie, card handoff, and release gates remain open.
+
 ## 2026-12-16 rejected-session cleanup handoff
 
 Terminal native rejection now hides private state and exposes the existing restore retry if SecureStore deletion fails. A retry clears the pending credential directly instead of refreshing it again. Synthetic session regressions and mobile typecheck passed; Metro export results are in `TESTING.md`. ADB showed no connected phone today, so no device result or new APK is claimed.

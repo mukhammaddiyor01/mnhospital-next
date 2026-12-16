@@ -36,6 +36,12 @@ async function main() {
   // Pagination keeps the first occurrence
   const merged = model.mergeById([{ id: 'a', n: 1 }], [{ id: 'a', n: 2 }, { id: 'b', n: 3 }]);
   assert.deepEqual(merged, [{ id: 'a', n: 1 }, { id: 'b', n: 3 }]);
+  assert.equal(model.hasNextPage(1, 18, 10), true);
+  const firstPage = Array.from({ length: 10 }, (_, n) => ({ id: String(n) }));
+  const overlappingPage = [...firstPage.slice(5), ...Array.from({ length: 5 }, (_, n) => ({ id: String(n + 10) }))];
+  assert.equal(model.mergeById(firstPage, overlappingPage).length, 15);
+  assert.equal(model.hasNextPage(2, 18, overlappingPage.length), false);
+  assert.equal(model.hasNextPage(2, 50, 0), false);
 
   // Filters match each resolver's input shape
   assert.deepEqual(model.buildInquiry('services', 1, { text: ' a(b ', category: 'THERAPY', discountedOnly: true }).search,

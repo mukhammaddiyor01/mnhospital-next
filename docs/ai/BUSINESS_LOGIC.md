@@ -1,5 +1,7 @@
 # Business logic
 
+Public catalog cards remain unique by server ID. Pagination continues while the last fetched page had rows and its page position has not reached the server-reported total; duplicate IDs no longer leave an extra Load more action after the final page. A first-page refresh still replaces the list.
+
 Native terminal rejection removes the patient's usable session from memory at once. If device credential deletion fails, restoration stays unavailable until a retry clears storage; it does not refresh the rejected credential again. Patient ownership and server session validity remain backend decisions.
 
 A native login that replaces a stored patient session starts only after the previous credential has been removed from SecureStore. If removal fails, the new login request is not sent; the previous account remains the current in-memory owner when one exists, and the user receives a retryable failure. A successful deletion permits the new server login, whose returned patient identity remains authoritative.

@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-16 public catalog pagination boundary
+
+- The pure catalog regression verifies page one with total 18 can load more; page two reaches that total boundary even though 20 fetched rows with overlapping IDs render only 15 cards. An empty page with a larger reported total also stops. `npm run test:mobile:catalog` passed (`MOBILE_CATALOG_VERIFIED`). Node 22 `npm run mobile:typecheck` passed.
+- Separate Android and iOS `EXPO_NO_DOTENV=1 npx expo export` runs passed into temporary directories with public URL variables unset. These are Metro bundles, not native builds. No live public API, device pagination, private data, or APK was used for this increment.
+
 ## 2026-12-16 terminal native cleanup retry
 
 - Synthetic controller test: a rejected refresh with SecureStore deletion failure hides the owner, retains the stored credential, and returns `unavailable`. A repeated restore while deletion still fails sends no second refresh. Once deletion succeeds, restore clears storage without refreshing; `npm run test:mobile:session` passed (`MOBILE_SESSION_VERIFIED`). Node 22 `npm run mobile:typecheck` passed.

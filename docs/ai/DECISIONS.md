@@ -1,5 +1,7 @@
 # Decisions
 
+- 2026-12-16: End public catalog pagination by fetched page position and the server-reported total, not the number of unique rendered cards. Overlapping IDs remain deduplicated, and an empty page stops further requests. The backend remains the authority for publication and total count.
+
 - 2026-12-16: Keep terminally rejected native sessions hidden while making failed SecureStore deletion retryable. On a same-runtime retry, clear the rejected credential directly instead of sending another refresh request. Do not restore private data or permit a new login until deletion succeeds.
 
 - 2026-12-14: Reuse the manual sign-out storage boundary before native login or account replacement. A failed deletion must stop the new login request and preserve the current account instead of silently leaving an old refresh credential on disk. Terminally rejected sessions still hide private state immediately and require a separate storage-failure device review.

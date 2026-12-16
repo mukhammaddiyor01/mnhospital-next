@@ -7,7 +7,7 @@ import {
   type Catalog,
   type CatalogKind,
 } from './catalogApi';
-import { mergeById, type CatalogError, type CatalogFilter, type Service } from './catalogModel';
+import { hasNextPage, mergeById, type CatalogError, type CatalogFilter, type Service } from './catalogModel';
 
 const toError = (cause: unknown): CatalogError =>
   cause instanceof ApiConfigurationError ? 'configuration' : 'unavailable';
@@ -18,6 +18,7 @@ export function useCatalogList<K extends CatalogKind>(kind: K, filter?: CatalogF
   const [revision, setRevision] = useState(0);
   const [items, setItems] = useState<Catalog[K][]>([]);
   const [total, setTotal] = useState(0);
+  const [lastPageSize, setLastPageSize] = useState(0);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<CatalogError | null>(null);
@@ -33,6 +34,7 @@ export function useCatalogList<K extends CatalogKind>(kind: K, filter?: CatalogF
         if (controller.signal.aborted) return;
         setItems((current) => mergeById(page === 1 ? [] : current, result.items));
         setTotal(result.total);
+        setLastPageSize(result.items.length);
       })
       .catch((cause: unknown) => {
         if (!controller.signal.aborted) setError(toError(cause));
@@ -58,17 +60,19 @@ export function useCatalogList<K extends CatalogKind>(kind: K, filter?: CatalogF
     setRevision((value) => value + 1);
   };
 
+  const hasMore = hasNextPage(page, total, lastPageSize);
+
   return {
     items,
     total,
     loading,
     refreshing,
     error,
-    hasMore: items.length < total,
+    hasMore,
     retry: () => reload(false),
     refresh: () => reload(true),
     loadMore: () => {
-      if (loading || error || requestingNextPage.current || items.length >= total) return;
+      if (loading || error || requestingNextPage.current || !hasMore) return;
       requestingNextPage.current = true;
       setPage((value) => value + 1);
     },

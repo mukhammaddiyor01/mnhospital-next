@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-16: Corrected public mobile pagination so overlapping server pages cannot leave Load more visible past the reported total, and an empty page stops the sequence. Synthetic catalog regression and mobile typecheck passed; device pagination remains open.
+
 - 2026-12-16: Made terminal native session cleanup retryable after SecureStore deletion fails. The rejected account remains hidden, and a same-runtime retry clears the old credential without another refresh. Synthetic session regressions and mobile typecheck passed; device validation remains open.
 
 - 2026-12-15: Verified current mobile public Home, Services, Procedure filtering, unmatched search, and Guest chat connection in Android Expo Go over USB. Made the catalog magnifier submit the typed query with an accessible button; Android device retest, mobile typecheck, accessibility check, and Android/iOS Metro exports passed. Private account and APK gates remain open.

@@ -47,6 +47,12 @@ export interface Page<T> {
 export type CatalogError = 'configuration' | 'unavailable';
 
 export const PAGE_SIZE = 10;
+
+// Displayed items may be fewer than fetched rows when pages overlap by ID.
+export function hasNextPage(page: number, total: number, received: number): boolean {
+  return received > 0 && page * PAGE_SIZE < total;
+}
+
 export const RELATED_SIZE = 4;
 const SEARCH_MAX = 50;
 
