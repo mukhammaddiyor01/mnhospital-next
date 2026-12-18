@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-19 anonymous mobile fetch credentials
+
+- Reviewed installed Expo 58 native fetch: the JavaScript wrapper defaults to `include`; Android uses a no-cookie jar for `omit`, and iOS disables request cookie handling for non-`include`. Catalog and assistant adapters now pass `credentials: omit` explicitly.
+- `npm run test:mobile:catalog` passed (`MOBILE_CATALOG_VERIFIED`) with assertions on catalog and assistant request credentials; `npm run mobile:typecheck` passed after the source edit. Session, localization (347 keys), and accessibility checks also passed earlier this turn. Separate Android and iOS `EXPO_NO_DOTENV=1 npx expo export` runs passed into temporary directories with blank public URLs (1259 Android, 1265 iOS modules); those directories were removed. These are source, synthetic, and Metro checks, not native cookie capture or an installed build. ADB listed no attached device.
+
 ## 2026-12-19 catalog refresh during pagination
 
 - Node 22 `npm run mobile:typecheck` and `npm run test:mobile:catalog` passed (`MOBILE_CATALOG_VERIFIED`). Separate Android and iOS `EXPO_NO_DOTENV=1 npx expo export` runs with blank public URLs passed (1259 Android, 1265 iOS modules) into temporary directories, which were removed.

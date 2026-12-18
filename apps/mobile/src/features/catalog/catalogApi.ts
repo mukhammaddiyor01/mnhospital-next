@@ -102,6 +102,7 @@ export async function publicQuery(
     const response = await fetch(apiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      credentials: 'omit',
       body: JSON.stringify({ query, variables }),
       signal: request.signal,
     });

@@ -1,5 +1,7 @@
 # Mobile privacy boundaries
 
+Anonymous catalog and AI assistant fetches explicitly omit native cookies. Expo's native fetch otherwise defaults to including cookies, so the absence of an Authorization header alone does not establish an anonymous request. The assistant question remains transient and is not logged by the app. The installed APK and native cookie jar have not been tested for this change.
+
 After a terminal native session rejection, a failed credential deletion leaves private state hidden and a retryable cleanup state in memory. A retry removes the stored credential without displaying or refreshing the rejected account again. This is a client boundary; real SecureStore failure and server revocation still need isolated device/backend checks.
 
 Account replacement now stops before calling the login endpoint if SecureStore cannot remove the previous credential. A failed switch keeps the prior in-memory account and stored refresh credential aligned instead of showing a new or signed-out account while an old credential remains on disk. Terminal rejection cleanup and real device storage failure remain open checks.

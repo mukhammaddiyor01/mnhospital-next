@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-19 anonymous fetch cookie boundary
+
+Public catalog and AI assistant requests now use `credentials: omit` because Expo's native fetch otherwise includes cookies. Request-level regressions and source review are recorded in `TESTING.md`. No installed APK, native cookie jar, or backend log was observed. ADB currently lists no phone; the signed-in installed app remains untouched.
+
+Next: with a controlled native build and disposable backend state, verify that public catalog and assistant requests send no Cookie header after a test cookie exists. Keep the separate native signup cookie-isolation gate open. Reconnect Android for Doctors/Articles pagination, refresh/error/retry, screen reader and dynamic text checks. Private session, iOS device, payment handoff and release gates remain open.
+
 ## 2026-12-19 catalog refresh handoff
 
 The public catalog hook now accepts pull-to-refresh while Load more is in flight. Returning to page one aborts the old request, so its result cannot append to the refreshed list. This is a mobile source change; see `TESTING.md` for automated checks and device limits.

@@ -25,6 +25,7 @@ export async function askAssistant(question: string, language: 'EN' | 'KR' | 'UZ
     const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      credentials: 'omit',
       body: JSON.stringify({
         query: 'mutation($input: AskHospitalAssistantInput!) { askHospitalAssistant(input: $input) { status text } }',
         variables: { input: { text, language } },

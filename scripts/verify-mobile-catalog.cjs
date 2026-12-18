@@ -14,6 +14,13 @@ const load = (name, requireDependency) => {
 };
 const model = load('catalogModel');
 const api = load('catalogApi', () => model);
+const assistant = (() => {
+  const source = fs.readFileSync(path.resolve(folder, '../assistant/assistantApi.ts'), 'utf8');
+  const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+  const exports = {};
+  new Function('exports', 'require', 'process', output)(exports, () => api, { env });
+  return exports;
+})();
 
 const id = 'a'.repeat(24);
 const raw = { _id: id, serviceTitle: 'General care', serviceDesc: null };
@@ -93,6 +100,7 @@ async function main() {
   assert.equal((await api.fetchList('services', 1, signal())).total, 1);
   assert.equal(requests[0].url, env.EXPO_PUBLIC_API_URL);
   assert.deepEqual(requests[0].options.headers, { 'Content-Type': 'application/json' });
+  assert.equal(requests[0].options.credentials, 'omit');
   assert.match(requests[0].options.body, /"page":1,"limit":10,"search":\{\}/);
 
   global.fetch = reply(null, false);
@@ -102,6 +110,20 @@ async function main() {
   global.fetch = async () => ({ ok: true, json: async () => { throw new Error('raw detail'); } });
   await assert.rejects(api.fetchList('services', 1, signal()), { message: 'Invalid catalog response' });
   await assert.rejects(api.fetchItem('services', 'bad', signal()), { message: 'Invalid catalog id' });
+
+  // Public assistant requests also leave any native cookie jar out of the request.
+  global.fetch = async (_url, options) => {
+    assert.equal(options.credentials, 'omit');
+    assert.equal(options.headers.Authorization, undefined);
+    return { ok: true, json: async () => ({ data: { askHospitalAssistant: { status: 'READY', text: 'Hello' } } }) };
+  };
+  assert.deepEqual(await assistant.askAssistant('Hello', 'EN', signal()), { ok: true, text: 'Hello' });
+  const answer = (value) => assistant.parseReply({ data: { askHospitalAssistant: value } });
+  assert.deepEqual(answer({ status: 'READY', text: 'Hi' }), { ok: true, text: 'Hi' });
+  assert.deepEqual(answer({ status: 'RATE_LIMITED' }), { ok: false, reason: 'RATE_LIMITED' });
+  for (const bad of [{ status: 'READY' }, { status: 'OTHER', text: 'x' }, undefined]) {
+    assert.deepEqual(answer(bad), { ok: false, reason: 'UNAVAILABLE' });
+  }
 
   // Timeout and cancellation
   assert.equal(api.REQUEST_TIMEOUT_MS, 15_000);
@@ -125,18 +147,3 @@ main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
-
-// Assistant replies: only a READY text is shown, everything else maps to a fixed state.
-const assistant = (() => {
-  const source = fs.readFileSync(path.resolve(folder, '../assistant/assistantApi.ts'), 'utf8');
-  const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
-  const exports = {};
-  new Function('exports', 'require', 'process', output)(exports, () => api, { env });
-  return exports;
-})();
-const answer = (value) => assistant.parseReply({ data: { askHospitalAssistant: value } });
-assert.deepEqual(answer({ status: 'READY', text: 'Hi' }), { ok: true, text: 'Hi' });
-assert.deepEqual(answer({ status: 'RATE_LIMITED' }), { ok: false, reason: 'RATE_LIMITED' });
-for (const bad of [{ status: 'READY' }, { status: 'OTHER', text: 'x' }, undefined]) {
-  assert.deepEqual(answer(bad), { ok: false, reason: 'UNAVAILABLE' });
-}
