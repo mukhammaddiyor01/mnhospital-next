@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-19: Let public catalog pull-to-refresh replace an in-flight Load more request across Services, Doctors, and Articles. The old page request is aborted before its result can update the refreshed list; validation is recorded in `TESTING.md`.
+
 - 2026-12-19: Reconnected the Android phone over wireless ADB and checked current public Services pagination in Expo Go. Load more revealed another card and was absent at the list end. No private account, installed APK, or mutation was used; remaining device gates are in `TESTING.md`.
 
 - 2026-12-16: Corrected public mobile pagination so overlapping server pages cannot leave Load more visible past the reported total, and an empty page stops the sequence. Synthetic catalog regression and mobile typecheck passed; device pagination remains open.

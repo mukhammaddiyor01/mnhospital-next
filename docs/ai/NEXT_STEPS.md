@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-19 catalog refresh handoff
+
+The public catalog hook now accepts pull-to-refresh while Load more is in flight. Returning to page one aborts the old request, so its result cannot append to the refreshed list. This is a mobile source change; see `TESTING.md` for automated checks and device limits.
+
+Next: on Android Expo Go, exercise a slow next-page request followed immediately by pull-to-refresh and confirm that only refreshed page-one cards remain. Also verify Doctors and Articles pagination, refresh/error/retry feedback, screen reader, and dynamic text. Private session gates still need an isolated HTTPS backend, disposable accounts, and a reviewed APK; preserve the signed-in installed app.
+
 ## 2026-12-19 Android public pagination handoff
 
 Android Expo Go showed the current public Services Load more transition: another card appeared, and the button was absent at the end. This verifies the basic live Services path only. A pull gesture produced no observable refresh result. The signed-in standalone preview and patient data were not used; see `TESTING.md`.

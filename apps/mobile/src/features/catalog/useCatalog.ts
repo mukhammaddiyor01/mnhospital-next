@@ -51,7 +51,10 @@ export function useCatalogList<K extends CatalogKind>(kind: K, filter?: CatalogF
   }, [kind, page, revision]);
 
   const reload = (replaceCurrentList: boolean) => {
-    if (loading || requestingReload.current) return;
+    // A pull-to-refresh should replace an in-flight next page. The effect
+    // aborts that request when the page returns to one.
+    if (requestingReload.current) return;
+    if (loading && !(replaceCurrentList && requestingNextPage.current)) return;
     requestingReload.current = true;
     if (replaceCurrentList) {
       setRefreshing(true);

@@ -1,5 +1,10 @@
 # Testing
 
+## 2026-12-19 catalog refresh during pagination
+
+- Node 22 `npm run mobile:typecheck` and `npm run test:mobile:catalog` passed (`MOBILE_CATALOG_VERIFIED`). Separate Android and iOS `EXPO_NO_DOTENV=1 npx expo export` runs with blank public URLs passed (1259 Android, 1265 iOS modules) into temporary directories, which were removed.
+- The hook now allows a refresh to supersede an in-flight next-page fetch; React effect cleanup aborts that request and its aborted completion cannot update the list. Existing catalog regressions cover the pure model and adapter, not this timing path. No controlled slow response, phone refresh, standalone APK, private account, or iOS device result was observed for this change.
+
 ## 2026-12-19 Android public Services pagination
 
 - Wireless ADB detected an Android 13 Samsung SM-A516N. Current `mobile` source ran in Expo Go through `adb reverse tcp:8081`; Metro bundled 1419 Android modules. The public Home showed 14 services and 16 doctors with the live HTTPS API.

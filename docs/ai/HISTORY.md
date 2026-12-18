@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-19: Allowed a public catalog refresh to supersede an in-flight next-page request without applying its stale result.
+
 - 2026-12-19: Observed the current public Services Load more transition and end state on Android Expo Go; kept private and broader device validation gates open.
 
 - 2026-12-16: Bound public catalog Load more to fetched page position rather than deduplicated card count.

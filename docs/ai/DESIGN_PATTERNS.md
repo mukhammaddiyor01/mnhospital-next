@@ -1,5 +1,7 @@
 # Design patterns
 
+When a user refreshes the public catalog during a Load more request, `useCatalogList` returns to page one and the effect aborts the stale page request. Retry and duplicate reload guards still prevent parallel requests for the same transition. The view only forwards the refresh gesture.
+
 The pure catalog model decides whether another page exists from page number, server total, and received row count. `useCatalogList` owns fetch state and applies that rule; the native list only renders Load more when the hook exposes it. Deduplication stays in the model and does not determine the pagination boundary.
 
 The native session controller owns a short-lived pending-cleanup state after terminal rejection and SecureStore deletion failure. The provider presents the existing generic restore retry; views do not read or delete credentials. The serialized storage adapter remains the only persistence boundary.
