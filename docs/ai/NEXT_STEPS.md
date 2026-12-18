@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-19 Android public pagination handoff
+
+Android Expo Go showed the current public Services Load more transition: another card appeared, and the button was absent at the end. This verifies the basic live Services path only. A pull gesture produced no observable refresh result. The signed-in standalone preview and patient data were not used; see `TESTING.md`.
+
+Next: check Doctors and Articles pagination, duplicate-free cards across all fetched pages, pull-to-refresh with an observable loading/result state, and public error/retry in Expo Go. Keep screen reader and dynamic text checks open. Private rejection, logout, account switch, and storage-failure validation still require an isolated HTTPS backend, two disposable patients, and a reviewed APK. Preserve the signed-in installed app. iOS device, signup cookie, card handoff, and release gates remain open.
+
 ## 2026-12-16 phone-free public pagination handoff
 
 Public catalog pagination now counts fetched page positions rather than unique cards when deciding whether to show Load more. Synthetic overlapping/empty-page regression and mobile typecheck passed; Metro export results are in `TESTING.md`. No phone, patient account, private environment, or application data was used for this change.

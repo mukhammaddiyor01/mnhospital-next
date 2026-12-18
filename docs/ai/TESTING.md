@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-19 Android public Services pagination
+
+- Wireless ADB detected an Android 13 Samsung SM-A516N. Current `mobile` source ran in Expo Go through `adb reverse tcp:8081`; Metro bundled 1419 Android modules. The public Home showed 14 services and 16 doctors with the live HTTPS API.
+- On Services, Load more was visible after the initial cards. Tapping it revealed another public card (Dentistry). At the end of the resulting list, the cards flowed directly into the footer and Load more was absent. This is a live device check of the basic Services pagination transition, not a proof of duplicate-free cards across every page or all filters.
+- A downward gesture from the top of Services left the same screen visible; no refresh indicator or changed data was observable, so pull-to-refresh remains unverified. Doctors/Articles pagination, error/retry, screen reader, dynamic text, standalone APK, private account behavior, and iOS remain open. No patient action or mutation was submitted; the signed-in installed preview was left untouched.
+
 ## 2026-12-16 public catalog pagination boundary
 
 - The pure catalog regression verifies page one with total 18 can load more; page two reaches that total boundary even though 20 fetched rows with overlapping IDs render only 15 cards. An empty page with a larger reported total also stops. `npm run test:mobile:catalog` passed (`MOBILE_CATALOG_VERIFIED`). Node 22 `npm run mobile:typecheck` passed.

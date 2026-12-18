@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-19: Reconnected the Android phone over wireless ADB and checked current public Services pagination in Expo Go. Load more revealed another card and was absent at the list end. No private account, installed APK, or mutation was used; remaining device gates are in `TESTING.md`.
+
 - 2026-12-16: Corrected public mobile pagination so overlapping server pages cannot leave Load more visible past the reported total, and an empty page stops the sequence. Synthetic catalog regression and mobile typecheck passed; device pagination remains open.
 
 - 2026-12-16: Made terminal native session cleanup retryable after SecureStore deletion fails. The rejected account remains hidden, and a same-runtime retry clears the old credential without another refresh. Synthetic session regressions and mobile typecheck passed; device validation remains open.
