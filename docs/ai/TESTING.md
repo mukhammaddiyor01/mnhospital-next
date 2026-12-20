@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-20 complete public catalog filter options
+
+- Read-only live public GraphQL checks returned Services 10+4 of 14, Doctors 10+6 of 16, and Articles 7+0 of 7, with no duplicate IDs across the checked pages. The second pages contained one service type and two doctor specialties absent from page one. Backend enum files and web filter enums matched those values.
+- Mobile chips now use the shared backend enum set rather than a first-page catalog request. Node 22 mobile typecheck, catalog regression, and localization (347 keys) passed. Web typecheck passed after granting access to its incremental cache. The first web build failed because Next did not transpile the new TypeScript workspace; after adding `transpilePackages`, the production web build passed with existing Sass `@import` deprecation warnings. The web standalone gate passed (11 checks). Separate Android and iOS `EXPO_NO_DOTENV=1 npx expo export` runs with blank public URLs passed (1260 and 1266 modules) into removed temporary directories.
+- Android ADB reconnected and current Expo Go source bundled, but the phone foreground switched to another app before filter controls could be observed. Device chip selection, category result/empty states, standalone APK, and iOS UI remain unverified. Metro and the temporary ADB reverse were stopped; temporary local QA captures were deleted. The signed-in preview APK and private data were not used.
+
 ## 2026-12-19 anonymous mobile fetch credentials
 
 - Reviewed installed Expo 58 native fetch: the JavaScript wrapper defaults to `include`; Android uses a no-cookie jar for `omit`, and iOS disables request cookie handling for non-`include`. Catalog and assistant adapters now pass `credentials: omit` explicitly.

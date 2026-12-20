@@ -1,17 +1,18 @@
+import { ArticleCategory, DoctorSpecialty, ServiceType } from '@mnhospital/domain';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
-import { uniqueValues } from './catalogModel';
-import { useCatalogList } from './useCatalog';
 
-// shortcut: chips come from the first unfiltered page, ask the backend for a category list if values go missing.
+const categories = {
+  services: Object.values(ServiceType),
+  doctors: Object.values(DoctorSpecialty),
+  articles: Object.values(ArticleCategory),
+};
+
 export function useCategoryOptions<K extends 'services' | 'doctors' | 'articles'>(
   kind: K,
   selected: string,
 ) {
-  const { items } = useCatalogList(kind);
   const { t, label } = useMobileLocalization();
-  const values = uniqueValues([
-    ...items.map((item) => ('type' in item ? item.type : 'specialty' in item ? item.specialty : item.category)),
-    selected || null,
-  ]);
+  const values: string[] = [...categories[kind]];
+  if (selected && !values.includes(selected)) values.push(selected);
   return [{ value: '', label: t('filter.all') }, ...values.map((value) => ({ value, label: label(value)! }))];
 }

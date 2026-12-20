@@ -8,6 +8,7 @@ if (releaseSha === 'unknown') {
 const nextConfig = {
   reactStrictMode: true,
   output: 'standalone',
+  transpilePackages: ['@mnhospital/domain'],
   outputFileTracingRoot: path.join(__dirname, '../..'),
   poweredByHeader: false,
   env: { MN_RELEASE_SHA: releaseSha },

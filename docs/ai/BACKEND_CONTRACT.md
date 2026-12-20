@@ -65,6 +65,8 @@ Mobile requires this public URL to use HTTPS without embedded credentials, query
 
 ## Public catalog — 2026-11-28
 
+2026-12-20 filter option review: backend GraphQL registers finite `ServiceType`, `DoctorSpecialty`, and `ArticleCategory` enums. Web and mobile now consume the same pure enum values from `packages/domain`; selecting one still sends the existing `serviceTypeList`, `docSpecialty`, or `articleCategoryList` filter and the server decides published matches. A read-only live query found 14 services (10+4), 16 doctors (10+6), and 7 articles (7+0), with no duplicate IDs across the checked pages. The second pages contained `OBSTETRICS_GYNECOLOGY`, `DENTIST`, and `PEDIATRICIAN`, which first-page-only mobile chips could not offer. This is public API evidence, not a device filter test.
+
 Mobile calls six anonymous operations at `https://mnhospital.uz/graphql`: `getServices`/`getService`, `getDoctors`/`getDoctor`, `getArticles`/`getArticle`. Lists send `{ page, limit: 10, search: {} }`. Resolvers use `WithoutGuard`; the server filters ACTIVE services, public doctors and PUBLISHED articles, and records no view without a member. Selected fields are in `apps/mobile/src/features/catalog/catalogApi.ts`. Uploaded images are served under `https://mnhospital.uz/backend/uploads/...`, so mobile needs `EXPO_PUBLIC_ASSET_URL=https://mnhospital.uz/backend`. This supersedes the narrower field selection in the 2026-11-26 section.
 
 | Operations | Arguments | Role / owner source | Server-owned decisions | Error cases |

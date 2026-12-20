@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-20 public filter handoff
+
+Live public API pages exposed mobile's first-page filter gap: one service type and two doctor specialties appeared only on page two. Both apps now use `packages/domain` for the complete backend enum set. Web build, mobile typecheck, catalog/localization checks, and Android/iOS Metro exports passed; see `TESTING.md`. The connected phone switched foreground apps before the new chips could be observed, so no device result is claimed for this code.
+
+Next: in Expo Go, verify the newly available Obstetrics/Gynecology service type and Dentist/Pediatrician doctor chips, their server-filtered results, and an empty category state; then finish Doctors/Articles pagination, refresh/error/retry, screen reader, and dynamic text. Keep the installed signed-in APK untouched until a separate reviewed build and isolated test backend are ready. Native cookie, private session, iOS device, payment handoff, and release gates remain open.
+
 ## 2026-12-19 anonymous fetch cookie boundary
 
 Public catalog and AI assistant requests now use `credentials: omit` because Expo's native fetch otherwise includes cookies. Request-level regressions and source review are recorded in `TESTING.md`. No installed APK, native cookie jar, or backend log was observed. ADB currently lists no phone; the signed-in installed app remains untouched.

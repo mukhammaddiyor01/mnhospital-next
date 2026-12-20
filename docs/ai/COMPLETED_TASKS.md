@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-20: Corrected mobile public filter options that missed categories present only after page one. Moved backend-matching catalog enums into shared `packages/domain`, kept web exports compatible, and passed web/mobile type and bundle checks. Live public page counts and remaining device limits are in `TESTING.md`.
+
 - 2026-12-19: Explicitly omitted native cookies from public catalog and AI assistant requests. Reviewed Expo 58 Android/iOS fetch behavior, added request regressions, and kept installed-device cookie verification open.
 
 - 2026-12-19: Let public catalog pull-to-refresh replace an in-flight Load more request across Services, Doctors, and Articles. The old page request is aborted before its result can update the refreshed list; validation is recorded in `TESTING.md`.

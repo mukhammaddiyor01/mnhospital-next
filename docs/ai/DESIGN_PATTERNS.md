@@ -1,5 +1,7 @@
 # Design patterns
 
+Public filter options come from pure `packages/domain` catalog enums. Web enum modules re-export those values, and mobile `useCategoryOptions` labels them in the active language without fetching a second copy of the catalog. The server still owns which records match and are visible.
+
 When a user refreshes the public catalog during a Load more request, `useCatalogList` returns to page one and the effect aborts the stale page request. Retry and duplicate reload guards still prevent parallel requests for the same transition. The view only forwards the refresh gesture.
 
 The pure catalog model decides whether another page exists from page number, server total, and received row count. `useCatalogList` owns fetch state and applies that rule; the native list only renders Load more when the hook exposes it. Deduplication stays in the model and does not determine the pagination boundary.

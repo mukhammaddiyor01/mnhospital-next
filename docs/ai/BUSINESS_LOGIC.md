@@ -20,7 +20,7 @@ For each new mobile flow, write down the actor, allowed role, ownership source, 
 
 Public services: any guest may list the server's ACTIVE catalog; the server owns publication status. Mobile shows title and optional description, supports pagination and retry, and does not imply that a service can be booked. It does not calculate price or availability. An unconfigured URL or failed request is an error state, not an empty catalog. Pagination uses the server `_id` as the display identity: overlapping pages, duplicate rows, or the same successful response arriving again render one card per ID. The first visible occurrence remains stable; a refreshed first page replaces the old public list before applying the same uniqueness rule.
 
-The guest may pull to refresh the catalog. While a page request or reload is active, another retry/refresh action is ignored; a successful refresh replaces the current list from server page one. This prevents repeated taps or gestures from creating concurrent requests or duplicate rendered results. It does not imply cache freshness, availability, price, or booking eligibility.
+The guest may pull to refresh the catalog. A refresh can replace an in-flight Load more request; its stale response is ignored. Duplicate reloads and other retries during loading remain guarded. A successful refresh replaces the current list from server page one. This does not imply cache freshness, availability, price, or booking eligibility.
 
 Each public catalog request has a bounded client wait. A caller cancellation remains cancellation; a timeout becomes the existing generic unavailable state. Neither outcome fabricates an empty catalog, changes authorization, nor exposes raw transport details.
 
@@ -32,4 +32,4 @@ Changing the mobile display language translates only client-owned navigation, st
 
 Mobile catalog (2026-11-28): guests may browse services, doctors and articles. Price and discount are shown as returned; mobile computes no payable amount, availability or booking. The booking button only opens the service page on the website. Detail routes accept only a 24-character hex ID.
 
-Guests may search and filter the catalog (2026-11-28). The server decides matches; chips list the values seen on the first unfiltered page. The home discount banner shows a server-returned percent and computes no price.
+Guests may search and filter the catalog. The server decides matches; category chips use the complete backend enum set shared by web and mobile, so a category is not hidden because its records appear after page one. A category may legitimately return no published records. The home discount banner shows a server-returned percent and computes no price.

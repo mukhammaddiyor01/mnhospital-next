@@ -1,10 +1,4 @@
-export enum ArticleCategory {
-	HEALTH = 'HEALTH',
-	NEWS = 'NEWS',
-	TIPS = 'TIPS',
-	RESEARCH = 'RESEARCH',
-	ANNOUNCEMENT = 'ANNOUNCEMENT',
-}
+export { ArticleCategory } from '@mnhospital/domain';
 
 export enum ArticleStatus {
 	DRAFT = 'DRAFT',

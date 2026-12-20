@@ -1,5 +1,7 @@
 # Decisions
 
+- 2026-12-20: Use one platform-independent `packages/domain` source for public ServiceType, DoctorSpecialty, and ArticleCategory enums. The first-page-derived mobile chips omitted live categories from later pages; web already used complete enum options. Keep category visibility and matching server-owned, with no extra catalog scan for filter options.
+
 - 2026-12-16: End public catalog pagination by fetched page position and the server-reported total, not the number of unique rendered cards. Overlapping IDs remain deduplicated, and an empty page stops further requests. The backend remains the authority for publication and total count.
 
 - 2026-12-16: Keep terminally rejected native sessions hidden while making failed SecureStore deletion retryable. On a same-runtime retry, clear the rejected credential directly instead of sending another refresh request. Do not restore private data or permit a new login until deletion succeeds.

@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-20: Shared public catalog enums between web and mobile so later-page categories remain selectable without an extra catalog scan.
+
 - 2026-12-19: Removed implicit cookie attachment from anonymous mobile GraphQL and assistant fetches.
 
 - 2026-12-19: Allowed a public catalog refresh to supersede an in-flight next-page request without applying its stale result.
