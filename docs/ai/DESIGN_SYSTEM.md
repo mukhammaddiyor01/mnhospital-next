@@ -1,5 +1,7 @@
 # Design system
 
+On mobile category lists, the selected chip stays next to All after a filter change so the active filter remains visible when the horizontal list resets. The selected state is shown by the existing chip color and accessibility state.
+
 The mobile Services, Doctors, and Articles category chips use the complete localized public enum set shared with web. A filter remains visible even when its matching records are beyond the first list page; an empty server result still uses the normal empty state.
 
 On mobile catalog lists, the search icon and keyboard Search action both submit the visible draft. The icon is a labeled native button with a 44-point target; clearing the draft removes the text filter. Dismissing the Android keyboard alone leaves the draft unsubmitted.

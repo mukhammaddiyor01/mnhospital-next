@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-21: Verified later-page public category filters and the empty Announcement state in Android Expo Go. Kept the active category chip visible after a result remount. Mobile checks and Android/iOS Metro exports passed; Doctors pagination and private device gates remain open.
+
 - 2026-12-20: Corrected mobile public filter options that missed categories present only after page one. Moved backend-matching catalog enums into shared `packages/domain`, kept web exports compatible, and passed web/mobile type and bundle checks. Live public page counts and remaining device limits are in `TESTING.md`.
 
 - 2026-12-19: Explicitly omitted native cookies from public catalog and AI assistant requests. Reviewed Expo 58 Android/iOS fetch behavior, added request regressions, and kept installed-device cookie verification open.

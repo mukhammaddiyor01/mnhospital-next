@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-21 Android public filter handoff
+
+Current `mobile` source in Expo Go displayed the new Obstetrics/Gynecology, Pediatrician, and Dentist filters with matching public cards; Announcement displayed the expected empty state. The active chip now remains visible after the results remount. Read-only API counts and separate automated/device evidence are in `TESTING.md`. The signed-in standalone preview was untouched.
+
+Next: complete Doctors Load more on a stationary Expo Go screen and confirm the six second-page cards and final button state; Articles has seven public records and no second page. Then check pull-to-refresh, public error/retry, screen reader, and dynamic text. A controlled native build and disposable backend state are still needed for cookie/header and private-session checks. iOS device, payment handoff, and release gates remain open.
+
 ## 2026-12-20 public filter handoff
 
 Live public API pages exposed mobile's first-page filter gap: one service type and two doctor specialties appeared only on page two. Both apps now use `packages/domain` for the complete backend enum set. Web build, mobile typecheck, catalog/localization checks, and Android/iOS Metro exports passed; see `TESTING.md`. The connected phone switched foreground apps before the new chips could be observed, so no device result is claimed for this code.

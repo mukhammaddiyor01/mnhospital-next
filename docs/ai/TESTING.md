@@ -1,5 +1,12 @@
 # Testing
 
+## 2026-12-21 Android public category filters
+
+- Android 13 Samsung SM-A516N connected over wireless ADB. Current `mobile` source ran in Expo Go via a temporary reversed Metro port and the documented public HTTPS API. Home showed 14 services and 16 doctors. No installed preview APK, patient session, private mutation, or clinical data was used.
+- Public API read-only filters returned Obstetrics/Gynecology services 1, Dentist doctors 2, Pediatrician doctors 2, and Announcement articles 0. On Expo Go, the three nonempty category chips produced matching public cards. Announcement showed the localized empty state. After the chip-order adjustment, the selected Obstetrics/Gynecology, Pediatrician, Dentist, and Announcement chips remained visible beside All with selected styling.
+- Node 22 mobile typecheck, catalog regression, localization (347 keys), and accessibility checks passed. Separate Android and iOS `EXPO_NO_DOTENV=1 npx expo export` runs with blank public URLs passed (1260 Android, 1266 iOS modules) into removed temporary directories. These bundle checks do not verify iOS UI or a standalone APK.
+- Doctors Load more was visible, but the attempted activation was inconclusive because the foreground screen changed to Contact; no second-page device result is claimed. Pull-to-refresh, error/retry, screen reader, dynamic text, native cookie behavior, and iOS remain open. Metro and ADB reverse were stopped and temporary QA captures removed, without changing the phone's foreground app.
+
 ## 2026-12-20 complete public catalog filter options
 
 - Read-only live public GraphQL checks returned Services 10+4 of 14, Doctors 10+6 of 16, and Articles 7+0 of 7, with no duplicate IDs across the checked pages. The second pages contained one service type and two doctor specialties absent from page one. Backend enum files and web filter enums matched those values.

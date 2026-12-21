@@ -12,7 +12,9 @@ export function useCategoryOptions<K extends 'services' | 'doctors' | 'articles'
   selected: string,
 ) {
   const { t, label } = useMobileLocalization();
-  const values: string[] = [...categories[kind]];
-  if (selected && !values.includes(selected)) values.push(selected);
+  // A filter change remounts the result list and its horizontal chips. Keep
+  // the active choice beside All so it remains visible after that remount.
+  const values: string[] = categories[kind].filter((value) => value !== selected);
+  if (selected) values.unshift(selected);
   return [{ value: '', label: t('filter.all') }, ...values.map((value) => ({ value, label: label(value)! }))];
 }

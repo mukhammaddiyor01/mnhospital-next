@@ -1,5 +1,7 @@
 # Design patterns
 
+The active mobile catalog category is placed immediately after All in the horizontal chip list. Changing a filter remounts its results, which resets the chip scroll position; this keeps the active choice visible without imperative scrolling. Category membership and published results remain server decisions.
+
 Public filter options come from pure `packages/domain` catalog enums. Web enum modules re-export those values, and mobile `useCategoryOptions` labels them in the active language without fetching a second copy of the catalog. The server still owns which records match and are visible.
 
 When a user refreshes the public catalog during a Load more request, `useCatalogList` returns to page one and the effect aborts the stale page request. Retry and duplicate reload guards still prevent parallel requests for the same transition. The view only forwards the refresh gesture.
