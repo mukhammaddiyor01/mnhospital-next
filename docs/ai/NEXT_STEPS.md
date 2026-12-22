@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-22 Android Doctors pagination handoff
+
+Current `mobile` source in Expo Go appended Doctors page two, reached the footer without another Load more button, and returned to page one after pull-to-refresh. The 16-record public API total and exact device observations are separated in `TESTING.md`. The signed-in standalone preview was untouched.
+
+Next: exercise a controlled public unavailable/retry path and the race between Load more and pull-to-refresh on a device, then review screen reader and dynamic text behavior. Profile the Doctors list if the observed VirtualizedList warning repeats. Keep an isolated HTTPS backend, disposable accounts, and a reviewed native build as prerequisites for cookie/header and private-session validation. iOS UI, card payment handoff, and release gates remain open.
+
 ## 2026-12-21 Android public filter handoff
 
 Current `mobile` source in Expo Go displayed the new Obstetrics/Gynecology, Pediatrician, and Dentist filters with matching public cards; Announcement displayed the expected empty state. The active chip now remains visible after the results remount. Read-only API counts and separate automated/device evidence are in `TESTING.md`. The signed-in standalone preview was untouched.

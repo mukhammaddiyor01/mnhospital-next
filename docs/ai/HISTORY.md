@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-22: Observed Doctors second-page append, terminal footer, and page-one pull-to-refresh in Android Expo Go; no app source changed.
+
 - 2026-12-21: Checked public category filters on Android Expo Go and kept the selected chip visible after the filter remounted its result list.
 
 - 2026-12-20: Shared public catalog enums between web and mobile so later-page categories remain selectable without an extra catalog scan.

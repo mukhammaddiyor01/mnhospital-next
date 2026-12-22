@@ -1,5 +1,13 @@
 # Testing
 
+## 2026-12-22 Android Doctors pagination and refresh
+
+- Android 13 Samsung SM-A516N ran current `mobile` source in Expo Go with the public HTTPS API through a temporary Metro/ADB reverse connection. The signed-in standalone preview, patient session, and private mutations were untouched.
+- On the unfiltered Doctors list, the page-one footer showed Load more. After a stationary accessibility-bounds tap, a new doctor card appeared below the former last card. Scrolling through the appended cards reached the footer without another Load more button. The API's previously observed total was 16 (10 on page one, 6 on page two); the device check confirmed the appended list and terminal state, not a separate count of every rendered card ID.
+- From the loaded list, returning to the top and pulling down showed the native refresh spinner. After it settled, the page-one cards remained and Load more reappeared at the footer, consistent with a page-one replacement. A refresh racing an in-flight page-two request was not exercised on this device.
+- Metro emitted one React Native `VirtualizedList` slow-update warning during the long Doctors scroll. No frame timing or repeated reproduction was measured; profile the list before claiming a performance defect or fix.
+- Public error/retry, screen reader, dynamic text, iOS UI, and standalone APK behavior remain unverified. This was device observation only; no source or automated test changed.
+
 ## 2026-12-21 Android public category filters
 
 - Android 13 Samsung SM-A516N connected over wireless ADB. Current `mobile` source ran in Expo Go via a temporary reversed Metro port and the documented public HTTPS API. Home showed 14 services and 16 doctors. No installed preview APK, patient session, private mutation, or clinical data was used.
