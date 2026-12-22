@@ -1,5 +1,7 @@
 # Design patterns
 
+Public doctor, service, and article detail views remount their feature content when the route ID changes. This resets the item's loading/error state and any related list or selected tab before the next ID is rendered. The adapter still fetches by the route ID, and the backend remains the authority for published content.
+
 The active mobile catalog category is placed immediately after All in the horizontal chip list. Changing a filter remounts its results, which resets the chip scroll position; this keeps the active choice visible without imperative scrolling. Category membership and published results remain server decisions.
 
 Public filter options come from pure `packages/domain` catalog enums. Web enum modules re-export those values, and mobile `useCategoryOptions` labels them in the active language without fetching a second copy of the catalog. The server still owns which records match and are visible.

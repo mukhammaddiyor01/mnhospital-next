@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-22: Keyed public detail feature content by route ID to prevent a retained screen from carrying the previous item and related state into the next detail.
+
 - 2026-12-22: Observed Doctors second-page append, terminal footer, and page-one pull-to-refresh in Android Expo Go; no app source changed.
 
 - 2026-12-21: Checked public category filters on Android Expo Go and kept the selected chip visible after the filter remounted its result list.

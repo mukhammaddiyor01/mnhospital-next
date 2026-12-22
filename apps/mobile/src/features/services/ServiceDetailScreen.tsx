@@ -14,6 +14,10 @@ import { useServiceDetailViewModel } from './useServiceDetailViewModel';
 
 export function ServiceDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  return <ServiceDetailContent key={id} id={id} />;
+}
+
+function ServiceDetailContent({ id }: { id: string }) {
   const { item, error, retry, related, tab, setTab } = useServiceDetailViewModel(id);
   const { t, label } = useMobileLocalization();
   const theme = useTheme();

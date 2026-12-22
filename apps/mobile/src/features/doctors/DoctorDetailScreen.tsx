@@ -14,6 +14,10 @@ import { ServiceCard } from '../services/ServiceCard';
 
 export function DoctorDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  return <DoctorDetailContent key={id} id={id} />;
+}
+
+function DoctorDetailContent({ id }: { id: string }) {
   const { item, error, retry } = useCatalogItem('doctors', id);
   const services = useCatalogList('services', { doctorId: id });
   const { t, label, locale } = useMobileLocalization();

@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-22: Bound public doctor, service, and article detail state to the route ID so a retained screen starts fresh when navigating to another item. Mobile typecheck, catalog/accessibility checks, and Android/iOS Metro exports passed; same-screen navigation device validation remains open.
+
 - 2026-12-22: Checked public Doctors Load more and pull-to-refresh on Android Expo Go. Page two appended cards and ended without another Load more control; refresh returned the list to page one. Device evidence and remaining gates are in `TESTING.md`.
 
 - 2026-12-21: Verified later-page public category filters and the empty Announcement state in Android Expo Go. Kept the active category chip visible after a result remount. Mobile checks and Android/iOS Metro exports passed; Doctors pagination and private device gates remain open.

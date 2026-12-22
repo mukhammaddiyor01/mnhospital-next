@@ -12,6 +12,10 @@ import { useMobileLocalization } from '../localization/MobileLocalizationProvide
 
 export function ArticleDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  return <ArticleDetailContent key={id} id={id} />;
+}
+
+function ArticleDetailContent({ id }: { id: string }) {
   const { item, error, retry } = useCatalogItem('articles', id);
   const { t, label, locale } = useMobileLocalization();
 

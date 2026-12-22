@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-22 public detail route identity
+
+- Code review found that a mounted detail screen can retain its previous item's state when the route ID changes before the effect for the new request runs. The Doctor detail also holds a services list whose fetch effect intentionally reads its filter only at mount. Doctor, Service, and Article detail content now remounts by route ID so those states start under the new ID.
+- Node 22 mobile typecheck, `test:mobile:catalog`, and `test:mobile:a11y` passed. Separate Android (1260 modules) and iOS (1266 modules) `EXPO_NO_DOTENV=1 npx expo export` runs with blank public URLs passed in removed temporary directories; `git diff --check` passed. These are code, test, and bundle checks, not a same-screen route-ID device test or standalone APK validation.
+- Switching between two public detail IDs on a retained navigation screen still needs Expo Go or native-device observation. No patient data, private request, backend mutation, or installed preview APK was used.
+
 ## 2026-12-22 Android Doctors pagination and refresh
 
 - Android 13 Samsung SM-A516N ran current `mobile` source in Expo Go with the public HTTPS API through a temporary Metro/ADB reverse connection. The signed-in standalone preview, patient session, and private mutations were untouched.

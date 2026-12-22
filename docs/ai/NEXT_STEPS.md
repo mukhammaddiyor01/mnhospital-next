@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-22 public detail identity handoff
+
+Doctor, Service, and Article detail content now remounts by route ID. This also resets the Doctor's filtered services and the Service detail's related items and selected tab. Typecheck, catalog/accessibility checks, and separate Android/iOS Metro bundles passed; the updated flow was not run on a device or installed APK. See `TESTING.md`.
+
+Next: in Expo Go, change between two public IDs while the same detail route remains mounted and verify that the previous item and related state never appear. Then exercise a controlled public unavailable/retry path and the Load more versus pull-to-refresh race. Screen reader, dynamic text, isolated-backend private-session checks, iOS UI, card payment handoff, and release gates remain open. Preserve the signed-in standalone preview.
+
 ## 2026-12-22 Android Doctors pagination handoff
 
 Current `mobile` source in Expo Go appended Doctors page two, reached the footer without another Load more button, and returned to page one after pull-to-refresh. The 16-record public API total and exact device observations are separated in `TESTING.md`. The signed-in standalone preview was untouched.
