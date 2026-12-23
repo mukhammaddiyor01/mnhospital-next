@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-23 public doctor list handoff
+
+The Doctors card now skips renders for unchanged item references on page append. Catalog regression, mobile typecheck, accessibility check, and Android/iOS Metro exports passed. Expo Go showed the Doctors list and the settled switch between two public doctor detail IDs; no performance measurement or transient-frame proof was made. See `TESTING.md`. The signed-in standalone preview remains untouched.
+
+Next: verify the public catalog refresh versus Load more race with a controlled delayed response, then public unavailable/retry. If a Doctors `VirtualizedList` warning repeats, measure render count/frame timing before further optimization. Same-screen route transitions, screen reader, dynamic text, isolated-backend private-session checks, iOS UI, card payment handoff, and release gates remain open.
+
 ## 2026-12-22 public refresh race handoff
 
 The mobile catalog hook now blocks Load more as soon as refresh is queued and discards the old page result even if it settles before React's effect cleanup. Mobile typecheck, catalog/accessibility checks, and Android/iOS Metro bundles passed; the exact race is not covered by the generic harness or a device run. See `TESTING.md`.

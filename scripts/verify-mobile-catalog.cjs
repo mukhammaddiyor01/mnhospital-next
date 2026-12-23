@@ -43,6 +43,8 @@ async function main() {
   // Pagination keeps the first occurrence
   const merged = model.mergeById([{ id: 'a', n: 1 }], [{ id: 'a', n: 2 }, { id: 'b', n: 3 }]);
   assert.deepEqual(merged, [{ id: 'a', n: 1 }, { id: 'b', n: 3 }]);
+  const existingDoctor = { id: 'a', name: 'Existing' };
+  assert.equal(model.mergeById([existingDoctor], [{ id: 'b', name: 'New' }])[0], existingDoctor);
   assert.equal(model.hasNextPage(1, 18, 10), true);
   const firstPage = Array.from({ length: 10 }, (_, n) => ({ id: String(n) }));
   const overlappingPage = [...firstPage.slice(5), ...Array.from({ length: 5 }, (_, n) => ({ id: String(n + 10) }))];

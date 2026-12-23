@@ -1,5 +1,12 @@
 # Testing
 
+## 2026-12-23 public doctor detail and list render
+
+- Android 13 Samsung SM-A516N ran current source in Expo Go against the public HTTPS API. Two read-only public doctor IDs opened in sequence via detail deep links; after navigation settled, the second doctor's name and photo replaced the first. The immediate capture still showed the first route while Android/Expo handled the new link, so a frame-by-frame guarantee against transient old content is not claimed.
+- The Doctors tab and first public card rendered after memoizing `DoctorCard`. The catalog regression now checks that appending a page preserves the existing item's object reference. This supports skipping unchanged card renders, but no frame timing, render count, or repeat of the earlier `VirtualizedList` warning was measured.
+- Node 22 mobile typecheck, catalog and accessibility checks passed. Separate Android (1268 modules) and iOS (1274 modules) `EXPO_NO_DOTENV=1` Metro exports with blank public URLs passed in removed temporary directories. These do not validate standalone APK performance or iOS UI. The signed-in preview APK and private data were untouched.
+- Metro and ADB reverse were stopped; temporary public-ID and screenshot files were removed.
+
 ## 2026-12-22 public catalog refresh race guard
 
 - Source review found a same-tick gap: `refresh()` set the reload ref, but `loadMore()` did not read it before React rendered the new loading state. A pending page response could also settle before effect cleanup. The hook now rejects Load more while a reload is queued and uses a request generation to ignore that stale response immediately.

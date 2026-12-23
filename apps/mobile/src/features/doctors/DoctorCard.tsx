@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { spacing, type } from '@mnhospital/design-tokens';
@@ -7,7 +8,7 @@ import { useTheme } from '../../ui/theme';
 import type { Doctor } from '../catalog/catalogModel';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
 
-export function DoctorCard({ doctor }: { doctor: Doctor }) {
+export const DoctorCard = memo(function DoctorCard({ doctor }: { doctor: Doctor }) {
   const theme = useTheme();
   const { t, label, locale } = useMobileLocalization();
   const open = () => router.push(`/doctor/${doctor.id}`);
@@ -34,7 +35,7 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
       <Button label={t('home.doctor.book')} onPress={open} />
     </GlassSurface>
   );
-}
+});
 
 const styles = StyleSheet.create({
   card: { padding: spacing.sm, gap: spacing.sm },

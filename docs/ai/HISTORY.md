@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-23: Memoized the public Doctors card to skip work for unchanged pagination items; checked the settled detail deep-link switch and Doctors list on Android Expo Go.
+
 - 2026-12-22: Closed the same-tick mobile catalog refresh versus Load more gap and invalidated stale page responses before effect cleanup.
 
 - 2026-12-22: Keyed public detail feature content by route ID to prevent a retained screen from carrying the previous item and related state into the next detail.

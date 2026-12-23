@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-23: Reduced redundant Doctors card rendering during pagination by memoizing the card and checking that page append retains existing item references. Android Expo Go showed the list and a settled public detail ID switch; performance and transient frames remain unmeasured.
+
 - 2026-12-22: Guarded the mobile public catalog against Load more overtaking a queued refresh and against a stale page response settling before effect cleanup. Typecheck, catalog/accessibility checks, and Android/iOS Metro exports passed; device race validation remains open.
 
 - 2026-12-22: Bound public doctor, service, and article detail state to the route ID so a retained screen starts fresh when navigating to another item. Mobile typecheck, catalog/accessibility checks, and Android/iOS Metro exports passed; same-screen navigation device validation remains open.
