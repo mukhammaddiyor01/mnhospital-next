@@ -24,23 +24,26 @@ export function useCatalogList<K extends CatalogKind>(kind: K, filter?: CatalogF
   const [error, setError] = useState<CatalogError | null>(null);
   const requestingNextPage = useRef(false);
   const requestingReload = useRef(false);
+  const requestGeneration = useRef(0);
 
   useEffect(() => {
     const controller = new AbortController();
+    const generation = ++requestGeneration.current;
+    const isCurrent = () => !controller.signal.aborted && generation === requestGeneration.current;
     setLoading(true);
     setError(null);
     fetchList(kind, page, controller.signal, filter)
       .then((result) => {
-        if (controller.signal.aborted) return;
+        if (!isCurrent()) return;
         setItems((current) => mergeById(page === 1 ? [] : current, result.items));
         setTotal(result.total);
         setLastPageSize(result.items.length);
       })
       .catch((cause: unknown) => {
-        if (!controller.signal.aborted) setError(toError(cause));
+        if (isCurrent()) setError(toError(cause));
       })
       .finally(() => {
-        if (!controller.signal.aborted) {
+        if (isCurrent()) {
           requestingNextPage.current = false;
           requestingReload.current = false;
           setLoading(false);
@@ -57,6 +60,8 @@ export function useCatalogList<K extends CatalogKind>(kind: K, filter?: CatalogF
     if (loading && !(replaceCurrentList && requestingNextPage.current)) return;
     requestingReload.current = true;
     if (replaceCurrentList) {
+      // Invalidate a pending page before React runs the effect cleanup.
+      requestGeneration.current += 1;
       setRefreshing(true);
       setPage(1);
     }
@@ -75,7 +80,7 @@ export function useCatalogList<K extends CatalogKind>(kind: K, filter?: CatalogF
     retry: () => reload(false),
     refresh: () => reload(true),
     loadMore: () => {
-      if (loading || error || requestingNextPage.current || !hasMore) return;
+      if (loading || error || requestingNextPage.current || requestingReload.current || !hasMore) return;
       requestingNextPage.current = true;
       setPage((value) => value + 1);
     },

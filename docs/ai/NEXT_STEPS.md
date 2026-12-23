@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-22 public refresh race handoff
+
+The mobile catalog hook now blocks Load more as soon as refresh is queued and discards the old page result even if it settles before React's effect cleanup. Mobile typecheck, catalog/accessibility checks, and Android/iOS Metro bundles passed; the exact race is not covered by the generic harness or a device run. See `TESTING.md`.
+
+Next: use a controlled delayed public response to verify refresh during page-two loading and a rapid Load more tap in Expo Go, then check public unavailable/retry and same-screen detail ID changes. Measure the Doctors list if its VirtualizedList warning repeats before optimizing card rendering. Keep the signed-in standalone preview untouched; private-session, iOS UI, payment handoff, and release gates remain open.
+
 ## 2026-12-22 public detail identity handoff
 
 Doctor, Service, and Article detail content now remounts by route ID. This also resets the Doctor's filtered services and the Service detail's related items and selected tab. Typecheck, catalog/accessibility checks, and separate Android/iOS Metro bundles passed; the updated flow was not run on a device or installed APK. See `TESTING.md`.

@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-22: Closed the same-tick mobile catalog refresh versus Load more gap and invalidated stale page responses before effect cleanup.
+
 - 2026-12-22: Keyed public detail feature content by route ID to prevent a retained screen from carrying the previous item and related state into the next detail.
 
 - 2026-12-22: Observed Doctors second-page append, terminal footer, and page-one pull-to-refresh in Android Expo Go; no app source changed.

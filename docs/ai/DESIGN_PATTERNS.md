@@ -1,5 +1,7 @@
 # Design patterns
 
+Refreshing a mobile public catalog list invalidates the pending request immediately, before React cleans up its effect. Load more also checks the synchronous reload guard, so a rapid second action cannot advance the page while refresh is queued. The backend still decides which published records the new first page contains.
+
 Public doctor, service, and article detail views remount their feature content when the route ID changes. This resets the item's loading/error state and any related list or selected tab before the next ID is rendered. The adapter still fetches by the route ID, and the backend remains the authority for published content.
 
 The active mobile catalog category is placed immediately after All in the horizontal chip list. Changing a filter remounts its results, which resets the chip scroll position; this keeps the active choice visible without imperative scrolling. Category membership and published results remain server decisions.

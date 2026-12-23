@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-22 public catalog refresh race guard
+
+- Source review found a same-tick gap: `refresh()` set the reload ref, but `loadMore()` did not read it before React rendered the new loading state. A pending page response could also settle before effect cleanup. The hook now rejects Load more while a reload is queued and uses a request generation to ignore that stale response immediately.
+- Node 22 mobile typecheck, `test:mobile:catalog`, and `test:mobile:a11y` passed. Separate `EXPO_NO_DOTENV=1` Android (1268 modules) and iOS (1274 modules) Metro exports with blank public URLs passed in removed temporary directories; `git diff --check` passed. The generic catalog harness does not simulate this exact same-tick hook race.
+- No device race, network fault, installed APK, patient session, or backend mutation was tested for this change. A controlled delayed-response device check remains open.
+
 ## 2026-12-22 public detail route identity
 
 - Code review found that a mounted detail screen can retain its previous item's state when the route ID changes before the effect for the new request runs. The Doctor detail also holds a services list whose fetch effect intentionally reads its filter only at mount. Doctor, Service, and Article detail content now remounts by route ID so those states start under the new ID.

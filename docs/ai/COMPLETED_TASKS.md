@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-22: Guarded the mobile public catalog against Load more overtaking a queued refresh and against a stale page response settling before effect cleanup. Typecheck, catalog/accessibility checks, and Android/iOS Metro exports passed; device race validation remains open.
+
 - 2026-12-22: Bound public doctor, service, and article detail state to the route ID so a retained screen starts fresh when navigating to another item. Mobile typecheck, catalog/accessibility checks, and Android/iOS Metro exports passed; same-screen navigation device validation remains open.
 
 - 2026-12-22: Checked public Doctors Load more and pull-to-refresh on Android Expo Go. Page two appended cards and ended without another Load more control; refresh returned the list to page one. Device evidence and remaining gates are in `TESTING.md`.
