@@ -2,6 +2,8 @@
 
 ## Mobile workspace
 
+For isolated public catalog QA, `npm run test:mobile:public-fixture` checks a synthetic fail-once response and delayed second page through the real mobile adapter. To exercise the same fixture in Android Expo Go, run `node scripts/qa-mobile-public-catalog.cjs`, then `adb reverse tcp:9091 tcp:9091` and `adb reverse tcp:8082 tcp:8082`. From `apps/mobile`, start Metro with `EXPO_NO_DOTENV=1 EXPO_PUBLIC_API_URL=http://127.0.0.1:9091/graphql EXPO_PUBLIC_ASSET_URL= npx expo start --localhost --port 8082`. This HTTP URL is accepted only in Expo development mode on that exact loopback host. The fixture has no patient records and rejects Authorization/Cookie headers. Do not use it for private flows or release builds.
+
 Mobile public live chat connects as Guest, including while a patient is signed in. It sends no patient token in the WebSocket URL; the screen tells users that messages appear publicly as Guest. Private doctor messaging remains a separate authenticated flow.
 
 A newer phone-free Android test APK from the 2026-12-10 mobile source is at `apps/mobile/builds/preview-connected-2026-12-11.apk` (Git-ignored, SHA-256 `1f407badfd3cc730ae420166204d7895ee969668fda822ff4fff0072a3d94bdb`). It was built and inspected on 2026-12-11 but has not been installed or tested on a phone. The signed-in Android app still runs the older 2026-12-09 APK. Use an isolated HTTPS backend and disposable accounts before testing account-switch or signup behavior; see `docs/ai/NEXT_STEPS.md`.

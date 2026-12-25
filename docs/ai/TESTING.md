@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-25 synthetic public catalog retry fixture
+
+- `test:mobile:catalog` passed for the release HTTPS guard and development-only `http://127.0.0.1` exception; localhost, LAN HTTP, and URL parameters remain rejected. Mobile TypeScript typecheck passed.
+- `test:mobile:public-fixture` started the synthetic HTTP server on loopback and used the real catalog adapter. The first ranked Services page returned HTTP 503, the next request returned 10 synthetic items of 14, and the delayed second page returned 4 after at least 7.5 seconds. The fixture rejected synthetic Authorization and Cookie headers. No production API, patient data, or mutation was involved.
+- Separate Android (1268 modules) and iOS (1274 modules) `EXPO_NO_DOTENV=1` Metro exports with blank public URLs passed in removed temporary directories. ADB listed no attached device, so Expo Go same-session Retry and refresh-versus-page-two behavior remain unverified. The signed-in standalone APK was untouched.
+
 ## 2026-12-25 public catalog failure state
 
 - Android 13 Samsung SM-A516N ran Expo Go with a deliberately unreachable HTTPS public API URL. Services showed the generic unavailable message and Retry control without displaying transport details. Retry was tapped, but the endpoint rejected immediately, so a visible loading transition or successful retry within that bundle was not established.

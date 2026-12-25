@@ -5,15 +5,16 @@ const ts = require('typescript');
 
 const folder = path.resolve(__dirname, '../apps/mobile/src/features/catalog');
 const env = { EXPO_PUBLIC_API_URL: 'https://api.example.test/graphql' };
-const load = (name, requireDependency) => {
+const load = (name, requireDependency, isDevelopment = false) => {
   const source = fs.readFileSync(path.join(folder, `${name}.ts`), 'utf8');
   const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   const exports = {};
-  new Function('exports', 'require', 'process', output)(exports, requireDependency, { env });
+  new Function('exports', 'require', 'process', '__DEV__', output)(exports, requireDependency, { env }, isDevelopment);
   return exports;
 };
 const model = load('catalogModel');
 const api = load('catalogApi', () => model);
+const devApi = load('catalogApi', () => model, true);
 const assistant = (() => {
   const source = fs.readFileSync(path.resolve(folder, '../assistant/assistantApi.ts'), 'utf8');
   const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
@@ -87,6 +88,11 @@ async function main() {
   // URL rules
   for (const bad of [undefined, 'http://x.test', 'https://u:p@x.test', 'https://x.test?a=1']) {
     assert.throws(() => api.publicApiUrl(bad), api.ApiConfigurationError);
+  }
+  assert.throws(() => api.publicApiUrl('http://127.0.0.1:9091/graphql'), api.ApiConfigurationError);
+  assert.equal(devApi.publicApiUrl('http://127.0.0.1:9091/graphql'), 'http://127.0.0.1:9091/graphql');
+  for (const bad of ['http://localhost:9091/graphql', 'http://192.168.1.2:9091/graphql', 'http://127.0.0.1:9091/graphql?token=x']) {
+    assert.throws(() => devApi.publicApiUrl(bad), devApi.ApiConfigurationError);
   }
   assert.equal(model.resolveAssetUrl('uploads/a.png', 'https://x.test/backend/'), 'https://x.test/backend/uploads/a.png');
   assert.equal(model.resolveAssetUrl('http://x.test/a.png', 'https://x.test'), null);

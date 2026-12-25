@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-25 synthetic public fixture handoff
+
+The public catalog adapter now permits exact `127.0.0.1` HTTP only in Expo development mode. A local fixture and reproducible adapter test cover an initial 503, successful retry, delayed 10+4 pagination, and rejection of Authorization/Cookie headers; release-mode URL checks still require HTTPS. ADB showed no phone, so this is a host integration check, not an Expo Go or APK result. See `TESTING.md` and the README for fixture use.
+
+Next: with Expo Go attached, run the fixture through ADB reverse and verify same-session Retry and pull-to-refresh while page two is delayed. Keep the installed signed-in preview untouched. Then check screen reader and dynamic text, and pursue private-session validation only with isolated HTTPS backend/disposable accounts and a reviewed native build. iOS UI, card payment handoff, and release gates remain open.
+
 ## 2026-12-25 public catalog error handoff
 
 The public list no longer shows Load more while refreshing. Android Expo Go displayed generic unavailable/retry feedback against a deliberately unreachable HTTPS endpoint. A clean development reload with the normal public endpoint restored the catalog; the same-session Retry success and the delayed page-two versus refresh race were not observed. Evidence and limits are in `TESTING.md`. The installed signed-in preview was untouched.

@@ -54,8 +54,10 @@ export function publicApiUrl(value: string | undefined): string {
   } catch {
     throw new ApiConfigurationError('Public API URL is invalid');
   }
-  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
-    throw new ApiConfigurationError('Public API URL must be HTTPS without credentials or parameters');
+  const developmentLoopback = typeof __DEV__ !== 'undefined' && __DEV__
+    && url.protocol === 'http:' && url.hostname === '127.0.0.1';
+  if ((url.protocol !== 'https:' && !developmentLoopback) || url.username || url.password || url.search || url.hash) {
+    throw new ApiConfigurationError('Public API URL must be HTTPS or development loopback, without credentials or parameters');
   }
   return url.toString();
 }

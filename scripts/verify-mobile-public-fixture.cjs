@@ -1,0 +1,57 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const ts = require('typescript');
+const { createPublicCatalogFixture } = require('./qa-mobile-public-catalog.cjs');
+
+function loadCatalogModule(name, dependency, url) {
+  const filename = path.resolve(__dirname, `../apps/mobile/src/features/catalog/${name}.ts`);
+  const source = fs.readFileSync(filename, 'utf8');
+  const code = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  const exports = {};
+  new Function('exports', 'require', 'process', '__DEV__', code)(
+    exports, () => dependency, { env: { EXPO_PUBLIC_API_URL: url } }, true,
+  );
+  return exports;
+}
+
+async function main() {
+  const server = createPublicCatalogFixture();
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const url = `http://127.0.0.1:${server.address().port}/graphql`;
+    const model = loadCatalogModule('catalogModel', undefined, url);
+    const api = loadCatalogModule('catalogApi', model, url);
+    const signal = () => new AbortController().signal;
+    const filter = { order: 'recommended' };
+
+    for (const header of [{ Authorization: 'Bearer synthetic' }, { Cookie: 'qa=synthetic' }]) {
+      const rejected = await fetch(url, { method: 'POST', headers: header });
+      assert.equal(rejected.status, 400);
+    }
+
+    await assert.rejects(api.fetchList('services', 1, signal(), filter), {
+      message: 'Catalog request failed',
+    });
+    const first = await api.fetchList('services', 1, signal(), filter);
+    assert.equal(first.items.length, 10);
+    assert.equal(first.total, 14);
+
+    const started = Date.now();
+    const second = await api.fetchList('services', 2, signal(), filter);
+    assert.equal(second.items.length, 4);
+    assert.ok(Date.now() - started >= 7500);
+    assert.equal(model.mergeById(first.items, second.items).length, 14);
+    process.stdout.write('MOBILE_PUBLIC_FIXTURE_VERIFIED fail-once retry delayed-page\n');
+  } finally {
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+  }
+}
+
+main().catch((error) => {
+  process.stderr.write(`${error.name}: ${error.message}\n`);
+  process.exitCode = 1;
+});
