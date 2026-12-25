@@ -252,7 +252,7 @@ export function CatalogList<T extends { id: string }>({ list, label, renderCard,
       ListFooterComponent={
         <View style={styles.footer}>
           <StateView loading={loading && !refreshing} error={error} onRetry={list.retry} />
-          {!loading && !error && hasMore && <Button label={t('common.loadMore')} onPress={list.loadMore} />}
+          {!loading && !refreshing && !error && hasMore && <Button label={t('common.loadMore')} onPress={list.loadMore} />}
           <View style={styles.stretch}><Footer /></View>
         </View>
       }

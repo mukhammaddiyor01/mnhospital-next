@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-25 public catalog failure state
+
+- Android 13 Samsung SM-A516N ran Expo Go with a deliberately unreachable HTTPS public API URL. Services showed the generic unavailable message and Retry control without displaying transport details. Retry was tapped, but the endpoint rejected immediately, so a visible loading transition or successful retry within that bundle was not established.
+- After restarting Expo Go with a cleared Metro cache and the normal public HTTPS endpoint, Home showed 14 services and 16 doctors and Services showed a public card. This confirms recovery after a development bundle restart, not recovery by Retry in the same session. The signed-in standalone APK and private backend operations were untouched.
+- The public list view now hides Load more while `refreshing` is true; that exact button transition was not observed on the device. Node 22 mobile typecheck, catalog and accessibility checks passed. Separate Android (1268 modules) and iOS (1274 modules) `EXPO_NO_DOTENV=1` Metro exports with blank public URLs passed in removed temporary directories. Metro, ADB reverse, and temporary captures were cleaned up.
+
 ## 2026-12-23 public doctor detail and list render
 
 - Android 13 Samsung SM-A516N ran current source in Expo Go against the public HTTPS API. Two read-only public doctor IDs opened in sequence via detail deep links; after navigation settled, the second doctor's name and photo replaced the first. The immediate capture still showed the first route while Android/Expo handled the new link, so a frame-by-frame guarantee against transient old content is not claimed.

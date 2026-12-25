@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-25 public catalog error handoff
+
+The public list no longer shows Load more while refreshing. Android Expo Go displayed generic unavailable/retry feedback against a deliberately unreachable HTTPS endpoint. A clean development reload with the normal public endpoint restored the catalog; the same-session Retry success and the delayed page-two versus refresh race were not observed. Evidence and limits are in `TESTING.md`. The installed signed-in preview was untouched.
+
+Next: use a controlled public endpoint or fixture that can fail once then succeed to verify the same-session Retry action, and delay page two to observe refresh winning that race. Then check screen reader and dynamic text. Keep private-session validation on an isolated HTTPS backend with disposable accounts and a reviewed native build; iOS UI, card payment handoff, and release gates remain open.
+
 ## 2026-12-23 public doctor list handoff
 
 The Doctors card now skips renders for unchanged item references on page append. Catalog regression, mobile typecheck, accessibility check, and Android/iOS Metro exports passed. Expo Go showed the Doctors list and the settled switch between two public doctor detail IDs; no performance measurement or transient-frame proof was made. See `TESTING.md`. The signed-in standalone preview remains untouched.

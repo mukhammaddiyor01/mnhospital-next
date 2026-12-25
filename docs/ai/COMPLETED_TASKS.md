@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-25: Matched the public Load more control to refresh state and exercised a generic unavailable screen on Android Expo Go. Normal public catalog returned after a clean development reload; same-session retry recovery and refresh-race device checks remain open.
+
 - 2026-12-23: Reduced redundant Doctors card rendering during pagination by memoizing the card and checking that page append retains existing item references. Android Expo Go showed the list and a settled public detail ID switch; performance and transient frames remain unmeasured.
 
 - 2026-12-22: Guarded the mobile public catalog against Load more overtaking a queued refresh and against a stale page response settling before effect cleanup. Typecheck, catalog/accessibility checks, and Android/iOS Metro exports passed; device race validation remains open.

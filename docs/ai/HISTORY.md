@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-25: Hid public Load more during refresh and checked Android Expo Go's generic unavailable/retry presentation with a deliberately unreachable public endpoint.
+
 - 2026-12-23: Memoized the public Doctors card to skip work for unchanged pagination items; checked the settled detail deep-link switch and Doctors list on Android Expo Go.
 
 - 2026-12-22: Closed the same-tick mobile catalog refresh versus Load more gap and invalidated stale page responses before effect cleanup.

@@ -1,5 +1,7 @@
 # Design system
 
+The public mobile list hides Load more while pull-to-refresh is active. Its controller already blocks the action; the visible control now follows the same pending state.
+
 On mobile category lists, the selected chip stays next to All after a filter change so the active filter remains visible when the horizontal list resets. The selected state is shown by the existing chip color and accessibility state.
 
 The mobile Services, Doctors, and Articles category chips use the complete localized public enum set shared with web. A filter remains visible even when its matching records are beyond the first list page; an empty server result still uses the normal empty state.
