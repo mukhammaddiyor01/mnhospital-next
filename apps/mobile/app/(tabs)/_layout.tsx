@@ -57,6 +57,7 @@ export default function TabsLayout() {
                 // Let labels wrap when the system text size grows.
                 tabBarLabel: ({ focused }) => (
                   <Text
+                    maxFontSizeMultiplier={1.5}
                     numberOfLines={2}
                     style={[styles.label, { color: focused ? theme.primary : theme.muted }]}
                   >

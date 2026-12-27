@@ -1,5 +1,13 @@
 # Testing
 
+## 2026-12-27 public search pagination, detail, and 2.0x Android text
+
+- The credential-rejecting loopback fixture now serves matching synthetic public `getService`, `getDoctor`, and `getArticle` detail items, with no real backend forwarding. Node 22.20.0 `npm run test:mobile:public-fixture` passed its list, page-two, empty, retry, detail, missing-item, and credential-boundary assertions. This adapter harness is not a device result.
+- Android 13 Samsung SM-A516N, Expo Go, font scale 1.0: tapping the global header search icon with `QA` opened the public Services search. Tapping the first synthetic service opened its detail with the matching title; Back returned to search. After scrolling to the tenth result, Load more appended `QA public service 11`. Scrolling to the footer showed no second Load more button. The source was the local synthetic fixture over ADB reverse, not a live API or installed APK.
+- A temporary 2.0x font scale on the Home screen showed the compact six-tab names splitting midword before the fix. With `maxFontSizeMultiplier={1.5}` on the tab labels, a settled 2.0x Android screenshot showed Home, Care, Doctor, Read, Appts, and Help on one line. The same cap was applied to the two constrained single-line search inputs. A second 2.0x run opened `/search` with `QA`; the search field, horizontally scrollable category chips, and first synthetic service card were visible. One intermediate screenshot caught Metro's blank reload screen and was not counted as a layout result.
+- The phone's original font scale 1.0 was restored and read back after each temporary run. The fixture, Metro, and only the 9091/8082 ADB reverse ports were stopped/removed. The signed-in preview APK and private data were untouched. TalkBack spoken behavior, narrow Android layout, iOS UI, and live HTTPS backend matching remain unverified.
+- After the final source edit, Node 22.20.0 mobile typecheck, catalog, localization (356 keys), source-level accessibility, and public-fixture checks passed; `git diff --check` passed. Separate offline Android (1272 modules) and iOS (1278 modules) Metro exports with blank public URL shell variables passed. Exports are bundle checks, not native installs or iOS UI validation.
+
 ## 2026-12-27 public search Android QA fixture
 
 - The existing anonymous loopback fixture was extended with synthetic Services (11), Doctors (2), and Articles (2) for `QA`, empty results for `missing`, and fail-once HTTP 503 for `QA retry`. It still rejects Authorization/Cookie headers and does not forward requests to a real backend. Node 22.20.0 `npm run test:mobile:public-fixture` passed, including each category, page two, empty, retry, and credential rejection; `npm run mobile:typecheck` passed.

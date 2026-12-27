@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-27 public search pagination and large-text handoff
+
+Android Expo Go on the synthetic anonymous fixture now confirms header-icon navigation, a Service result opening its detail page, Services Load more adding result 11 after the first 10, and no further Load more after the total. The fixture's direct item responses were added and tested. At temporary 2.0x system text, the six bottom tab names originally split midword; the constrained tab labels and search inputs now cap at 1.5x, while the search screen and cards retain larger system text. A settled Android screenshot showed full tab names and a visible search result at 2.0x; the original phone setting 1.0 was restored. See `TESTING.md`.
+
+Next: check TalkBack spoken focus order and loading/empty/error announcements with user assistance; check 2.0x on a narrower Android screen or emulator and iOS VoiceOver/Dynamic Type. Verify anonymous search matching against a reachable HTTPS public API separately from this fixture. Private-session tests still need an isolated HTTPS backend, disposable accounts, and a reviewed native build; card-payment handoff and release gates remain open. Preserve the signed-in preview APK.
+
 ## 2026-12-27 public search device QA handoff
 
 The anonymous synthetic fixture now covers Services, Doctors, and Articles search, empty results, first-page retry recovery, and Services page two. Android Expo Go showed header keyboard submission, all three category results, clear-to-prompt, an empty Articles search, and a Services HTTP 503 followed by same-screen Retry recovery. The screen's search icon submitted the empty-result term. The header icon, result-to-detail navigation, and pagination were not observed; Expo Go switched to another project during the scroll attempt. See `TESTING.md`.

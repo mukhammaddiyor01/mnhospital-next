@@ -55,6 +55,12 @@ async function main() {
     assert.equal(searchSecondPage.items.length, 1);
     const empty = await api.fetchList('articles', 1, signal(), { text: 'missing' });
     assert.deepEqual(empty, { items: [], total: 0 });
+    for (const kind of ['services', 'doctors', 'articles']) {
+      const firstItem = (await api.fetchList(kind, 1, signal(), { text: 'QA' })).items[0];
+      const detail = await api.fetchItem(kind, firstItem.id, signal());
+      assert.equal(detail.id, firstItem.id);
+    }
+    await assert.rejects(api.fetchItem('services', 'f'.repeat(24), signal()));
     await assert.rejects(api.fetchList('services', 1, signal(), { text: 'QA retry' }));
     assert.equal((await api.fetchList('services', 1, signal(), { text: 'QA retry' })).total, 11);
     process.stdout.write('MOBILE_PUBLIC_FIXTURE_VERIFIED retry delayed-page cross-catalog-search\n');

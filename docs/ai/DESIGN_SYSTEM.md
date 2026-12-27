@@ -1,5 +1,7 @@
 # Design system
 
+At Android 2.0x text, even the compact six-tab labels split midword at full scale. Their visible text and the two single-line search inputs now cap scaling at 1.5x within those constrained controls; the rest of the screen still follows system text size, and each tab keeps its full accessibility name. The search category row remains horizontally scrollable. Android Expo Go checked Home tabs and the search header/results at 2.0x; narrow devices, TalkBack speech, and iOS Dynamic Type remain separate checks.
+
 The mobile tab bar and the scrollable page's bottom reserve now grow together with system font scale: 64/220 points at 1.0, 84/240 at 1.5, and 104/260 at 2.0. The assistant dock uses the same tab-bar height. The 1.5x design was observed on Android; 2.0x layout and smaller screens still need a stable device or emulator check.
 
 At larger system text sizes, the mobile bottom tab bar grows from 64 to 84 points and its labels scale instead of shrinking to fit. Compact EN/KR/UZ visible labels keep six destinations readable; each tab retains its full localized accessibility label. The assistant dock follows the same bar height so it stays above the navigation controls.

@@ -60,6 +60,7 @@ export function AppHeader() {
           </Pressable>
           <TextInput
             accessibilityLabel={t('search.all')}
+            maxFontSizeMultiplier={1.5}
             maxLength={50}
             onChangeText={setQuery}
             onSubmitEditing={submitSearch}

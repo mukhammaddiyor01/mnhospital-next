@@ -88,6 +88,7 @@ export function SearchBar({ value, placeholder, onSubmit }: {
       </Pressable>
       <TextInput
         accessibilityLabel={placeholder}
+        maxFontSizeMultiplier={1.5}
         maxLength={50}
         onChangeText={setDraft}
         onSubmitEditing={submit}

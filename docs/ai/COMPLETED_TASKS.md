@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-27: Verified Android Expo Go public search header-icon navigation, synthetic Service detail, and 10-to-11 pagination; extended fixture item responses. Corrected six-tab label splitting at 2.0x and observed full labels plus the search screen at that scale, restoring the phone setting afterward.
+
 - 2026-12-27: Extended the credential-rejecting public QA fixture across mobile search categories and verified Android Expo Go keyboard submission, category switching, clear/empty, and same-screen retry. Kept pagination, detail, large text, and screen-reader device checks open.
 
 - 2026-12-27: Added one public mobile search route for Services, Doctors, and Articles, wired header keyboard/icon actions, and reused bounded anonymous catalog queries with category-specific pagination and retry. Typecheck, catalog/localization checks, and Android/iOS Metro exports passed; device and live search checks remain open.

@@ -56,6 +56,22 @@ function createPublicCatalogFixture() {
         send(response, 400, {});
         return;
       }
+      const detailKind = [
+        ['getService', searchServices],
+        ['getDoctor', searchDoctors],
+        ['getArticle', searchArticles],
+      ].find(([name]) => new RegExp(`\\b${name}\\s*\\(`).test(operation.query));
+      if (detailKind) {
+        const [field, records] = detailKind;
+        const id = operation.variables?.id;
+        if (typeof id !== 'string' || !/^[a-f\d]{24}$/i.test(id)) {
+          send(response, 400, {});
+          return;
+        }
+        const item = records.find((record) => record._id === id);
+        send(response, 200, { data: { [field]: item ?? null } });
+        return;
+      }
       const input = operation.variables?.input;
       if (typeof operation.query !== 'string' || !Number.isSafeInteger(input?.page)) {
         send(response, 400, {});
