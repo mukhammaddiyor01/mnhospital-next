@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-27 public card accessibility handoff
+
+Public catalog card titles now wrap and decorative photo initials are excluded from accessibility focus. Mobile typecheck, the existing source-level accessibility check, and Android/iOS Metro exports passed; device font scaling and screen-reader order have not been observed for this change. See `TESTING.md`. The signed-in preview APK was untouched.
+
+Next: with Expo Go available, temporarily test the Services, Doctors, and Articles lists at larger system text, restore the phone's original font scale, and verify titles, search, chips, and bottom navigation remain usable. Check TalkBack focus order and announcements separately with user assistance; do not infer those from the source-level script. Keep the isolated HTTPS backend/disposable account gate for private flows, plus iOS UI, card-payment handoff, and release accessibility review.
+
 ## 2026-12-27 catalog request guard handoff
 
 The public catalog request guard has a deterministic regression for immediate stale-page invalidation, duplicate next-page rejection, and aborted responses. Typecheck and Android/iOS Metro exports passed. On a repeated physical Android Expo Go fixture run, refresh showed its spinner during delayed pagination and the settled list ended at page one with Load more visible. See `TESTING.md` for the observed sequence and limits. The installed signed-in preview was untouched.

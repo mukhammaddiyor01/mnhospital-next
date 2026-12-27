@@ -36,7 +36,7 @@ export function ServiceSlide({ service, detailed }: { service: Service; detailed
     <GlassSurface style={styles.card}>
       <Photo uri={service.image} name={service.title} variant="hero" />
       {service.type && <Badge>{label(service.type)}</Badge>}
-      <Text numberOfLines={1} style={[styles.heading, { color: theme.navy }]}>{service.title}</Text>
+      <Text style={[styles.heading, { color: theme.navy }]}>{service.title}</Text>
       <Text numberOfLines={2} style={[styles.body, styles.twoLines, { color: theme.text }]}>{service.description}</Text>
       {/* The catalog page also lists the doctor, duration and price. */}
       {detailed && (
@@ -71,7 +71,7 @@ export function DoctorSlide({ doctor, active }: { doctor: Doctor; active: boolea
       {/* Like the website, only the centered portrait shows its details. */}
       <View style={[styles.details, { opacity: active ? 1 : 0 }]}>
         <Text style={[styles.small, { color: theme.primary }]}>{label(doctor.specialty)}</Text>
-        <Text numberOfLines={1} style={[styles.heading, { color: theme.navy }]}>{doctor.name}</Text>
+        <Text style={[styles.heading, { color: theme.navy }]}>{doctor.name}</Text>
         <Text style={[styles.small, { color: theme.muted }]}>{doctor.experience ?? 0} {t('home.doctor.years')}</Text>
         <Button label={t('home.doctor.book')} onPress={() => router.push(`/doctor/${doctor.id}`)} />
       </View>
@@ -89,7 +89,7 @@ export function ArticleSlide({ article }: { article: Article }) {
         {article.category ? <Badge>{label(article.category)}</Badge> : <View />}
         <Count icon="heart-outline" value={article.likes} />
       </View>
-      <Text numberOfLines={1} style={[styles.heading, { color: theme.navy }]}>{article.title}</Text>
+      <Text style={[styles.heading, { color: theme.navy }]}>{article.title}</Text>
       <Text numberOfLines={2} style={[styles.body, styles.twoLines, { color: theme.text }]}>{article.paragraphs[0]}</Text>
       <More label={t('article.read')} href={`/article/${article.id}`} />
     </GlassSurface>

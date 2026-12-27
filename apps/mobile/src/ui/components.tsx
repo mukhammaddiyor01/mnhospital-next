@@ -167,12 +167,12 @@ export function Photo({ uri, name, variant }: {
 
   if (!uri || failed) {
     return (
-      <View style={[frame, styles.center]}>
+      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[frame, styles.center]}>
         <Text style={[styles.title, { color: theme.primary }]}>{name.slice(0, 1).toUpperCase()}</Text>
       </View>
     );
   }
-  return <Image onError={() => setFailed(true)} source={{ uri }} style={frame} />;
+  return <Image accessible={false} onError={() => setFailed(true)} source={{ uri }} style={frame} />;
 }
 
 export function Card({ children, onPress }: { children: ReactNode; onPress?: () => void }) {

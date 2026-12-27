@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-27: Let public service, doctor, and article card titles wrap for larger text and hid decorative photo initials from accessibility focus. Mobile typecheck, source-level accessibility check, and Android/iOS Metro exports passed; device large-text and TalkBack checks remain open.
+
 - 2026-12-27: Consolidated public catalog request sequencing in a testable feature guard and verified delayed-page invalidation, same-tick duplicate blocking, and aborted-response rejection with a deterministic regression. Android/iOS Metro exports and mobile typecheck passed. Android Expo Go showed refresh winning a delayed Services page-two sequence, leaving page one and Load more visible.
 
 - 2026-12-27: Verified same-session public Retry recovery and ordinary second-page append on Android Expo Go using the synthetic fixture. The delayed page-two versus refresh device result remains inconclusive because the foreground changed before final inspection.

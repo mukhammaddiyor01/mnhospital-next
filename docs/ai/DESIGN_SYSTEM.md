@@ -1,5 +1,7 @@
 # Design system
 
+Public service, doctor, and article card titles now wrap instead of being cut to one line. Card height can grow with the system text size; previews may still shorten descriptions. The photo fallback initial and loaded catalog photos are decorative because the nearby title or named link identifies the item. React Native's [Text](https://reactnative.dev/docs/text) applies system font scaling by default and `numberOfLines` truncates rendered lines; actual large-text and screen-reader behavior still needs device checks.
+
 The public mobile list hides Load more while pull-to-refresh is active. Its controller already blocks the action; the visible control now follows the same pending state.
 
 On mobile category lists, the selected chip stays next to All after a filter change so the active filter remains visible when the horizontal list resets. The selected state is shown by the existing chip color and accessibility state.

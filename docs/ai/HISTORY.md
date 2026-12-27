@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-27: Removed one-line public card title truncation and excluded decorative catalog photos from accessibility focus, leaving device accessibility validation open.
+
 - 2026-12-27: Made the public catalog refresh and pagination request guard directly testable and observed refresh winning the delayed-page sequence on Android Expo Go, without changing server authority or private flows.
 
 - 2026-12-27: Observed public fixture Retry recovery and Services page-two append on Android Expo Go; retained the unverified refresh-race gate.

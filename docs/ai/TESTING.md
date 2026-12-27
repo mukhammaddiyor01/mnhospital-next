@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-27 public card text accessibility
+
+- Public service, doctor, and article card titles no longer use one-line truncation. Decorative catalog photos and fallback initials are excluded from accessibility focus; the named doctor image links retain their explicit labels. No API, patient data, or business rule changed.
+- Node 22.20.0 `npm run mobile:typecheck` and `npm run test:mobile:a11y` passed. The existing accessibility script checks shared source semantics; it does not simulate TalkBack or font scaling. Separate Android and iOS `EXPO_OFFLINE=1 EXPO_NO_DOTENV=1` Metro exports with blank public URL shell variables passed. `git diff --check` passed.
+- USB ADB detected the Android phone at its existing `font_scale` 1.0. Its font setting was not changed, and no new Expo Go screen-reader or 1.5x text check was performed. The installed signed-in preview APK was untouched. Android/iOS Metro exports are bundle checks, not installed-app results.
+
 ## 2026-12-27 catalog request guard
 
 - Extracted the existing public catalog request sequencing into a feature-owned guard and added a deterministic regression: a pending second page becomes stale immediately when refresh is queued, a same-tick Load more is rejected, the refreshed request is accepted, and an aborted request is rejected. `npm run test:mobile:catalog` passed (`MOBILE_CATALOG_VERIFIED`); Node 22.20.0 `npm run mobile:typecheck` passed.
