@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-27: Reworked mobile bottom-tab labels for system text scaling with compact EN/KR/UZ display names, full accessibility names, a taller large-text bar, and a matching assistant-dock offset. Android Expo Go 1.5x and restored 1.0 layouts, localization/type checks, and Android/iOS Metro exports passed; TalkBack and iOS UI remain open.
+
 - 2026-12-27: Let public service, doctor, and article card titles wrap for larger text and hid decorative photo initials from accessibility focus. Mobile typecheck, source-level accessibility check, and Android/iOS Metro exports passed; device large-text and TalkBack checks remain open.
 
 - 2026-12-27: Consolidated public catalog request sequencing in a testable feature guard and verified delayed-page invalidation, same-tick duplicate blocking, and aborted-response rejection with a deterministic regression. Android/iOS Metro exports and mobile typecheck passed. Android Expo Go showed refresh winning a delayed Services page-two sequence, leaving page one and Load more visible.

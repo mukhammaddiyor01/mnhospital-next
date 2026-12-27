@@ -1,5 +1,7 @@
 # Design system
 
+At larger system text sizes, the mobile bottom tab bar grows from 64 to 84 points and its labels scale instead of shrinking to fit. Compact EN/KR/UZ visible labels keep six destinations readable; each tab retains its full localized accessibility label. The assistant dock follows the same bar height so it stays above the navigation controls.
+
 Public service, doctor, and article card titles now wrap instead of being cut to one line. Card height can grow with the system text size; previews may still shorten descriptions. The photo fallback initial and loaded catalog photos are decorative because the nearby title or named link identifies the item. React Native's [Text](https://reactnative.dev/docs/text) applies system font scaling by default and `numberOfLines` truncates rendered lines; actual large-text and screen-reader behavior still needs device checks.
 
 The public mobile list hides Load more while pull-to-refresh is active. Its controller already blocks the action; the visible control now follows the same pending state.

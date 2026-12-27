@@ -7,16 +7,16 @@ import { AssistantDock } from '../../src/features/assistant/AssistantDock';
 import { useMobileLocalization } from '../../src/features/localization/MobileLocalizationProvider';
 import { AppHeader } from '../../src/ui/AppHeader';
 import { Background, GlassSurface } from '../../src/ui/glass';
-import { ScrollProvider, TAB_BAR_HEIGHT } from '../../src/ui/page';
+import { ScrollProvider, useTabBarHeight } from '../../src/ui/page';
 import { useTheme } from '../../src/ui/theme';
 
 const tabs = [
-  { name: 'index', key: 'nav.home', icon: 'home-outline' },
-  { name: 'services', key: 'nav.services', icon: 'medkit-outline' },
-  { name: 'doctors', key: 'nav.doctors', icon: 'people-outline' },
-  { name: 'articles', key: 'nav.articles', icon: 'newspaper-outline' },
-  { name: 'appointments', key: 'nav.appointments', icon: 'calendar-outline' },
-  { name: 'contact', key: 'nav.contact', icon: 'headset-outline' },
+  { name: 'index', key: 'nav.home', tabKey: 'nav.tabHome', icon: 'home-outline' },
+  { name: 'services', key: 'nav.services', tabKey: 'nav.tabServices', icon: 'medkit-outline' },
+  { name: 'doctors', key: 'nav.doctors', tabKey: 'nav.tabDoctors', icon: 'people-outline' },
+  { name: 'articles', key: 'nav.articles', tabKey: 'nav.tabArticles', icon: 'newspaper-outline' },
+  { name: 'appointments', key: 'nav.appointments', tabKey: 'nav.tabAppointments', icon: 'calendar-outline' },
+  { name: 'contact', key: 'nav.contact', tabKey: 'nav.tabContact', icon: 'headset-outline' },
 ] as const;
 // Reached from links; they keep the header, navbar and assistant buttons.
 const hidden = ['service/[id]', 'doctor/[id]', 'article/[id]', 'about', 'visit-guide', 'my-page', 'register', 'checkout/[id]', 'reports', 'notifications', 'live-chat', 'payments',
@@ -26,6 +26,7 @@ export default function TabsLayout() {
   const theme = useTheme();
   const { t } = useMobileLocalization();
   const insets = useSafeAreaInsets();
+  const tabBarHeight = useTabBarHeight();
   return (
     <ScrollProvider>
       <View style={styles.fill}>
@@ -39,29 +40,27 @@ export default function TabsLayout() {
             tabBarActiveTintColor: theme.primary,
             tabBarInactiveTintColor: theme.muted,
             tabBarActiveBackgroundColor: theme.primarySoft,
-            tabBarAllowFontScaling: false,
+            tabBarAllowFontScaling: true,
             tabBarLabelPosition: 'below-icon',
             tabBarItemStyle: styles.item,
             tabBarBackground: () => <GlassSurface bar round={radius.pill} style={StyleSheet.absoluteFill} />,
-            tabBarStyle: [styles.bar, { bottom: insets.bottom + spacing.sm }],
+            tabBarStyle: [styles.bar, { bottom: insets.bottom + spacing.sm, height: tabBarHeight }],
           }}
         >
-          {tabs.map(({ name, key, icon }) => (
+          {tabs.map(({ name, key, tabKey, icon }) => (
             <Tabs.Screen
               key={name}
               name={name}
               options={{
                 title: t(key),
                 tabBarAccessibilityLabel: t(key),
-                // Six labels share a phone width, so long ones shrink instead of being cut.
+                // Let labels wrap when the system text size grows.
                 tabBarLabel: ({ focused }) => (
                   <Text
-                    adjustsFontSizeToFit
-                    allowFontScaling={false}
-                    numberOfLines={1}
+                    numberOfLines={2}
                     style={[styles.label, { color: focused ? theme.primary : theme.muted }]}
                   >
-                    {t(key)}
+                    {t(tabKey)}
                   </Text>
                 ),
                 tabBarIcon: ({ focused }) => <Ionicons color={focused ? theme.primary : theme.muted} name={icon} size={20} />,
@@ -85,8 +84,8 @@ const styles = StyleSheet.create({
   scene: { backgroundColor: 'transparent' },
   gone: { display: 'none' },
   // The bar floats over content; screens reserve room with `BOTTOM_SPACE`.
-  bar: { position: 'absolute', marginHorizontal: spacing.sm, height: TAB_BAR_HEIGHT, paddingHorizontal: spacing.xs,
+  bar: { position: 'absolute', marginHorizontal: spacing.sm, paddingHorizontal: spacing.xs,
     paddingTop: spacing.xs, paddingBottom: spacing.xs, borderTopWidth: 0, backgroundColor: 'transparent', elevation: 0 },
   item: { borderRadius: radius.card, overflow: 'hidden' },
-  label: { fontSize: 10, fontWeight: '700', alignSelf: 'stretch', textAlign: 'center' },
+  label: { fontSize: 11, fontWeight: '700', alignSelf: 'stretch', textAlign: 'center' },
 });

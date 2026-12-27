@@ -5,7 +5,7 @@ import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { spacing, type } from '@mnhospital/design-tokens';
 import { GlassSurface } from '../../ui/glass';
-import { TAB_BAR_HEIGHT, useScrollState } from '../../ui/page';
+import { useScrollState, useTabBarHeight } from '../../ui/page';
 import { useTheme } from '../../ui/theme';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
 import { AssistantSheet } from './AssistantSheet';
@@ -24,6 +24,7 @@ export function AssistantDock() {
   const theme = useTheme();
   const { t } = useMobileLocalization();
   const insets = useSafeAreaInsets();
+  const tabBarHeight = useTabBarHeight();
   const { scrolled, far, top, report } = useScrollState();
   const keyboard = useKeyboardOpen();
   const path = usePathname();
@@ -62,7 +63,7 @@ export function AssistantDock() {
   return (
     <>
       {!keyboard && (
-        <View pointerEvents="box-none" style={[styles.dock, { bottom: insets.bottom + spacing.sm + TAB_BAR_HEIGHT + 12 }]}>
+        <View pointerEvents="box-none" style={[styles.dock, { bottom: insets.bottom + spacing.sm + tabBarHeight + 12 }]}>
           {far && (
             <Pressable accessibilityLabel={t('common.top')} accessibilityRole="button" onPress={() => top.current?.()}>
               <GlassSurface round={22} style={styles.small}><Ionicons color={theme.primary} name="arrow-up" size={20} /></GlassSurface>

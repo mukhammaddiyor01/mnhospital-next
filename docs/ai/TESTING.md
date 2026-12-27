@@ -1,5 +1,12 @@
 # Testing
 
+## 2026-12-27 Android large-text bottom navigation
+
+- USB ADB detected Android 13 Samsung SM-A516N with initial system `font_scale` 1.0. Current source ran in Expo Go against the local synthetic public catalog fixture. At temporary `font_scale` 1.5, Services hero, search, category chips, More filters, and a synthetic service card remained visible and scrollable. Doctors and Articles hero, filter, retry, and bottom tabs rendered; the fixture does not serve those catalog queries, so their card layouts were not checked.
+- Before the fix, six bottom-tab names were fixed at a small font. Allowing scaling and two lines alone split words mid-letter at 1.5. The final compact EN/KR/UZ tab labels were observed on the device at 1.5 without those splits; the bar grew and the assistant buttons stayed above it. At restored 1.0, the shorter tab labels and normal-height bar rendered. An Android UI hierarchy dump exposed the full English accessibility labels Home, Services, Doctors, Articles, Appointments, and Contact, but this does **not** verify TalkBack spoken order or announcements.
+- The original `font_scale` 1.0 was restored and checked after the temporary device runs. Metro, local fixture, ADB reverse, and temporary screenshots/XML were removed. The installed signed-in preview APK and private data were untouched.
+- Node 22.20.0 mobile typecheck, `test:mobile:localization` (353 keys), and the source-level `test:mobile:a11y` passed. Separate Android and iOS `EXPO_OFFLINE=1 EXPO_NO_DOTENV=1` Metro exports with blank public URL shell variables passed. These are bundle checks, not an installed native build or iOS UI check; 2.0x text, smaller screens, TalkBack, and VoiceOver remain open.
+
 ## 2026-12-27 public card text accessibility
 
 - Public service, doctor, and article card titles no longer use one-line truncation. Decorative catalog photos and fallback initials are excluded from accessibility focus; the named doctor image links retain their explicit labels. No API, patient data, or business rule changed.

@@ -18,6 +18,8 @@ for (const { code } of languageOptions) {
   for (const key of copyKeys) assert.ok(translate(code, key)?.trim(), `${code}.${key} must not be empty`);
 }
 assert.equal(translate('ko', 'tabs.services'), '진료 서비스');
+assert.equal(translate('ko', 'nav.tabServices'), '진료');
+assert.equal(translate('uz', 'nav.tabDoctors'), 'Doktor');
 assert.equal(translate('uz', 'common.retry'), 'Qayta urinish');
 assert.equal(enumLabel('uz', 'CARDIOLOGIST'), 'Kardiolog');
 assert.equal(enumLabel('en', 'NEW_VALUE'), 'NEW VALUE');

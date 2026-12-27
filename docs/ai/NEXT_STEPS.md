@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-27 large-text navigation handoff
+
+Android Expo Go at temporary 1.5x system text exposed split bottom-tab names. The tab bar now grows for larger text, shows compact localized EN/KR/UZ labels, and keeps the full labels in its accessibility metadata. The assistant dock follows its height. The final 1.5x and restored 1.0 layouts were observed; validation details and limits are in `TESTING.md`. The signed-in preview APK was untouched.
+
+Next: check TalkBack focus order and loading/empty/error announcements with a user-assisted device session. Then test 2.0x text and a narrower Android screen or emulator, plus iOS VoiceOver/Dynamic Type. Keep private-session checks on an isolated HTTPS backend with disposable accounts and a reviewed native build; card-payment handoff and release accessibility review remain open.
+
 ## 2026-12-27 public card accessibility handoff
 
 Public catalog card titles now wrap and decorative photo initials are excluded from accessibility focus. Mobile typecheck, the existing source-level accessibility check, and Android/iOS Metro exports passed; device font scaling and screen-reader order have not been observed for this change. See `TESTING.md`. The signed-in preview APK was untouched.

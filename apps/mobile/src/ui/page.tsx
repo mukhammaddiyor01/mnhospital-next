@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
-import { ScrollView, StyleSheet, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { useIsFocused } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { spacing } from '@mnhospital/design-tokens';
@@ -9,6 +9,10 @@ export const HEADER_HEIGHT = 112;
 export const TAB_BAR_HEIGHT = 64;
 // Navbar plus the two floating assistant buttons, so the last footer line stays reachable.
 export const BOTTOM_SPACE = 220;
+
+export function useTabBarHeight() {
+  return useWindowDimensions().fontScale >= 1.3 ? 84 : TAB_BAR_HEIGHT;
+}
 
 type ScrollToTop = () => void;
 const ScrollContext = createContext<{
