@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-27: Observed public fixture Retry recovery and Services page-two append on Android Expo Go; retained the unverified refresh-race gate.
+
 - 2026-12-25: Added a loopback-only Expo development catalog fixture and adapter integration test for recoverable public failure and delayed pagination.
 
 - 2026-12-25: Hid public Load more during refresh and checked Android Expo Go's generic unavailable/retry presentation with a deliberately unreachable public endpoint.

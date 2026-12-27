@@ -1,5 +1,12 @@
 # Testing
 
+## 2026-12-27 synthetic public catalog on Android Expo Go
+
+- USB ADB detected Android 13 Samsung SM-A516N. Expo Go loaded the local synthetic fixture through `adb reverse` for Metro port 8082 and catalog port 9091. The first Services request returned HTTP 503; the device showed the generic unavailable state and Retry. Tapping Retry in the **same Expo Go session** showed `QA public service 1` without restarting Metro or the app.
+- The first page contained 10 synthetic services. Tapping Load more appended `QA public service 11` on the device. This confirms the ordinary second-page transition for the fixture, separately from the host adapter test.
+- A delayed Load more followed by pull-to-refresh showed the refresh spinner. The foreground then changed to another app before the final Services list could be inspected, so stale-page rejection in this device race remains **unverified**. Do not treat the earlier host adapter check as that race result.
+- This was a development Expo Go public-data check, not a standalone APK, live API, iOS, screen-reader, or patient-session test. No credentials, private data, or mutations were used. The installed signed-in preview APK was untouched.
+
 ## 2026-12-25 synthetic public catalog retry fixture
 
 - `test:mobile:catalog` passed for the release HTTPS guard and development-only `http://127.0.0.1` exception; localhost, LAN HTTP, and URL parameters remain rejected. Mobile TypeScript typecheck passed.

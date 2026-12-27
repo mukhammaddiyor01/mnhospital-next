@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-27 Android fixture handoff
+
+Android Expo Go now confirms same-session public Retry recovery after the fixture's HTTP 503 and ordinary Services Load more from 10 to 11 synthetic cards. The delayed page-two versus refresh attempt showed the refresh spinner but lost the final view when the foreground changed to another app; the race remains open. See `TESTING.md` for the exact evidence. The signed-in preview APK was untouched.
+
+Next: repeat the delayed page-two versus refresh check with a stationary device and verify the final list stays at page one after the delayed response. Then check public screen-reader and dynamic-text behavior. Private-session validation still needs an isolated HTTPS backend, disposable accounts, and a reviewed native build; iOS UI, card-payment handoff, and release gates remain open.
+
 ## 2026-12-25 synthetic public fixture handoff
 
 The public catalog adapter now permits exact `127.0.0.1` HTTP only in Expo development mode. A local fixture and reproducible adapter test cover an initial 503, successful retry, delayed 10+4 pagination, and rejection of Authorization/Cookie headers; release-mode URL checks still require HTTPS. ADB showed no phone, so this is a host integration check, not an Expo Go or APK result. See `TESTING.md` and the README for fixture use.

@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-27: Verified same-session public Retry recovery and ordinary second-page append on Android Expo Go using the synthetic fixture. The delayed page-two versus refresh device result remains inconclusive because the foreground changed before final inspection.
+
 - 2026-12-25: Added a development-only loopback public catalog fixture and reproducible adapter integration check for fail-once retry, delayed page two, and credential-header rejection. Release HTTPS restrictions remain tested; device race validation remains open.
 
 - 2026-12-25: Matched the public Load more control to refresh state and exercised a generic unavailable screen on Android Expo Go. Normal public catalog returned after a clean development reload; same-session retry recovery and refresh-race device checks remain open.
