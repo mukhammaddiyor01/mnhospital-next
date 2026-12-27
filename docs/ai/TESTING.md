@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-27 unified public search
+
+- Header Enter and search icon now route a nonblank bounded term to `/search`; that screen switches Services, Doctors, and Articles while retaining the same term. An empty term shows a prompt rather than fetching the full catalog. Result components remount for a changed term or category, reusing existing anonymous adapter pagination, empty/error, pull-to-refresh, and retry handling. No private API or patient state is used.
+- Node 22.20.0 `npm run mobile:typecheck`, `npm run test:mobile:catalog` (term normalization and each resolver input), `npm run test:mobile:localization` (356 keys), and source-level `npm run test:mobile:a11y` passed. Separate offline Android (1272 modules) and iOS (1278 modules) Metro exports with blank public URL shell variables passed. `git diff --check` passed. These are source and bundle checks, not installed-app or live search results.
+- Device navigation, live backend matching, screen-reader behavior, and iOS UI were not checked for this change. The installed signed-in preview APK and private data were untouched.
+
 ## 2026-12-27 scalable bottom reserve
 
 - Source review found that `useTabBarHeight` stopped growing at 84 points after 1.3x, while `Page` and `CatalogList` kept a fixed 220-point bottom reserve. The tab bar, assistant dock offset, and both scrollable bottom reserves now derive from the same font scale, preserving the previously observed 64/84-point values at 1.0/1.5 and calculating 104 points at 2.0. This is a layout calculation, not a new patient or API rule.

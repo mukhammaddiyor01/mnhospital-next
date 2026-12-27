@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, spacing, type } from '@mnhospital/design-tokens';
 import { languageOptions } from '../features/localization/localizationModel';
 import { useMobileLocalization } from '../features/localization/MobileLocalizationProvider';
+import { normalizePublicSearch } from '../features/catalog/catalogModel';
 import { GlassSurface } from './glass';
 import { useTheme, useThemeMode } from './theme';
 
@@ -17,6 +18,11 @@ export function AppHeader() {
   const [query, setQuery] = useState('');
   const index = languageOptions.findIndex(({ code }) => code === language);
   const next = languageOptions[(index + 1) % languageOptions.length];
+  const submitSearch = () => {
+    const q = normalizePublicSearch(query);
+    if (!q) return;
+    router.navigate({ pathname: '/search', params: { q } });
+  };
   return (
     <View style={[styles.wrap, { paddingTop: insets.top + spacing.xs }]}>
       {/* Keeps scrolled content from running under the status bar clock. */}
@@ -49,12 +55,14 @@ export function AppHeader() {
           </Pressable>
         </View>
         <View style={[styles.search, { backgroundColor: theme.card + '99', borderColor: theme.line }]}>
-          <Ionicons color={theme.muted} name="search" size={16} />
+          <Pressable accessibilityLabel={t('search.submit')} accessibilityRole="button" onPress={submitSearch} style={styles.searchButton}>
+            <Ionicons color={theme.muted} name="search" size={18} />
+          </Pressable>
           <TextInput
             accessibilityLabel={t('search.all')}
             maxLength={50}
             onChangeText={setQuery}
-            onSubmitEditing={() => query.trim() && router.navigate({ pathname: '/services', params: { q: query.trim(), category: '', discounted: '' } })}
+            onSubmitEditing={submitSearch}
             placeholder={t('search.all')}
             placeholderTextColor={theme.muted}
             returnKeyType="search"
@@ -79,5 +87,6 @@ const styles = StyleSheet.create({
   search: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, height: 44,
     borderRadius: radius.control, borderWidth: 1, paddingHorizontal: spacing.sm },
   input: { flex: 1, fontSize: type.caption, height: 44, padding: 0 },
+  searchButton: { width: 36, height: 44, alignItems: 'center', justifyContent: 'center' },
   language: { fontSize: type.body, fontWeight: '700' },
 });

@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-27 unified public search handoff
+
+The header search now opens a public results screen with Services, Doctors, and Articles categories. It uses the existing anonymous catalog queries, bounded term normalization, pagination, empty/error/retry views, and localized labels. Source tests and Android/iOS Metro exports passed; no device UI or live API result was observed for this new screen. See `TESTING.md`.
+
+Next: in Expo Go on a stable device or emulator, submit a header search by keyboard and icon, switch all three categories, edit/clear the term, follow a result to detail, and exercise empty/error/retry/pagination. Check search at large text size and with TalkBack. The signed-in preview APK should remain untouched; private-session, iOS UI, card-payment handoff, and release gates remain open.
+
 ## 2026-12-27 scalable bottom reserve handoff
 
 The tab bar, assistant dock, and scrollable bottom reserve now use one font-scale calculation. Mobile typecheck, localization/accessibility scripts, and Android/iOS Metro exports passed. Wireless ADB closed before a 2.0x capture, so this is source and bundle evidence only; see `TESTING.md`. The phone's font setting and signed-in preview APK were not changed.

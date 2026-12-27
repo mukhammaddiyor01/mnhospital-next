@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-27: Added one public mobile search route for Services, Doctors, and Articles, wired header keyboard/icon actions, and reused bounded anonymous catalog queries with category-specific pagination and retry. Typecheck, catalog/localization checks, and Android/iOS Metro exports passed; device and live search checks remain open.
+
 - 2026-12-27: Made the mobile tab bar, assistant dock, and page/list bottom reserve scale together above 1.5x text. Typecheck, localization/accessibility scripts, and Android/iOS Metro exports passed; unstable wireless ADB prevented the 2.0x device check.
 
 - 2026-12-27: Reworked mobile bottom-tab labels for system text scaling with compact EN/KR/UZ display names, full accessibility names, a taller large-text bar, and a matching assistant-dock offset. Android Expo Go 1.5x and restored 1.0 layouts, localization/type checks, and Android/iOS Metro exports passed; TalkBack and iOS UI remain open.

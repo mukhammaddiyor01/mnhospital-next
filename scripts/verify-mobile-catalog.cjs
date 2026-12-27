@@ -76,6 +76,12 @@ async function main() {
   assert.equal(model.hasNextPage(2, 50, 0), false);
 
   // Filters match each resolver's input shape
+  assert.equal(model.normalizePublicSearch(['not a term']), '');
+  assert.equal(model.normalizePublicSearch('  care  '), 'care');
+  assert.equal(model.normalizePublicSearch('x'.repeat(80)).length, 50);
+  for (const kind of ['services', 'doctors', 'articles']) {
+    assert.equal(model.buildInquiry(kind, 1, { text: '  care  ' }).search.text, 'care');
+  }
   assert.deepEqual(model.buildInquiry('services', 1, { text: ' a(b ', category: 'THERAPY', discountedOnly: true }).search,
     { text: 'a(b', serviceTypeList: ['THERAPY'], discountedOnly: true });
   assert.equal(model.buildInquiry('doctors', 1, { category: 'SURGEON', text: 'a(' }).docSpecialty, 'SURGEON');

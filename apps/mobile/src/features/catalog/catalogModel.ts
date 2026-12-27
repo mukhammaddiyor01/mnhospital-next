@@ -56,6 +56,11 @@ export function hasNextPage(page: number, total: number, received: number): bool
 export const RELATED_SIZE = 4;
 const SEARCH_MAX = 50;
 
+// Deep links and header input share the same bounded public search term.
+export function normalizePublicSearch(value: unknown): string {
+  return typeof value === 'string' ? value.trim().slice(0, SEARCH_MAX) : '';
+}
+
 // Same ordering choices as the website's service page.
 export const SERVICE_ORDERS = {
   recommended: ['serviceRank', 'DESC'],
@@ -87,7 +92,7 @@ export interface CatalogFilter {
 export function buildInquiry(kind: 'services' | 'doctors' | 'articles', page: number, filter: CatalogFilter = {}) {
   const input: Record<string, unknown> = { page: parsePageNumber(page), limit: PAGE_SIZE };
   const search: Record<string, unknown> = {};
-  const text = filter.text?.trim().slice(0, SEARCH_MAX);
+  const text = normalizePublicSearch(filter.text);
   const category = filter.category && /^[A-Z_]+$/.test(filter.category) ? filter.category : undefined;
 
   // The doctor and article resolvers build a RegExp from raw text; the service resolver escapes it itself.

@@ -80,6 +80,8 @@ On 2026-11-28 a live `getService` with an unknown ID and a `getServices` with `p
 
 Anonymous list filters, verified against the live API: `getServices` `search.text` (server escapes it), `search.serviceTypeList`, `search.discountedOnly`, `search.memberId` (doctor); `getDoctors` top-level `docSpecialty` and `search.text`; `getArticles` `search.articleCategoryList` and `search.text`. `getRecommendedServices(serviceId, limit)` returns related ACTIVE services. The doctor and article resolvers pass `search.text` to `RegExp` unescaped; mobile escapes and caps it at 50 characters, but the backend should escape it too.
 
+The 2026-12-27 mobile unified search uses these three existing anonymous `search.text` inputs without a new operation or identity field. The adapter still sends no cookie or Authorization header, and the server remains responsible for publication, matching, and totals. The new screen has source/bundle validation only; no live matching result was observed for this change.
+
 ## Mobile home and assistant — 2026-11-28
 
 Added anonymous fields `serviceLikes`, `serviceViews`, `articleLikes`, and list ordering `sort` (`serviceViews`, `POINTS`, `createdAt`) with `direction: DESC`, matching the website home page. `askHospitalAssistant(input: { text, language })` is called anonymously with at most 1000 characters; only `status: READY` text is shown, other statuses map to fixed messages. Clinic time (`UTC+9`, `Asia/Seoul`) is fixed in the app, not read from settings.

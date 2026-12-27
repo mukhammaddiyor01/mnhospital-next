@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-27: Replaced the mobile header's Services-only search destination with a unified public catalog search screen; retained backend search authority and left device verification open.
+
 - 2026-12-27: Aligned large-text bottom navigation and scroll clearance; left the 2.0x device observation open after Wi‑Fi ADB closed.
 
 - 2026-12-27: Fixed bottom navigation labels that stayed tiny or split midword at 1.5x text on Android Expo Go, and restored the phone's original font setting.
