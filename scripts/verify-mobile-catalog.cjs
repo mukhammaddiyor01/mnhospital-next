@@ -13,6 +13,7 @@ const load = (name, requireDependency, isDevelopment = false) => {
   return exports;
 };
 const model = load('catalogModel');
+const { createCatalogRequestGate } = load('catalogRequestGate');
 const api = load('catalogApi', () => model);
 const devApi = load('catalogApi', () => model, true);
 const assistant = (() => {
@@ -30,6 +31,27 @@ const signal = () => new AbortController().signal;
 const reply = (body, ok = true) => async () => ({ ok, json: async () => body });
 
 async function main() {
+  // A refresh supersedes a delayed page before React can clean up its effect.
+  const gate = createCatalogRequestGate();
+  const first = gate.begin();
+  assert.equal(gate.accepts(first, signal()), true);
+  gate.finish();
+  assert.equal(gate.requestNextPage(false, false, true), true);
+  assert.equal(gate.requestNextPage(false, false, true), false);
+  const delayedPage = gate.begin();
+  assert.equal(gate.requestReload(true, true), true);
+  assert.equal(gate.accepts(delayedPage, signal()), false);
+  assert.equal(gate.requestNextPage(false, false, true), false);
+  assert.equal(gate.requestReload(true, true), false);
+  const refreshedPage = gate.begin();
+  assert.equal(gate.accepts(refreshedPage, signal()), true);
+  gate.finish();
+  assert.equal(gate.requestNextPage(false, false, true), true);
+  const aborted = new AbortController();
+  const abortedPage = gate.begin();
+  aborted.abort();
+  assert.equal(gate.accepts(abortedPage, aborted.signal), false);
+
   // Response bounds
   assert.equal(model.parsePage(page([raw]), model.parseService).items[0].title, 'General care');
   assert.deepEqual(model.parsePage(page([], 0), model.parseService), { items: [], total: 0 });

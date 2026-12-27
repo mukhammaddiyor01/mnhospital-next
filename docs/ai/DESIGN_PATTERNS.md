@@ -1,5 +1,7 @@
 # Design patterns
 
+The public catalog hook keeps request sequencing in a small feature-owned guard. It decides whether a next page or reload may start and invalidates a delayed page as soon as refresh is queued. The hook still owns React state and the adapter still owns network transport; the guard makes same-tick behavior testable without a device or backend.
+
 The Doctors list keeps previously fetched doctor objects when it appends a page. `DoctorCard` is memoized so an unchanged card can skip rendering when pagination or loading state updates the list; theme and language context changes still update its text and colors. This is render work reduction, not a change to backend ordering or pagination authority.
 
 Refreshing a mobile public catalog list invalidates the pending request immediately, before React cleans up its effect. Load more also checks the synchronous reload guard, so a rapid second action cannot advance the page while refresh is queued. The backend still decides which published records the new first page contains.

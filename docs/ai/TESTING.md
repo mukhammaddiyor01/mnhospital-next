@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-27 catalog request guard
+
+- Extracted the existing public catalog request sequencing into a feature-owned guard and added a deterministic regression: a pending second page becomes stale immediately when refresh is queued, a same-tick Load more is rejected, the refreshed request is accepted, and an aborted request is rejected. `npm run test:mobile:catalog` passed (`MOBILE_CATALOG_VERIFIED`); Node 22.20.0 `npm run mobile:typecheck` passed.
+- Separate `EXPO_OFFLINE=1 EXPO_NO_DOTENV=1` Android (1269 modules) and iOS (1275 modules) Metro exports with blank public URL shell variables passed. These are bundle checks, not native installs or iOS UI checks. `git diff --check` passed.
+- The first Android Expo Go attempt ended when the phone moved to another foreground app. After the user left Expo Go ready, the controlled fixture was restarted on USB ADB. With the public Services Load more visible after service 10, it was tapped, the list was moved to the top, and pull-to-refresh showed its spinner during the fixture's eight-second page-two delay. After the delay, the list still ended at `QA public service 10` with Load more visible; service 11 had not appended. This is device UI evidence for refresh winning the delayed-page sequence, not a capture of every network frame or an installed APK result. No private API, patient action, or installed preview APK was used. Metro, ADB reverse, and temporary screenshots were cleaned up.
+
 ## 2026-12-27 synthetic public catalog on Android Expo Go
 
 - USB ADB detected Android 13 Samsung SM-A516N. Expo Go loaded the local synthetic fixture through `adb reverse` for Metro port 8082 and catalog port 9091. The first Services request returned HTTP 503; the device showed the generic unavailable state and Retry. Tapping Retry in the **same Expo Go session** showed `QA public service 1` without restarting Metro or the app.

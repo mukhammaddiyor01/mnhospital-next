@@ -8,6 +8,7 @@ import {
   type CatalogKind,
 } from './catalogApi';
 import { hasNextPage, mergeById, type CatalogError, type CatalogFilter, type Service } from './catalogModel';
+import { createCatalogRequestGate } from './catalogRequestGate';
 
 const toError = (cause: unknown): CatalogError =>
   cause instanceof ApiConfigurationError ? 'configuration' : 'unavailable';
@@ -22,14 +23,13 @@ export function useCatalogList<K extends CatalogKind>(kind: K, filter?: CatalogF
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<CatalogError | null>(null);
-  const requestingNextPage = useRef(false);
-  const requestingReload = useRef(false);
-  const requestGeneration = useRef(0);
+  const gate = useRef<ReturnType<typeof createCatalogRequestGate> | null>(null);
+  const requests = gate.current ?? (gate.current = createCatalogRequestGate());
 
   useEffect(() => {
     const controller = new AbortController();
-    const generation = ++requestGeneration.current;
-    const isCurrent = () => !controller.signal.aborted && generation === requestGeneration.current;
+    const generation = requests.begin();
+    const isCurrent = () => requests.accepts(generation, controller.signal);
     setLoading(true);
     setError(null);
     fetchList(kind, page, controller.signal, filter)
@@ -44,24 +44,20 @@ export function useCatalogList<K extends CatalogKind>(kind: K, filter?: CatalogF
       })
       .finally(() => {
         if (isCurrent()) {
-          requestingNextPage.current = false;
-          requestingReload.current = false;
+          requests.finish();
           setLoading(false);
           setRefreshing(false);
         }
       });
     return () => controller.abort();
-  }, [kind, page, revision]);
+  }, [kind, page, revision, requests]);
 
   const reload = (replaceCurrentList: boolean) => {
     // A pull-to-refresh should replace an in-flight next page. The effect
     // aborts that request when the page returns to one.
-    if (requestingReload.current) return;
-    if (loading && !(replaceCurrentList && requestingNextPage.current)) return;
-    requestingReload.current = true;
+    if (!requests.requestReload(loading, replaceCurrentList)) return;
     if (replaceCurrentList) {
       // Invalidate a pending page before React runs the effect cleanup.
-      requestGeneration.current += 1;
       setRefreshing(true);
       setPage(1);
     }
@@ -80,8 +76,7 @@ export function useCatalogList<K extends CatalogKind>(kind: K, filter?: CatalogF
     retry: () => reload(false),
     refresh: () => reload(true),
     loadMore: () => {
-      if (loading || error || requestingNextPage.current || requestingReload.current || !hasMore) return;
-      requestingNextPage.current = true;
+      if (!requests.requestNextPage(loading, Boolean(error), hasMore)) return;
       setPage((value) => value + 1);
     },
   };

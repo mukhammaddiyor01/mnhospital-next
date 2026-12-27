@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-27 catalog request guard handoff
+
+The public catalog request guard has a deterministic regression for immediate stale-page invalidation, duplicate next-page rejection, and aborted responses. Typecheck and Android/iOS Metro exports passed. On a repeated physical Android Expo Go fixture run, refresh showed its spinner during delayed pagination and the settled list ended at page one with Load more visible. See `TESTING.md` for the observed sequence and limits. The installed signed-in preview was untouched.
+
+Next: check public screen-reader and dynamic-text behavior on a device, then review release accessibility gaps. Keep private-session work on an isolated HTTPS backend with disposable accounts and a reviewed native build; iOS UI, card-payment handoff, and release gates remain open.
+
 ## 2026-12-27 Android fixture handoff
 
 Android Expo Go now confirms same-session public Retry recovery after the fixture's HTTP 503 and ordinary Services Load more from 10 to 11 synthetic cards. The delayed page-two versus refresh attempt showed the refresh spinner but lost the final view when the foreground changed to another app; the race remains open. See `TESTING.md` for the exact evidence. The signed-in preview APK was untouched.

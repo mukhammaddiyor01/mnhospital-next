@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-27: Consolidated public catalog request sequencing in a testable feature guard and verified delayed-page invalidation, same-tick duplicate blocking, and aborted-response rejection with a deterministic regression. Android/iOS Metro exports and mobile typecheck passed. Android Expo Go showed refresh winning a delayed Services page-two sequence, leaving page one and Load more visible.
+
 - 2026-12-27: Verified same-session public Retry recovery and ordinary second-page append on Android Expo Go using the synthetic fixture. The delayed page-two versus refresh device result remains inconclusive because the foreground changed before final inspection.
 
 - 2026-12-25: Added a development-only loopback public catalog fixture and reproducible adapter integration check for fail-once retry, delayed page two, and credential-header rejection. Release HTTPS restrictions remain tested; device race validation remains open.
