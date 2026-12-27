@@ -43,7 +43,7 @@ type ResultsProps = { query: string; header: ReactNode };
 
 function ServiceResults({ query, header }: ResultsProps) {
   const { t } = useMobileLocalization();
-  const list = useCatalogList('services', { text: query });
+  const list = useCatalogList('services', { text: query, order: 'recommended' });
   return <CatalogList header={header} label={t('services.listLabel')} list={list} renderCard={(item) => <ServiceSlide detailed service={item} />} />;
 }
 

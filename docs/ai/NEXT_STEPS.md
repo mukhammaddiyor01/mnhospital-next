@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-27 public search device QA handoff
+
+The anonymous synthetic fixture now covers Services, Doctors, and Articles search, empty results, first-page retry recovery, and Services page two. Android Expo Go showed header keyboard submission, all three category results, clear-to-prompt, an empty Articles search, and a Services HTTP 503 followed by same-screen Retry recovery. The screen's search icon submitted the empty-result term. The header icon, result-to-detail navigation, and pagination were not observed; Expo Go switched to another project during the scroll attempt. See `TESTING.md`.
+
+Next: with Expo Go remaining on MN Hospital, check the header search icon, Services `Load more` from 10 to 11 synthetic results, and result-to-detail navigation. Then check 1.5x/2.0x text and TalkBack with user assistance. The installed signed-in preview APK remains untouched; live backend matching, iOS UI, private-session, payment handoff, and release gates stay open.
+
 ## 2026-12-27 unified public search handoff
 
 The header search now opens a public results screen with Services, Doctors, and Articles categories. It uses the existing anonymous catalog queries, bounded term normalization, pagination, empty/error/retry views, and localized labels. Source tests and Android/iOS Metro exports passed; no device UI or live API result was observed for this new screen. See `TESTING.md`.

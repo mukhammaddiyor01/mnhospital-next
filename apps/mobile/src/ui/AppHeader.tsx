@@ -87,6 +87,6 @@ const styles = StyleSheet.create({
   search: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, height: 44,
     borderRadius: radius.control, borderWidth: 1, paddingHorizontal: spacing.sm },
   input: { flex: 1, fontSize: type.caption, height: 44, padding: 0 },
-  searchButton: { width: 36, height: 44, alignItems: 'center', justifyContent: 'center' },
+  searchButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   language: { fontSize: type.body, fontWeight: '700' },
 });

@@ -4,6 +4,15 @@ const http = require('node:http');
 
 const pageOne = Array.from({ length: 10 }, (_, index) => service(index + 1));
 const pageTwo = Array.from({ length: 4 }, (_, index) => service(index + 11));
+const searchServices = Array.from({ length: 11 }, (_, index) => service(index + 1));
+const searchDoctors = [
+  { _id: 'd'.repeat(24), docFullName: 'QA Doctor One', docSpecialty: 'GENERAL' },
+  { _id: 'e'.repeat(24), docFullName: 'QA Doctor Two', docSpecialty: 'GENERAL' },
+];
+const searchArticles = [
+  { _id: 'a'.repeat(24), articleTitle: 'QA Article One', articleContent: '<p>Synthetic public text.</p>' },
+  { _id: 'b'.repeat(24), articleTitle: 'QA Article Two', articleContent: '<p>Synthetic public text.</p>' },
+];
 
 function service(number) {
   return {
@@ -23,6 +32,7 @@ function send(response, status, body) {
 
 function createPublicCatalogFixture() {
   let rankedPageOneRequests = 0;
+  let searchRetryPending = true;
   return http.createServer((request, response) => {
     if (request.method !== 'POST' || request.url !== '/graphql') {
       send(response, 404, {});
@@ -49,6 +59,27 @@ function createPublicCatalogFixture() {
       const input = operation.variables?.input;
       if (typeof operation.query !== 'string' || !Number.isSafeInteger(input?.page)) {
         send(response, 400, {});
+        return;
+      }
+      const searchKind = [
+        ['getServices', searchServices],
+        ['getDoctors', searchDoctors],
+        ['getArticles', searchArticles],
+      ].find(([name]) => new RegExp(`\\b${name}\\s*\\(`).test(operation.query));
+      const term = input.search?.text;
+      if (searchKind && typeof term === 'string' && term.trim()) {
+        if (term.toLowerCase() === 'qa retry' && searchRetryPending) {
+          searchRetryPending = false;
+          send(response, 503, {});
+          return;
+        }
+        const [field, records] = searchKind;
+        const matches = records.filter((item) => {
+          const title = item.serviceTitle ?? item.docFullName ?? item.articleTitle;
+          return title.toLowerCase().includes(term.toLowerCase()) || term.toLowerCase() === 'qa retry';
+        });
+        const start = (input.page - 1) * 10;
+        send(response, 200, { data: { [field]: { list: matches.slice(start, start + 10), metaCounter: [{ total: matches.length }] } } });
         return;
       }
       if (!/\bgetServices\s*\(/.test(operation.query)) {

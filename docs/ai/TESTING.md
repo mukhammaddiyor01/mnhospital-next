@@ -1,5 +1,12 @@
 # Testing
 
+## 2026-12-27 public search Android QA fixture
+
+- The existing anonymous loopback fixture was extended with synthetic Services (11), Doctors (2), and Articles (2) for `QA`, empty results for `missing`, and fail-once HTTP 503 for `QA retry`. It still rejects Authorization/Cookie headers and does not forward requests to a real backend. Node 22.20.0 `npm run test:mobile:public-fixture` passed, including each category, page two, empty, retry, and credential rejection; `npm run mobile:typecheck` passed.
+- Android 13 Samsung SM-A516N at system text scale 1.0: Expo Go with ADB reverse to the local fixture and Metro showed header keyboard Search opening `/search`; Services, Doctors, and Articles tabs each displayed matching synthetic cards. Clear showed the prompt. The search-screen icon submitted `missing` and Articles showed its empty state. `QA retry` showed generic unavailable and Retry on Services; one tap recovered the synthetic service card without leaving the screen. This is device UI evidence against a fixture, not live backend matching.
+- During the scroll toward Services `Load more`, Expo Go showed a different project's bundling screen; page-two append and result-to-detail were not observed. Header icon submission, large-text search, TalkBack, and iOS UI also remain unverified. Metro, fixture, and the two ADB reverse ports were stopped/removed. No font setting, installed signed-in preview APK, or private data was changed.
+- After the device run, the header search icon's touch target was widened from 36 to 44 points. Separate offline Android (1272 modules) and iOS (1278 modules) Metro exports with blank public URL shell variables passed after this final source change; `git diff --check` passed. The final width was not rechecked on device. Bundle exports are not installed-app or iOS UI checks.
+
 ## 2026-12-27 unified public search
 
 - Header Enter and search icon now route a nonblank bounded term to `/search`; that screen switches Services, Doctors, and Articles while retaining the same term. An empty term shows a prompt rather than fetching the full catalog. Result components remount for a changed term or category, reusing existing anonymous adapter pagination, empty/error, pull-to-refresh, and retry handling. No private API or patient state is used.

@@ -44,7 +44,20 @@ async function main() {
     assert.equal(second.items.length, 4);
     assert.ok(Date.now() - started >= 7500);
     assert.equal(model.mergeById(first.items, second.items).length, 14);
-    process.stdout.write('MOBILE_PUBLIC_FIXTURE_VERIFIED fail-once retry delayed-page\n');
+
+    // The header search uses the same anonymous adapter across all three catalogs.
+    for (const [kind, expected] of [['services', 11], ['doctors', 2], ['articles', 2]]) {
+      const result = await api.fetchList(kind, 1, signal(), { text: ' QA ' });
+      assert.equal(result.total, expected);
+      assert.equal(result.items.length, Math.min(expected, 10));
+    }
+    const searchSecondPage = await api.fetchList('services', 2, signal(), { text: 'QA' });
+    assert.equal(searchSecondPage.items.length, 1);
+    const empty = await api.fetchList('articles', 1, signal(), { text: 'missing' });
+    assert.deepEqual(empty, { items: [], total: 0 });
+    await assert.rejects(api.fetchList('services', 1, signal(), { text: 'QA retry' }));
+    assert.equal((await api.fetchList('services', 1, signal(), { text: 'QA retry' })).total, 11);
+    process.stdout.write('MOBILE_PUBLIC_FIXTURE_VERIFIED retry delayed-page cross-catalog-search\n');
   } finally {
     server.closeAllConnections();
     await new Promise((resolve) => server.close(resolve));
