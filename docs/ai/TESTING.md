@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-27 scalable bottom reserve
+
+- Source review found that `useTabBarHeight` stopped growing at 84 points after 1.3x, while `Page` and `CatalogList` kept a fixed 220-point bottom reserve. The tab bar, assistant dock offset, and both scrollable bottom reserves now derive from the same font scale, preserving the previously observed 64/84-point values at 1.0/1.5 and calculating 104 points at 2.0. This is a layout calculation, not a new patient or API rule.
+- Node 22.20.0 mobile typecheck, `test:mobile:a11y`, and `test:mobile:localization` (353 keys) passed. Separate Android and iOS `EXPO_OFFLINE=1 EXPO_NO_DOTENV=1` Metro exports with blank public URL shell variables passed; `git diff --check` passed. Exports are bundle checks, not native UI results.
+- Wireless ADB initially listed the Android phone and Expo Go opened with the synthetic public fixture, but screenshot/shell transport then closed. No 2.0x font setting was applied, no screenshot or layout result was obtained, and the temporary fixture/Metro were stopped. The installed signed-in APK and private data were untouched. Repeat the 2.0x visual check only with stable USB ADB or an emulator; TalkBack and iOS UI remain unverified.
+
 ## 2026-12-27 Android large-text bottom navigation
 
 - USB ADB detected Android 13 Samsung SM-A516N with initial system `font_scale` 1.0. Current source ran in Expo Go against the local synthetic public catalog fixture. At temporary `font_scale` 1.5, Services hero, search, category chips, More filters, and a synthetic service card remained visible and scrollable. Doctors and Articles hero, filter, retry, and bottom tabs rendered; the fixture does not serve those catalog queries, so their card layouts were not checked.

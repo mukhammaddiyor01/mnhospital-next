@@ -11,7 +11,12 @@ export const TAB_BAR_HEIGHT = 64;
 export const BOTTOM_SPACE = 220;
 
 export function useTabBarHeight() {
-  return useWindowDimensions().fontScale >= 1.3 ? 84 : TAB_BAR_HEIGHT;
+  const fontScale = useWindowDimensions().fontScale;
+  return TAB_BAR_HEIGHT + Math.round(Math.max(0, fontScale - 1) * 40);
+}
+
+export function useBottomSpace() {
+  return BOTTOM_SPACE + useTabBarHeight() - TAB_BAR_HEIGHT;
 }
 
 type ScrollToTop = () => void;
@@ -57,13 +62,14 @@ export function Page({ children }: { children: ReactNode }) {
   const ref = useRef<ComponentRef<typeof ScrollView>>(null);
   const onScroll = useScrollReporter(() => ref.current?.scrollTo({ y: 0, animated: true }));
   const paddingTop = useHeaderSpace() + spacing.sm;
+  const paddingBottom = useBottomSpace();
   return (
     <ScrollView
       ref={ref}
       onScroll={onScroll}
       scrollEventThrottle={32}
       keyboardShouldPersistTaps="handled"
-      contentContainerStyle={[styles.content, { paddingTop }]}
+      contentContainerStyle={[styles.content, { paddingTop, paddingBottom }]}
     >
       {children}
       <Footer />
@@ -72,6 +78,6 @@ export function Page({ children }: { children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: spacing.md, paddingBottom: BOTTOM_SPACE, gap: spacing.md, width: '100%', maxWidth: 720,
+  content: { padding: spacing.md, gap: spacing.md, width: '100%', maxWidth: 720,
     alignSelf: 'center' },
 });

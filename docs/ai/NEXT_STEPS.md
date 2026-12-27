@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-27 scalable bottom reserve handoff
+
+The tab bar, assistant dock, and scrollable bottom reserve now use one font-scale calculation. Mobile typecheck, localization/accessibility scripts, and Android/iOS Metro exports passed. Wireless ADB closed before a 2.0x capture, so this is source and bundle evidence only; see `TESTING.md`. The phone's font setting and signed-in preview APK were not changed.
+
+Next: with stable USB ADB or an emulator, check Services/Doctors/Articles at 2.0x and a narrow screen, including the final footer below the floating assistant controls. Restore any temporary font setting. Then complete user-assisted TalkBack focus/announcement checks and separate iOS VoiceOver/Dynamic Type validation. Private-session, card-payment, and release gates remain as documented below.
+
 ## 2026-12-27 large-text navigation handoff
 
 Android Expo Go at temporary 1.5x system text exposed split bottom-tab names. The tab bar now grows for larger text, shows compact localized EN/KR/UZ labels, and keeps the full labels in its accessibility metadata. The assistant dock follows its height. The final 1.5x and restored 1.0 layouts were observed; validation details and limits are in `TESTING.md`. The signed-in preview APK was untouched.

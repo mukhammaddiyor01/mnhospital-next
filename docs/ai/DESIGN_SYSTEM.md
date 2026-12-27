@@ -1,5 +1,7 @@
 # Design system
 
+The mobile tab bar and the scrollable page's bottom reserve now grow together with system font scale: 64/220 points at 1.0, 84/240 at 1.5, and 104/260 at 2.0. The assistant dock uses the same tab-bar height. The 1.5x design was observed on Android; 2.0x layout and smaller screens still need a stable device or emulator check.
+
 At larger system text sizes, the mobile bottom tab bar grows from 64 to 84 points and its labels scale instead of shrinking to fit. Compact EN/KR/UZ visible labels keep six destinations readable; each tab retains its full localized accessibility label. The assistant dock follows the same bar height so it stays above the navigation controls.
 
 Public service, doctor, and article card titles now wrap instead of being cut to one line. Card height can grow with the system text size; previews may still shorten descriptions. The photo fallback initial and loaded catalog photos are decorative because the nearby title or named link identifies the item. React Native's [Text](https://reactnative.dev/docs/text) applies system font scaling by default and `numberOfLines` truncates rendered lines; actual large-text and screen-reader behavior still needs device checks.

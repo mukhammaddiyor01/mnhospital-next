@@ -8,7 +8,7 @@ import { radius, spacing, type } from '@mnhospital/design-tokens';
 import type { CatalogError } from '../features/catalog/catalogModel';
 import { useMobileLocalization } from '../features/localization/MobileLocalizationProvider';
 import { GlassSurface } from './glass';
-import { Page, BOTTOM_SPACE, useHeaderSpace, useScrollReporter } from './page';
+import { Page, useBottomSpace, useHeaderSpace, useScrollReporter } from './page';
 import { Footer } from './Footer';
 import { useTheme } from './theme';
 
@@ -230,6 +230,7 @@ export function CatalogList<T extends { id: string }>({ list, label, renderCard,
   const ref = useRef<FlatList<T>>(null);
   const onScroll = useScrollReporter(() => ref.current?.scrollToOffset({ offset: 0 }));
   const paddingTop = useHeaderSpace();
+  const paddingBottom = useBottomSpace();
   return (
     <FlatList
       ref={ref}
@@ -239,7 +240,7 @@ export function CatalogList<T extends { id: string }>({ list, label, renderCard,
       ListHeaderComponent={header ? <>{header}</> : undefined}
       accessibilityLabel={label}
       accessibilityState={{ busy: loading || refreshing }}
-      contentContainerStyle={[styles.content, { paddingTop, paddingBottom: BOTTOM_SPACE }]}
+      contentContainerStyle={[styles.content, { paddingTop, paddingBottom }]}
       data={items}
       keyExtractor={(item) => item.id}
       keyboardShouldPersistTaps="handled"
