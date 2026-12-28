@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-28: Removed stale public search text in the global header by following the active route term; read-only live API counts passed for Services, Doctors, and Articles, with full device transition validation still open.
+
 - 2026-12-27: Closed the synthetic Android search pagination/detail QA gap and adjusted constrained tab/search text scaling after observing 2.0x splitting; retained TalkBack, narrow-screen, iOS, and live API gates.
 
 - 2026-12-27: Exercised the mobile public search against an anonymous synthetic Android fixture and widened the header icon target; Expo Go switched projects before pagination could be observed.

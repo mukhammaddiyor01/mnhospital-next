@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-28 public search state and HTTPS handoff
+
+The global header now follows the committed `/search?q=` term, preventing the header from retaining an older value after the search screen edits or clears it. The real anonymous mobile adapter returned nonempty Services, Doctors, and Articles first pages from the HTTPS public API with a generic term; only counts were recorded. Mobile typecheck, catalog/localization/accessibility scripts, and Android/iOS Metro exports passed. On Android Expo Go with a synthetic fixture, the initial `QA` term appeared in both search fields. USB ADB disconnected before the edit/clear transition could be observed; see `TESTING.md`.
+
+Next: when USB ADB is stable, check whether the temporary 9091/8082 reverse ports survived disconnection, then submit another term and clear it on the search screen, confirming the header follows both changes. Then run user-assisted TalkBack spoken focus/announcement checks, narrow Android 2.0x and iOS VoiceOver/Dynamic Type checks. A live public API device UI check remains distinct from the read-only API result. Private-session tests still require an isolated HTTPS backend, disposable accounts, and a reviewed native build; keep the signed-in preview APK untouched. Card-payment handoff and release gates remain open.
+
 ## 2026-12-27 public search pagination and large-text handoff
 
 Android Expo Go on the synthetic anonymous fixture now confirms header-icon navigation, a Service result opening its detail page, Services Load more adding result 11 after the first 10, and no further Load more after the total. The fixture's direct item responses were added and tested. At temporary 2.0x system text, the six bottom tab names originally split midword; the constrained tab labels and search inputs now cap at 1.5x, while the search screen and cards retain larger system text. A settled Android screenshot showed full tab names and a visible search result at 2.0x; the original phone setting 1.0 was restored. See `TESTING.md`.

@@ -1,5 +1,12 @@
 # Testing
 
+## 2026-12-28 public search state and live anonymous API
+
+- The global header now reads the active `/search` query parameter and updates its controlled input when the committed term changes; the on-screen search view and header use the same bounded term. This change does not add a request or private state.
+- A read-only Node 22.20.0 run loaded the actual mobile catalog model and adapter with `EXPO_PUBLIC_API_URL=https://mnhospital.uz/graphql`, `__DEV__=false`, and a generic `a` term. Services returned total 13 (10 first-page rows), Doctors 12 (10), Articles 7 (7). The run printed only these counts; it made no authenticated request or mutation. Publication, match semantics, and totals remain server-owned. This is API evidence, not a device render or privacy audit.
+- Node 22.20.0 `npm run mobile:typecheck`, `test:mobile:catalog`, `test:mobile:localization` (356 keys), and source-level `test:mobile:a11y` passed. Separate offline Android and iOS Metro exports with blank public URL shell variables passed. These are source and bundle checks, not installed APK/iOS UI results.
+- Android 13 Samsung SM-A516N, Expo Go against the local synthetic fixture via USB ADB: after submitting `QA`, both header and search-screen inputs displayed `QA` with a synthetic Services card. USB ADB disappeared before the search-screen clear/edit transition could be observed. The fixture and Metro were stopped; with no connected device, the two QA reverse ports could not be explicitly removed or checked. Confirm their state on reconnection. The signed-in preview APK and private data were untouched.
+
 ## 2026-12-27 public search pagination, detail, and 2.0x Android text
 
 - The credential-rejecting loopback fixture now serves matching synthetic public `getService`, `getDoctor`, and `getArticle` detail items, with no real backend forwarding. Node 22.20.0 `npm run test:mobile:public-fixture` passed its list, page-two, empty, retry, detail, missing-item, and credential-boundary assertions. This adapter harness is not a device result.

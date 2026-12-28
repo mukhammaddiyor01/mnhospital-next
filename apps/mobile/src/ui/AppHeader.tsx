@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
-import { useState } from 'react';
+import { router, useGlobalSearchParams, usePathname } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, spacing, type } from '@mnhospital/design-tokens';
@@ -15,7 +15,13 @@ export function AppHeader() {
   const { mode, toggle } = useThemeMode();
   const { t, language, setLanguage } = useMobileLocalization();
   const insets = useSafeAreaInsets();
+  const pathname = usePathname();
+  const params = useGlobalSearchParams();
+  const activeSearch = normalizePublicSearch(params.q);
   const [query, setQuery] = useState('');
+  useEffect(() => {
+    if (pathname === '/search') setQuery(activeSearch);
+  }, [pathname, activeSearch]);
   const index = languageOptions.findIndex(({ code }) => code === language);
   const next = languageOptions[(index + 1) % languageOptions.length];
   const submitSearch = () => {
