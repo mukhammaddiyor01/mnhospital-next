@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-28: Repaired the failing `Frontend quality` workflow by updating `expo`, `expo-router` and the locked `semver`; all workflow steps passed locally.
+
 - 2026-12-28: Synced the global mobile search header with the committed route term and confirmed nonempty anonymous HTTPS API results for all three public catalog kinds. Initial dual-field display was seen in Expo Go; edit/clear device validation remains open after USB ADB disconnected.
 
 - 2026-12-27: Verified Android Expo Go public search header-icon navigation, synthetic Service detail, and 10-to-11 pagination; extended fixture item responses. Corrected six-tab label splitting at 2.0x and observed full labels plus the search screen at that scale, restoring the phone setting afterward.

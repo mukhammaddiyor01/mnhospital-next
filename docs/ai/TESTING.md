@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-28 CI repair: outdated Expo packages and semver advisory
+
+- `Frontend quality` had been failing since at least `385b24c` (2026-12-18) on branch `mobile`. In run 52276667097 the `verify` job failed at `npm audit` (moderate semver ReDoS) and the `mobile` job at `expo install --check` (`expo` and `expo-router` behind); neither came from the header change in `5fd85d8`.
+- Updated `expo` to ~58.1.5, `expo-router` to ~58.1.2 and the locked `semver`. From a clean worktree on Node 22.20.0, every workflow step passed, including `npm ci`, web build, audit (0 vulnerabilities), Expo check and Android/iOS exports.
+- On an iOS 27.3 simulator in Expo Go, before the package update, header search, clear and search-screen resubmit worked without a crash. The updated packages were not run on a device or simulator. `yarn.lock` was not regenerated.
+
 ## 2026-12-28 public search state and live anonymous API
 
 - The global header now reads the active `/search` query parameter and updates its controlled input when the committed term changes; the on-screen search view and header use the same bounded term. This change does not add a request or private state.

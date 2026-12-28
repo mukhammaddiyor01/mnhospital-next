@@ -1,5 +1,9 @@
 # Next steps
 
+## 2026-12-28 CI dependency handoff
+
+Check that the `Frontend quality` run for this commit is green on GitHub, then start the app once with the updated Expo packages. `npm audit` and `expo install --check` compare against live registries, so this gate can turn red again without any code change.
+
 ## 2026-12-28 public search state and HTTPS handoff
 
 The global header now follows the committed `/search?q=` term, preventing the header from retaining an older value after the search screen edits or clears it. The real anonymous mobile adapter returned nonempty Services, Doctors, and Articles first pages from the HTTPS public API with a generic term; only counts were recorded. Mobile typecheck, catalog/localization/accessibility scripts, and Android/iOS Metro exports passed. On Android Expo Go with a synthetic fixture, the initial `QA` term appeared in both search fields. USB ADB disconnected before the edit/clear transition could be observed; see `TESTING.md`.
