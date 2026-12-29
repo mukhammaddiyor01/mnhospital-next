@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-29 updated Expo and search accessibility handoff
+
+GitHub `Frontend quality` and secret scan are green for `d9d231b`. With lockfile-matched packages, iOS Expo Go displayed the synthetic `QA` search term in both fields and a Service card. The shared search button now has a localized action label; see `TESTING.md` for the exact check and limits.
+
+Next: verify search edit/clear and category switching on iOS with VoiceOver and Dynamic Type, then Android TalkBack and narrow 2.0x layout when a device is available. Check the old 9091/8082 ADB reverse ports on reconnection. A live public HTTPS device UI check remains separate from the fixture. Private-session checks still require an isolated HTTPS backend, disposable accounts, and a reviewed native build; preserve the signed-in preview APK. Card-payment and release gates remain open.
+
 ## 2026-12-28 CI dependency handoff
 
 Check that the `Frontend quality` run for this commit is green on GitHub, then start the app once with the updated Expo packages. `npm audit` and `expo install --check` compare against live registries, so this gate can turn red again without any code change.

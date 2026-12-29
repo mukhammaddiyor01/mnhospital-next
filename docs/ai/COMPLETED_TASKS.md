@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-29: Confirmed the Expo dependency repair on GitHub CI and in iOS Expo Go with a synthetic public search result; corrected the shared search icon's localized accessibility action label. VoiceOver and search edit/clear remain open.
+
 - 2026-12-28: Repaired the failing `Frontend quality` workflow by updating `expo`, `expo-router` and the locked `semver`; all workflow steps passed locally.
 
 - 2026-12-28: Synced the global mobile search header with the committed route term and confirmed nonempty anonymous HTTPS API results for all three public catalog kinds. Initial dual-field display was seen in Expo Go; edit/clear device validation remains open after USB ADB disconnected.

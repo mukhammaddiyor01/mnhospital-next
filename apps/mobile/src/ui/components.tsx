@@ -82,7 +82,7 @@ export function SearchBar({ value, placeholder, onSubmit }: {
   };
   return (
     <View style={[styles.search, { backgroundColor: theme.card, borderColor: theme.line }]}>
-      <Pressable accessibilityLabel={placeholder} accessibilityRole="button" onPress={submit}
+      <Pressable accessibilityLabel={t('search.submit')} accessibilityRole="button" onPress={submit}
         style={[styles.searchAction, styles.center]}>
         <Ionicons color={theme.muted} name="search" size={20} />
       </Pressable>

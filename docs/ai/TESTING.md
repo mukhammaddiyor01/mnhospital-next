@@ -1,5 +1,12 @@
 # Testing
 
+## 2026-12-29 updated Expo simulator smoke and search action label
+
+- GitHub `mobile` commit `d9d231b` completed `Frontend quality` (run 52292713722) and `Repository secret scan` (run 52292713813) successfully. These are CI results for that commit, not a production release.
+- Node 22.24.0 `npm ci` restored local dependencies to the lockfile and reported 0 vulnerabilities. Before reinstalling, local `node_modules` still held Expo 58.1.4 and Expo Router 58.1.1, so that first Metro start was not counted as an updated-package check.
+- After reinstalling, iOS 27.3 iPhone 17 simulator with Expo Go 58.0.9 bundled the app. The `QA` deep link showed the same term in the global header and search-screen field plus a synthetic Service result from the credential-rejecting loopback fixture. This verifies initial iOS runtime rendering with updated packages; edit/clear, VoiceOver, Dynamic Type, live HTTPS matching, and standalone iOS/Android builds remain unverified. No real patient account or backend was used.
+- The shared native `SearchBar` icon now uses the localized `search.submit` action label instead of the input placeholder. After this source edit, Node 22.24.0 mobile typecheck, localization (356 keys), and source accessibility checks passed; Android and iOS Metro exports with blank public URL variables passed separately. The simulator screenshot above preceded this label edit, so spoken VoiceOver and TalkBack output remain device validation gates. Bundle exports do not establish installed-app behavior.
+
 ## 2026-12-28 CI repair: outdated Expo packages and semver advisory
 
 - `Frontend quality` had been failing since at least `385b24c` (2026-12-18) on branch `mobile`. In run 52276667097 the `verify` job failed at `npm audit` (moderate semver ReDoS) and the `mobile` job at `expo install --check` (`expo` and `expo-router` behind); neither came from the header change in `5fd85d8`.

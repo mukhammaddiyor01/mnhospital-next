@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-29: Reinstalled lockfile-matched Expo packages, observed synthetic public search on iOS Expo Go, and labeled the native search action for assistive technology; retained spoken accessibility and device transition gates.
+
 - 2026-12-28: CI was red for outdated Expo patch versions and a semver advisory, not for application code; updated the packages.
 
 - 2026-12-28: Removed stale public search text in the global header by following the active route term; read-only live API counts passed for Services, Doctors, and Articles, with full device transition validation still open.
