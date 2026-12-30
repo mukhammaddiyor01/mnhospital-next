@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, spacing } from '@mnhospital/design-tokens';
 import { AssistantDock } from '../../src/features/assistant/AssistantDock';
@@ -26,7 +26,10 @@ export default function TabsLayout() {
   const theme = useTheme();
   const { t } = useMobileLocalization();
   const insets = useSafeAreaInsets();
+  const { width, fontScale } = useWindowDimensions();
   const tabBarHeight = useTabBarHeight();
+  // Keep the full screen-reader name; shorten only the crowded visible label.
+  const compactDoctorLabel = width < 390 && fontScale > 1.4;
   return (
     <ScrollProvider>
       <View style={styles.fill}>
@@ -61,7 +64,7 @@ export default function TabsLayout() {
                     numberOfLines={2}
                     style={[styles.label, { color: focused ? theme.primary : theme.muted }]}
                   >
-                    {t(tabKey)}
+                    {name === 'doctors' && compactDoctorLabel ? t('nav.tabDoctorsNarrow') : t(tabKey)}
                   </Text>
                 ),
                 tabBarIcon: ({ focused }) => <Ionicons color={focused ? theme.primary : theme.muted} name={icon} size={20} />,

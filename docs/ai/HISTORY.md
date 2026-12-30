@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-30: Added a narrow large-text Doctor tab label after the small Android emulator exposed a midword split; preserved the full screen-reader destination name.
+
 - 2026-12-30: Removed the icon glyph and ambiguous repeated action from public card accessibility link names; kept spoken screen-reader validation as a separate gate.
 
 - 2026-12-30: Added an Android test AVD outside the repository and closed the public search edit/clear emulator QA gap while retaining physical-device, TalkBack, live API, and standalone-build gates.

@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-30: Fixed the Doctor tab splitting at 2.0x on a 360 dp Android emulator with a conditional short visible label; confirmed one-line tabs and the full accessibility name on the emulator.
+
 - 2026-12-30: Gave public Service, Article, and Offer card links localized action-plus-title accessibility names. Android emulator UI Automator confirmed Service and Article names; spoken TalkBack remains open.
 
 - 2026-12-30: Prepared a local Android API 36 emulator and verified public search submit, edit, empty result, Clear, and settled 2.0x layout against the synthetic credential-rejecting fixture. Restored emulator settings and removed test ports; no production or patient data used.

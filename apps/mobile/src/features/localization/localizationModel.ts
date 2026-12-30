@@ -14,6 +14,7 @@ const messages = {
   'nav.tabHome': ['Home', '홈', 'Bosh'],
   'nav.tabServices': ['Care', '진료', 'Xizmat'],
   'nav.tabDoctors': ['Doctor', '의사', 'Doktor'],
+  'nav.tabDoctorsNarrow': ['Doc', '의사', 'Dok'],
   'nav.tabArticles': ['Read', '기사', 'O‘qi'],
   'nav.tabAppointments': ['Appts', '예약', 'Qabul'],
   'nav.tabContact': ['Help', '문의', 'Aloqa'],

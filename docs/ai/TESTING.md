@@ -1,5 +1,12 @@
 # Testing
 
+## 2026-12-30 narrow Android 2.0x tab layout
+
+- Created a separate Android `small_phone` AVD, 720×1280 pixels at 320 dpi (360 dp width), and ran the current Expo Go source against the credential-rejecting synthetic public fixture. At font scale 2.0, a settled `/search?q=QA` screenshot showed the bottom `Doctor` label split into `Docto` and `r`; the larger `medium_phone` QA had not exposed this.
+- The tab layout now chooses a short visible Doctor label only below 390 dp when font scale is above 1.4. A fresh Metro bundle on the same `small_phone` at 2.0x showed `Home`, `Care`, `Doc`, `Read`, `Appts`, and `Help` on one line. Android UI Automator showed the tab's full `Doctors` accessibility name and visible `Doc` text. Korean keeps `의사`; Uzbek uses `Dok` in the same narrow condition. Spoken TalkBack and those language layouts were not checked here.
+- The search title, inputs, first synthetic Service card, and category row remained visible; the third category was partly clipped, and horizontal swipe was not checked. The emulator font scale was restored to 1.0 and read back. This is emulator UI evidence, not a physical phone, installed APK, iOS UI, or live HTTPS backend result.
+- After the source edit, Node 22.24.0 mobile typecheck, localization (357 keys), and source accessibility checks passed. Separate Android and iOS Metro exports with blank public URL variables passed. The emulator's 9091/8082 reverse ports were removed and verified absent; fixture, Metro, and emulator were stopped. No patient or live backend request was made.
+
 ## 2026-12-30 public card link accessibility
 
 - In the Android API 36 `medium_phone` emulator, the synthetic Service card's link appeared in the accessibility tree as `Explore,` plus an icon glyph, without identifying which Service would open. The Article and Offer cards used the same `More` component. The link now has a localized action plus its card title as an explicit accessibility label; navigation, publication, and pricing rules did not change.

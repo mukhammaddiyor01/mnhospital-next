@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-30 narrow Android layout handoff
+
+The 360 dp `small_phone` emulator exposed a split Doctor tab label at 2.0x. The visible label is now shortened only under the narrow/large-text condition, while the full accessibility name stays `Doctors`; the settled emulator screenshot and UI tree confirmed this. See `TESTING.md` for limits.
+
+Next: check the horizontal category swipe and KO/UZ tab labels at 2.0x on the narrow emulator. Then run TalkBack with observable speech/focus and loading/empty/error announcements, plus iOS VoiceOver/Dynamic Type. Keep the live HTTPS public UI, physical Android, and standalone APK checks separate from synthetic fixture and bundle evidence. Private-session testing still requires an isolated HTTPS backend, disposable accounts, and a reviewed native build; payment and release gates remain open.
+
 ## 2026-12-30 accessible public card link handoff
 
 The shared Service, Article, and Offer card action now exposes a localized action with the specific card title. Android UI Automator confirmed the Service and Article link names against synthetic results; see `TESTING.md`. TalkBack was bound in the headless emulator, but spoken focus and announcements were not verified and the emulator was restored to its original accessibility settings.
