@@ -8,10 +8,10 @@ import { useTheme } from '../../ui/theme';
 import { formatPrice, type Article, type Doctor, type Service } from '../catalog/catalogModel';
 import { useMobileLocalization } from '../localization/MobileLocalizationProvider';
 
-function More({ label, href }: { label: string; href: Href }) {
+function More({ label, title, href }: { label: string; title: string; href: Href }) {
   const theme = useTheme();
   return (
-    <Pressable accessibilityRole="link" onPress={() => router.push(href)} style={styles.more}>
+    <Pressable accessibilityLabel={`${label}: ${title}`} accessibilityRole="link" onPress={() => router.push(href)} style={styles.more}>
       <Text style={[styles.bold, { color: theme.primary }]}>{label}</Text>
       <Ionicons color={theme.primary} name="arrow-forward" size={16} />
     </Pressable>
@@ -55,7 +55,7 @@ export function ServiceSlide({ service, detailed }: { service: Service; detailed
         <Count icon="heart-outline" value={service.likes} label={t('home.department.likes')} />
         <Count icon="eye-outline" value={service.views} label={t('home.department.views')} />
       </View>
-      <More label={t('home.department.explore')} href={`/service/${service.id}`} />
+      <More label={t('home.department.explore')} title={service.title} href={`/service/${service.id}`} />
     </GlassSurface>
   );
 }
@@ -91,7 +91,7 @@ export function ArticleSlide({ article }: { article: Article }) {
       </View>
       <Text style={[styles.heading, { color: theme.navy }]}>{article.title}</Text>
       <Text numberOfLines={2} style={[styles.body, styles.twoLines, { color: theme.text }]}>{article.paragraphs[0]}</Text>
-      <More label={t('article.read')} href={`/article/${article.id}`} />
+      <More label={t('article.read')} title={article.title} href={`/article/${article.id}`} />
     </GlassSurface>
   );
 }
@@ -116,7 +116,7 @@ export function OfferCard({ service }: { service: Service }) {
       {service.price !== null && (
         <Text style={[styles.body, { color: theme.text }]}>{t('services.price')}: {formatPrice(service.price)}</Text>
       )}
-      <More label={t('offers.view')} href={`/service/${service.id}`} />
+      <More label={t('offers.view')} title={service.title} href={`/service/${service.id}`} />
     </GlassSurface>
   );
 }

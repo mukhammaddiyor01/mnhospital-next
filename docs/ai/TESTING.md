@@ -1,5 +1,12 @@
 # Testing
 
+## 2026-12-30 public card link accessibility
+
+- In the Android API 36 `medium_phone` emulator, the synthetic Service card's link appeared in the accessibility tree as `Explore,` plus an icon glyph, without identifying which Service would open. The Article and Offer cards used the same `More` component. The link now has a localized action plus its card title as an explicit accessibility label; navigation, publication, and pricing rules did not change.
+- After a fresh Metro bundle, Android UI Automator showed `Explore: QA public service 1` for the synthetic Service and `Read article: QA Article One` for the synthetic Article. This confirms Android accessibility-node names, not spoken TalkBack output or iOS VoiceOver behavior. The Offer variant was source-reviewed but not rendered in this fixture.
+- TalkBack was temporarily enabled and `dumpsys accessibility` showed its spoken-feedback service bound. A first-run notification prompt was denied. In this headless emulator session, swipe/key attempts did not produce a reliably observable item-focus sequence or captured speech, so spoken focus order and loading/empty/error announcements remain open. TalkBack was restored to off (`accessibility_enabled=0`, service list `null`).
+- Node 22.24.0 mobile typecheck, localization (356 keys), and source accessibility checks passed. Android and iOS Metro exports with blank public URLs passed separately. The emulator's 9091/8082 reverse ports were removed; Metro, fixture, and emulator were stopped. The installed preview APK, patient data, and live API were not used.
+
 ## 2026-12-30 Android emulator public search QA
 
 - Installed Google's Android emulator and created a separate `medium_phone` AVD (Android API 36, Google Play ARM64). Expo Go opened the current `mobile` source through localhost Metro and the credential-rejecting synthetic public fixture. This is an emulator result, not a physical Android phone, installed preview APK, or live backend check.

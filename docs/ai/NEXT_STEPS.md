@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-30 accessible public card link handoff
+
+The shared Service, Article, and Offer card action now exposes a localized action with the specific card title. Android UI Automator confirmed the Service and Article link names against synthetic results; see `TESTING.md`. TalkBack was bound in the headless emulator, but spoken focus and announcements were not verified and the emulator was restored to its original accessibility settings.
+
+Next: run TalkBack with observable audio and focus on the search screen, including loading/empty/error announcements; then check a narrower Android AVD and iOS VoiceOver/Dynamic Type. Keep the live HTTPS public UI, physical Android, and standalone APK checks distinct from fixture and bundle evidence. Private-session validation still needs an isolated HTTPS backend, disposable patients, and a reviewed native build; card-payment and release gates remain open.
+
 ## 2026-12-30 Android emulator handoff
 
 The `medium_phone` Android API 36 AVD now exists locally. Expo Go against the synthetic public fixture confirmed same-session search submit (`QA`), edit and empty submit (`missing`), Clear, matching header text after each commit, and a settled 2.0x layout; see `TESTING.md`. The test emulator was returned to 1.0x and stopped, and its two reverse ports were removed.

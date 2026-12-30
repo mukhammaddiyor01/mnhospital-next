@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-30: Gave public Service, Article, and Offer card links localized action-plus-title accessibility names. Android emulator UI Automator confirmed Service and Article names; spoken TalkBack remains open.
+
 - 2026-12-30: Prepared a local Android API 36 emulator and verified public search submit, edit, empty result, Clear, and settled 2.0x layout against the synthetic credential-rejecting fixture. Restored emulator settings and removed test ports; no production or patient data used.
 
 - 2026-12-29: Confirmed the Expo dependency repair on GitHub CI and in iOS Expo Go with a synthetic public search result; corrected the shared search icon's localized accessibility action label. VoiceOver and search edit/clear remain open.
