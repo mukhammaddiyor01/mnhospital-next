@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-30: Added an Android test AVD outside the repository and closed the public search edit/clear emulator QA gap while retaining physical-device, TalkBack, live API, and standalone-build gates.
+
 - 2026-12-29: Reinstalled lockfile-matched Expo packages, observed synthetic public search on iOS Expo Go, and labeled the native search action for assistive technology; retained spoken accessibility and device transition gates.
 
 - 2026-12-28: CI was red for outdated Expo patch versions and a semver advisory, not for application code; updated the packages.

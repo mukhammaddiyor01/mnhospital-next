@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-30: Prepared a local Android API 36 emulator and verified public search submit, edit, empty result, Clear, and settled 2.0x layout against the synthetic credential-rejecting fixture. Restored emulator settings and removed test ports; no production or patient data used.
+
 - 2026-12-29: Confirmed the Expo dependency repair on GitHub CI and in iOS Expo Go with a synthetic public search result; corrected the shared search icon's localized accessibility action label. VoiceOver and search edit/clear remain open.
 
 - 2026-12-28: Repaired the failing `Frontend quality` workflow by updating `expo`, `expo-router` and the locked `semver`; all workflow steps passed locally.

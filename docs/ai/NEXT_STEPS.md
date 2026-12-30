@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-30 Android emulator handoff
+
+The `medium_phone` Android API 36 AVD now exists locally. Expo Go against the synthetic public fixture confirmed same-session search submit (`QA`), edit and empty submit (`missing`), Clear, matching header text after each commit, and a settled 2.0x layout; see `TESTING.md`. The test emulator was returned to 1.0x and stopped, and its two reverse ports were removed.
+
+Next: use the emulator for TalkBack spoken focus and loading/empty/error announcements, then check a narrower AVD and iOS VoiceOver/Dynamic Type. Keep a live public HTTPS device UI run separate from fixture evidence. Physical Android and the installed signed-in preview APK remain separate validation; private-session work still needs an isolated HTTPS backend, disposable accounts, and a reviewed native build. Card-payment and release gates remain open.
+
 ## 2026-12-29 updated Expo and search accessibility handoff
 
 GitHub `Frontend quality` and secret scan are green for `d9d231b`. With lockfile-matched packages, iOS Expo Go displayed the synthetic `QA` search term in both fields and a Service card. The shared search button now has a localized action label; see `TESTING.md` for the exact check and limits.

@@ -1,5 +1,12 @@
 # Testing
 
+## 2026-12-30 Android emulator public search QA
+
+- Installed Google's Android emulator and created a separate `medium_phone` AVD (Android API 36, Google Play ARM64). Expo Go opened the current `mobile` source through localhost Metro and the credential-rejecting synthetic public fixture. This is an emulator result, not a physical Android phone, installed preview APK, or live backend check.
+- In one Expo Go session at font scale 1.0, keyboard submission of `QA` showed the same committed term in the global header and search-screen field, with a synthetic Service result. Editing the screen draft to `missing` left the header at `QA` before submission; after keyboard submission both fields showed `missing` and the empty state appeared. Tapping Clear then emptied both fields and showed the search prompt. Screenshots were inspected after each settled state.
+- At temporary Android font scale 2.0, the search title/input, the first two category chips and part of the third, the first synthetic card, and all six bottom-tab names remained visible on the `medium_phone` viewport. The category row supports horizontal scrolling in code, but its gesture was not checked here. Expo Go's developer menu briefly overlaid the screen after reopening and was dismissed before judging the settled layout. The scale was restored to 1.0 and read back.
+- Only the emulator's 9091/8082 ADB reverse ports were removed and verified absent. Metro, fixture, and emulator were stopped. No app source changed in this QA pass. TalkBack speech/focus, narrower devices, physical Android, live HTTPS device UI, and a standalone APK remain separate gates.
+
 ## 2026-12-29 updated Expo simulator smoke and search action label
 
 - GitHub `mobile` commit `d9d231b` completed `Frontend quality` (run 52292713722) and `Repository secret scan` (run 52292713813) successfully. These are CI results for that commit, not a production release.
