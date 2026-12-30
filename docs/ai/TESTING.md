@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-30 narrow Android search categories and localization
+
+- On the 360 dp `small_phone` Android API 36 emulator at temporary 2.0x font scale, Expo Go used only the credential-rejecting synthetic public `QA` fixture. Swiping the search category row revealed the full Articles chip; tapping it showed the synthetic Article result. Before the fix, changing category reset the row and left the selected Articles chip partly clipped. The search now puts the selected category first; a fresh Metro reload showed Articles fully visible and selected. This is public fixture UI evidence, not live backend matching.
+- The Korean search and six bottom tabs were observed at 2.0x with no split tab words. In Uzbek, the bottom Services label split `Xizm` / `at`; the narrow visible label now reads `Xizm.` on one line in a settled screenshot. The full accessibility name remains from `nav.services` in code; spoken TalkBack and UI Automator were not repeated in this pass. The selected Uzbek category and its synthetic result remained visible.
+- Node 22.24 mobile typecheck, localization (358 keys), and source accessibility checks passed. Separate Android (1274 modules) and iOS (1280 modules) Metro exports with blank public URL variables passed. These exports are bundle checks, not installed builds or iOS UI validation. The emulator font scale was restored to 1.0 and read back; its 9091/8082 reverse ports were removed and verified absent. Metro, fixture, and AVD were stopped. No patient request, live API call, or physical phone was used.
+
 ## 2026-12-30 narrow Android 2.0x tab layout
 
 - Created a separate Android `small_phone` AVD, 720×1280 pixels at 320 dpi (360 dp width), and ran the current Expo Go source against the credential-rejecting synthetic public fixture. At font scale 2.0, a settled `/search?q=QA` screenshot showed the bottom `Doctor` label split into `Docto` and `r`; the larger `medium_phone` QA had not exposed this.

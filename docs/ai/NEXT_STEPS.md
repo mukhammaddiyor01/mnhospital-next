@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-30 narrow category and language handoff
+
+The 360 dp Android emulator confirmed horizontal category swipe and Articles selection against the synthetic public fixture. Selection exposed a clipped active chip, so search now puts the active category first. EN/KR bottom tabs stayed on one line at 2.0x; the Uzbek Services tab needed a shorter narrow label and now stays on one line. See `TESTING.md` for exact evidence and limits.
+
+Next: verify TalkBack speech and focus, including loading/empty/error announcements, then iOS VoiceOver and Dynamic Type on the public search screen. A live HTTPS public UI run, physical Android, and an installed standalone build are separate gates. Private-session checks still need an isolated HTTPS backend, disposable accounts, and a reviewed native build; card payment and release gates remain open.
+
 ## 2026-12-30 narrow Android layout handoff
 
 The 360 dp `small_phone` emulator exposed a split Doctor tab label at 2.0x. The visible label is now shortened only under the narrow/large-text condition, while the full accessibility name stays `Doctors`; the settled emulator screenshot and UI tree confirmed this. See `TESTING.md` for limits.

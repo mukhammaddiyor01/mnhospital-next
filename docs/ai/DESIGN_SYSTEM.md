@@ -1,5 +1,7 @@
 # Design system
 
+On the 360 dp Android `small_phone` at 2.0x text, the Uzbek Services tab also split midword. The narrow/large-text visible label is now `Xizm.`; the full localized accessibility destination remains unchanged. The unified public search moves its selected category chip first, because changing categories resets the horizontal row and otherwise cuts off a selected chip after a swipe. All other categories remain available by horizontal scroll.
+
 On Android screens narrower than 390 dp with text scale above 1.4, the bottom Doctor tab uses a shorter visible EN/UZ label (`Doc`/`Dok`) so it stays on one line. The full localized `Doctors` accessibility label remains unchanged. This was observed at 360 dp and 2.0x in the `small_phone` emulator; the rest of the screen still follows system text scale.
 
 At Android 2.0x text, even the compact six-tab labels split midword at full scale. Their visible text and the two single-line search inputs now cap scaling at 1.5x within those constrained controls; the rest of the screen still follows system text size, and each tab keeps its full accessibility name. The search category row remains horizontally scrollable. Android Expo Go checked Home tabs and the search header/results at 2.0x; narrow devices, TalkBack speech, and iOS Dynamic Type remain separate checks.

@@ -13,6 +13,7 @@ const messages = {
   ...webCopy,
   'nav.tabHome': ['Home', '홈', 'Bosh'],
   'nav.tabServices': ['Care', '진료', 'Xizmat'],
+  'nav.tabServicesNarrow': ['Care', '진료', 'Xizm.'],
   'nav.tabDoctors': ['Doctor', '의사', 'Doktor'],
   'nav.tabDoctorsNarrow': ['Doc', '의사', 'Dok'],
   'nav.tabArticles': ['Read', '기사', 'O‘qi'],

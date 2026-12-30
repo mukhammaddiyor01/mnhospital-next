@@ -12,16 +12,22 @@ import { usePublicSearch } from './usePublicSearch';
 export function SearchScreen() {
   const { t } = useMobileLocalization();
   const { query, kind, setKind, setQuery } = usePublicSearch();
+  const categories = [
+    { value: 'services', label: t('tabs.services') },
+    { value: 'doctors', label: t('nav.doctors') },
+    { value: 'articles', label: t('nav.articles') },
+  ];
+  // The result view remounts on category change, so keep its active chip visible.
+  const visibleCategories = [
+    ...categories.filter((category) => category.value === kind),
+    ...categories.filter((category) => category.value !== kind),
+  ];
   const header = (
     <View style={styles.header}>
       <Title>{t('search.title')}</Title>
       <SearchBar value={query} placeholder={t('search.all')} onSubmit={setQuery} />
       <Chips
-        options={[
-          { value: 'services', label: t('tabs.services') },
-          { value: 'doctors', label: t('nav.doctors') },
-          { value: 'articles', label: t('nav.articles') },
-        ]}
+        options={visibleCategories}
         selected={kind}
         onSelect={(value) => setKind(value as typeof kind)}
       />

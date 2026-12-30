@@ -29,7 +29,7 @@ export default function TabsLayout() {
   const { width, fontScale } = useWindowDimensions();
   const tabBarHeight = useTabBarHeight();
   // Keep the full screen-reader name; shorten only the crowded visible label.
-  const compactDoctorLabel = width < 390 && fontScale > 1.4;
+  const compactTabLabels = width < 390 && fontScale > 1.4;
   return (
     <ScrollProvider>
       <View style={styles.fill}>
@@ -50,27 +50,32 @@ export default function TabsLayout() {
             tabBarStyle: [styles.bar, { bottom: insets.bottom + spacing.sm, height: tabBarHeight }],
           }}
         >
-          {tabs.map(({ name, key, tabKey, icon }) => (
-            <Tabs.Screen
-              key={name}
-              name={name}
-              options={{
-                title: t(key),
-                tabBarAccessibilityLabel: t(key),
-                // Let labels wrap when the system text size grows.
-                tabBarLabel: ({ focused }) => (
-                  <Text
-                    maxFontSizeMultiplier={1.5}
-                    numberOfLines={2}
-                    style={[styles.label, { color: focused ? theme.primary : theme.muted }]}
-                  >
-                    {name === 'doctors' && compactDoctorLabel ? t('nav.tabDoctorsNarrow') : t(tabKey)}
-                  </Text>
-                ),
-                tabBarIcon: ({ focused }) => <Ionicons color={focused ? theme.primary : theme.muted} name={icon} size={20} />,
-              }}
-            />
-          ))}
+          {tabs.map(({ name, key, tabKey, icon }) => {
+            let visibleLabel = t(tabKey);
+            if (compactTabLabels && name === 'doctors') visibleLabel = t('nav.tabDoctorsNarrow');
+            if (compactTabLabels && name === 'services') visibleLabel = t('nav.tabServicesNarrow');
+            return (
+              <Tabs.Screen
+                key={name}
+                name={name}
+                options={{
+                  title: t(key),
+                  tabBarAccessibilityLabel: t(key),
+                  // Let labels wrap when the system text size grows.
+                  tabBarLabel: ({ focused }) => (
+                    <Text
+                      maxFontSizeMultiplier={1.5}
+                      numberOfLines={2}
+                      style={[styles.label, { color: focused ? theme.primary : theme.muted }]}
+                    >
+                      {visibleLabel}
+                    </Text>
+                  ),
+                  tabBarIcon: ({ focused }) => <Ionicons color={focused ? theme.primary : theme.muted} name={icon} size={20} />,
+                }}
+              />
+            );
+          })}
           {/* Not `href: null`: Expo Router 58 redirects away from those routes. */}
           {hidden.map((name) => (
             <Tabs.Screen key={name} name={name} options={{ tabBarButton: () => null, tabBarItemStyle: styles.gone }} />

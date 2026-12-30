@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-30: Kept the active public search category visible after horizontal selection and corrected the Uzbek narrow large-text Services tab, with synthetic emulator evidence and remaining spoken accessibility gates.
+
 - 2026-12-30: Added a narrow large-text Doctor tab label after the small Android emulator exposed a midword split; preserved the full screen-reader destination name.
 
 - 2026-12-30: Removed the icon glyph and ambiguous repeated action from public card accessibility link names; kept spoken screen-reader validation as a separate gate.
