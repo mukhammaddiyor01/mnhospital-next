@@ -1,5 +1,7 @@
 # History
 
+- 2026-12-31: Closed the first live public HTTPS search UI observation on Android emulator without changing application code; image loading and native accessibility remain open.
+
 - 2026-12-31: Improved public catalog loading/error announcements in source, confirmed synthetic Android Retry recovery, and kept inconclusive TalkBack/iOS accessibility checks open.
 
 - 2026-12-30: Kept the active public search category visible after horizontal selection and corrected the Uzbek narrow large-text Services tab, with synthetic emulator evidence and remaining spoken accessibility gates.

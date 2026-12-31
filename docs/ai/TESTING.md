@@ -1,5 +1,11 @@
 # Testing
 
+## 2026-12-31 live anonymous HTTPS search on Android emulator
+
+- Android API 36 `medium_phone` Expo Go loaded the current mobile branch through localhost Metro with `EXPO_PUBLIC_API_URL=https://mnhospital.uz/graphql` and no credentials. The public `/search?q=a` screen showed the same committed term in the header and screen fields, a visible loading state, then a settled Services card with a server supplied public list price. This confirms one live anonymous HTTPS UI path on an Android emulator, not private data access or a physical device check.
+- The first run left `EXPO_PUBLIC_ASSET_URL` blank, so its image fallback appeared. A rerun with the public asset base from `.env.example` remained on the Expo Go splash; remote image loading was not verified. Doctors, Articles, pagination, empty/error states, TalkBack speech, iOS UI, and the installed APK remain separate checks.
+- No application source changed in this pass. Metro bundled during the emulator run; no new typecheck, export, or native build was run. The test AVD exited; a later sandboxed ADB cleanup check could not start its daemon, so port cleanup was not independently confirmed. The signed-in phone APK and patient data were untouched.
+
 ## 2026-12-31 public catalog status accessibility
 
 - Source review against React Native's Android `accessibilityLiveRegion` guidance found that public loading had only a named spinner and the generic error text had no live region. The shared `StateView` now renders localized visible loading text with a polite live region and marks the spinner decorative. Its error text retains the alert role and gains an assertive live region. The existing empty-state polite live region is unchanged. This is a source-level accessibility improvement, not proof of speech.

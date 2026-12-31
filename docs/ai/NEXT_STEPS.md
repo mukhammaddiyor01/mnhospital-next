@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-31 live public Android search handoff
+
+Android API 36 Expo Go showed the current mobile search screen move from loading to a live anonymous HTTPS Services result with the committed term in both search fields. The image URL rerun stalled on Expo Go splash, so asset loading is still unverified; see `TESTING.md`. No application code changed and the signed-in phone APK was untouched.
+
+Next: stabilize Expo Go with the configured public asset URL, then check Doctors and Articles search UI, pagination, empty and error states without recording personal or clinical details. Verify actual TalkBack speech/focus and iOS VoiceOver/Dynamic Type separately. Physical Android and standalone APK evidence remain separate. Private-session checks need isolated HTTPS, disposable accounts, and a reviewed native build; payment and release gates remain open.
+
 ## 2026-12-31 public status accessibility handoff
 
 The shared public catalog now has visible localized loading text and Android live regions for loading and generic error. Android Expo Go against the synthetic fixture showed error and Retry recovery; loading finished before capture. TalkBack speech/focus was inconclusive because no reliable focus sequence or audio capture was available. The iOS simulator reached an Expo developer tutorial overlay at accessibility-large, so no app layout or VoiceOver result was claimed. See `TESTING.md`.
