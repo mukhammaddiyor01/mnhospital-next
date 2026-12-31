@@ -1,5 +1,7 @@
 # Design system
 
+Public catalog loading now shows a localized text label beside its decorative spinner; its Android live region is polite. The generic error text uses an assertive Android live region alongside the existing Retry action, while the empty state retains its polite live region. React Native documents [`accessibilityLiveRegion`](https://reactnative.dev/docs/accessibility#accessibilityliveregion) as Android-specific, so iOS VoiceOver announcements and actual spoken TalkBack behavior remain device checks.
+
 On the 360 dp Android `small_phone` at 2.0x text, the Uzbek Services tab also split midword. The narrow/large-text visible label is now `Xizm.`; the full localized accessibility destination remains unchanged. The unified public search moves its selected category chip first, because changing categories resets the horizontal row and otherwise cuts off a selected chip after a swipe. All other categories remain available by horizontal scroll.
 
 On Android screens narrower than 390 dp with text scale above 1.4, the bottom Doctor tab uses a shorter visible EN/UZ label (`Doc`/`Dok`) so it stays on one line. The full localized `Doctors` accessibility label remains unchanged. This was observed at 360 dp and 2.0x in the `small_phone` emulator; the rest of the screen still follows system text scale.

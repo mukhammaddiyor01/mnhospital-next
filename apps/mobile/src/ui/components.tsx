@@ -206,9 +206,17 @@ export function StateView({ loading, error, onRetry }: {
   const { t } = useMobileLocalization();
   return (
     <View style={styles.state}>
-      {loading && <ActivityIndicator accessibilityLabel={t('common.loading')} color={theme.primary} />}
+      {loading && (
+        <>
+          <ActivityIndicator accessible={false} color={theme.primary} />
+          <Text accessibilityLiveRegion="polite" style={[styles.stateText, { color: theme.muted }]}>
+            {t('common.loading')}
+          </Text>
+        </>
+      )}
       {error && (
-        <Text accessibilityRole="alert" style={[styles.stateText, { color: theme.muted }]}>
+        <Text accessibilityRole="alert" accessibilityLiveRegion="assertive"
+          style={[styles.stateText, { color: theme.muted }]}>
           {t(error === 'configuration' ? 'common.configurationError' : 'common.unavailable')}
         </Text>
       )}

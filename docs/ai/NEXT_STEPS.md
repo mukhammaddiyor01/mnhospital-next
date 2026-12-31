@@ -1,5 +1,11 @@
 # Next steps
 
+## 2026-12-31 public status accessibility handoff
+
+The shared public catalog now has visible localized loading text and Android live regions for loading and generic error. Android Expo Go against the synthetic fixture showed error and Retry recovery; loading finished before capture. TalkBack speech/focus was inconclusive because no reliable focus sequence or audio capture was available. The iOS simulator reached an Expo developer tutorial overlay at accessibility-large, so no app layout or VoiceOver result was claimed. See `TESTING.md`.
+
+Next: on a controllable Android device, observe TalkBack focus and actual loading/empty/error speech with the synthetic public fixture. Dismiss the Expo Go developer overlay or use a reviewed test build before repeating iOS Dynamic Type and VoiceOver. Keep live HTTPS public UI, physical Android, and standalone build evidence separate. Private-session checks still need isolated HTTPS and disposable accounts; card payment and release gates remain open.
+
 ## 2026-12-30 narrow category and language handoff
 
 The 360 dp Android emulator confirmed horizontal category swipe and Articles selection against the synthetic public fixture. Selection exposed a clipped active chip, so search now puts the active category first. EN/KR bottom tabs stayed on one line at 2.0x; the Uzbek Services tab needed a shorter narrow label and now stays on one line. See `TESTING.md` for exact evidence and limits.

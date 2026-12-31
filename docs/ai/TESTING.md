@@ -1,5 +1,12 @@
 # Testing
 
+## 2026-12-31 public catalog status accessibility
+
+- Source review against React Native's Android `accessibilityLiveRegion` guidance found that public loading had only a named spinner and the generic error text had no live region. The shared `StateView` now renders localized visible loading text with a polite live region and marks the spinner decorative. Its error text retains the alert role and gains an assertive live region. The existing empty-state polite live region is unchanged. This is a source-level accessibility improvement, not proof of speech.
+- Android API 36 `medium_phone` Expo Go used only the credential-rejecting synthetic `QA retry` fixture. A settled screenshot showed the generic unavailable message and Retry; tapping Retry then showed the synthetic Article card. The loading transition completed before a settled screenshot, so the new loading label was not visually captured. A separate TalkBack attempt bound its service, but focus gestures did not yield a reliable element sequence. Computer audio capture was unavailable in this session. TalkBack was restored off and its service list cleared.
+- On the separate iPhone 17 simulator, Dynamic Type was changed from `large` to `accessibility-large` and Expo Go bundled the public app, but the Expo developer tutorial covered the screen. No iOS app layout or VoiceOver result was accepted. The setting was restored to `large` and read back; the test simulator was shut down.
+- Node 22.24.0 mobile typecheck, localization (358 keys), and source accessibility checks passed. Separate Android (1274 modules) and iOS (1280 modules) Metro exports with blank public URLs passed. The Android QA reverse ports were removed and verified absent; fixture, Metro, and emulator were stopped. These are not installed APK, physical phone, live HTTPS, or spoken screen-reader results.
+
 ## 2026-12-30 narrow Android search categories and localization
 
 - On the 360 dp `small_phone` Android API 36 emulator at temporary 2.0x font scale, Expo Go used only the credential-rejecting synthetic public `QA` fixture. Swiping the search category row revealed the full Articles chip; tapping it showed the synthetic Article result. Before the fix, changing category reset the row and left the selected Articles chip partly clipped. The search now puts the selected category first; a fresh Metro reload showed Articles fully visible and selected. This is public fixture UI evidence, not live backend matching.

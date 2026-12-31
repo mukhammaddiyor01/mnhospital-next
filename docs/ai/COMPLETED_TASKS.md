@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2026-12-31: Added localized visible loading status and Android live-region semantics to the shared public catalog state. Synthetic Android error and Retry recovery were observed; spoken screen-reader and iOS layout checks remain open.
+
 - 2026-12-30: Verified narrow Android public category swipe, fixed the selected search chip being clipped after category change, and shortened the narrow Uzbek Services tab label after observing its 2.0x split.
 
 - 2026-12-30: Fixed the Doctor tab splitting at 2.0x on a 360 dp Android emulator with a conditional short visible label; confirmed one-line tabs and the full accessibility name on the emulator.
