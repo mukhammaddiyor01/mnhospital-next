@@ -177,6 +177,41 @@ const rows: readonly (readonly [string, string, string])[] = [
     "Obstetrics",
     "산과 진료",
     "Akusherlik"
+  ],
+  [
+    "Pregnancy care, prenatal check-ups and delivery planning.",
+    "임신 관리, 산전 검진 및 출산 계획",
+    "Homiladorlik nazorati, tug‘ruqdan oldingi tekshiruvlar va tug‘ruqni rejalashtirish."
+  ],
+  [
+    "Consultation and treatment for urological and men's health conditions.",
+    "비뇨기 질환 및 남성 건강 상담과 치료",
+    "Urologik va erkaklar salomatligi bo‘yicha maslahat va davolash."
+  ],
+  [
+    "Cosmetic and reconstructive procedures, planned after a consultation.",
+    "상담 후 진행하는 미용 및 재건 시술",
+    "Maslahatdan keyin rejalashtiriladigan kosmetik va tiklovchi muolajalar."
+  ],
+  [
+    "Routine check-ups and care for children and families.",
+    "어린이와 가족을 위한 정기 검진 및 진료",
+    "Bolalar va oila a’zolari uchun muntazam tekshiruv va parvarish."
+  ],
+  [
+    "Check-ups, cleaning and fillings for adults.",
+    "성인 대상 검진, 스케일링 및 충치 치료",
+    "Kattalar uchun tekshiruv, tish tozalash va plomba."
+  ],
+  [
+    "Minor outpatient procedures by our surgical team.",
+    "외과 의료진의 외래 소수술",
+    "Jarrohlik jamoamiz bajaradigan kichik ambulator muolajalar."
+  ],
+  [
+    "General dental treatment and consultation.",
+    "일반 치과 진료 및 상담",
+    "Umumiy stomatologik davolash va maslahat."
   ]
 ] as const;
 const normalize = (value: string) => value.trim().replace(/\s+/g, ' ').toLocaleLowerCase('en-US');
