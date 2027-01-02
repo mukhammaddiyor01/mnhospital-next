@@ -1,5 +1,7 @@
 # Completed tasks
 
+- 2027-01-02: Verified live anonymous HTTPS public image loading, Doctors/Articles results, and an empty search on Android Expo Go. Memoized unchanged Service and Article cards; typecheck, localization, and separate Android/iOS exports passed. Live pagination remains unverified.
+
 - 2026-12-31: Observed a live anonymous HTTPS Services search result and matching header/screen term in Android emulator Expo Go. Kept public image loading and other catalog/device gates open.
 
 - 2026-12-31: Added localized visible loading status and Android live-region semantics to the shared public catalog state. Synthetic Android error and Retry recovery were observed; spoken screen-reader and iOS layout checks remain open.

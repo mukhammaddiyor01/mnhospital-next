@@ -1,5 +1,7 @@
 # History
 
+- 2027-01-02: Extended live public Android catalog UI evidence to image loading, Doctors, Articles, and empty search; reduced avoidable Service/Article list renders after a VirtualizedList warning, with native performance and pagination still open.
+
 - 2026-12-31: Closed the first live public HTTPS search UI observation on Android emulator without changing application code; image loading and native accessibility remain open.
 
 - 2026-12-31: Improved public catalog loading/error announcements in source, confirmed synthetic Android Retry recovery, and kept inconclusive TalkBack/iOS accessibility checks open.

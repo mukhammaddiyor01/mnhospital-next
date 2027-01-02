@@ -1,5 +1,12 @@
 # Testing
 
+## 2027-01-02 live public Android catalog and card render pass
+
+- Android API 36 `medium_phone` Expo Go ran the current `mobile` source with supported Node 22 Metro, a public HTTPS GraphQL URL, and the configured public asset base. The anonymous `/search?q=a` Services card initially showed its image frame, then its remote image loaded. The same term was present in both search fields. Doctors and Articles each produced a settled result action in the same live session; no record names, clinical text, or request variables were retained in test output.
+- A direct anonymous search with an unmatched synthetic term showed the empty state and the term in both fields. A live Load more transition was not confirmed. During later scrolling/navigation the emulator returned to the launcher; AndroidRuntime did not report a stack trace, so no application crash or pagination result is inferred.
+- Metro reported a generic VirtualizedList slow-update warning while a long list was rendered. Service and Article cards now use React memoization, as the existing Doctor card does; this is a source-level render optimization, not a measured frame-time fix. After the edit, Node 22 mobile typecheck, localization verification (358 keys), and separate Android and iOS Metro exports with blank public URLs passed. No new installed APK, post-edit emulator UI, physical Android, iOS UI, or screen-reader speech was checked.
+- The test emulator's 8082 reverse mapping was removed and its reverse list was empty before shutdown. Metro and the AVD were stopped. The signed-in phone APK and private data were untouched.
+
 ## 2026-12-31 live anonymous HTTPS search on Android emulator
 
 - Android API 36 `medium_phone` Expo Go loaded the current mobile branch through localhost Metro with `EXPO_PUBLIC_API_URL=https://mnhospital.uz/graphql` and no credentials. The public `/search?q=a` screen showed the same committed term in the header and screen fields, a visible loading state, then a settled Services card with a server supplied public list price. This confirms one live anonymous HTTPS UI path on an Android emulator, not private data access or a physical device check.

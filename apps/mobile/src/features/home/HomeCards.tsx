@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { memo } from 'react';
 import { router, type Href } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { radius, spacing, type } from '@mnhospital/design-tokens';
@@ -29,7 +30,7 @@ function Count({ icon, value, label }: { icon: 'heart-outline' | 'eye-outline'; 
   );
 }
 
-export function ServiceSlide({ service, detailed }: { service: Service; detailed?: boolean }) {
+export const ServiceSlide = memo(function ServiceSlide({ service, detailed }: { service: Service; detailed?: boolean }) {
   const theme = useTheme();
   const { t, label } = useMobileLocalization();
   return (
@@ -58,7 +59,7 @@ export function ServiceSlide({ service, detailed }: { service: Service; detailed
       <More label={t('home.department.explore')} title={service.title} href={`/service/${service.id}`} />
     </GlassSurface>
   );
-}
+});
 
 export function DoctorSlide({ doctor, active }: { doctor: Doctor; active: boolean }) {
   const theme = useTheme();
@@ -79,7 +80,7 @@ export function DoctorSlide({ doctor, active }: { doctor: Doctor; active: boolea
   );
 }
 
-export function ArticleSlide({ article }: { article: Article }) {
+export const ArticleSlide = memo(function ArticleSlide({ article }: { article: Article }) {
   const theme = useTheme();
   const { t, label } = useMobileLocalization();
   return (
@@ -94,7 +95,7 @@ export function ArticleSlide({ article }: { article: Article }) {
       <More label={t('article.read')} title={article.title} href={`/article/${article.id}`} />
     </GlassSurface>
   );
-}
+});
 
 // The server sends the list price and discount percent; the payable amount is its decision at checkout.
 export function OfferCard({ service }: { service: Service }) {

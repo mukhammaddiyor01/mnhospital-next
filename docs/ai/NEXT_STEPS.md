@@ -1,5 +1,11 @@
 # Next steps
 
+## 2027-01-02 live catalog and list-render handoff
+
+Android Expo Go with the configured public HTTPS API and asset base showed a loaded Service image, settled Doctors and Articles search actions, and an empty result for an unmatched term. A generic VirtualizedList slow-update warning prompted memoization of unchanged Service and Article cards. Typecheck, localization, and Android/iOS Metro exports passed after the edit; no post-edit device performance measurement was made. See `TESTING.md`.
+
+Next: on a stable Expo Go or reviewed test build, verify live Services Load more from page one to page two, then public error/retry and refresh without logging record details. Measure the card-render change on device before claiming a performance gain. Check actual TalkBack speech/focus and iOS VoiceOver/Dynamic Type separately. Physical Android and standalone APK checks remain distinct. Private-session checks still require isolated HTTPS, disposable accounts, and a reviewed native build; payment and release gates remain open.
+
 ## 2026-12-31 live public Android search handoff
 
 Android API 36 Expo Go showed the current mobile search screen move from loading to a live anonymous HTTPS Services result with the committed term in both search fields. The image URL rerun stalled on Expo Go splash, so asset loading is still unverified; see `TESTING.md`. No application code changed and the signed-in phone APK was untouched.

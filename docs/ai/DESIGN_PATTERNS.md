@@ -1,5 +1,7 @@
 # Design patterns
 
+Public Service and Article list cards are memoized like the existing Doctor card. Their model objects retain identity when `useCatalogList` appends a page, so unrelated loading or pagination updates can skip rendering unchanged cards. Theme and localization context updates still render their current labels and colors. This reduces avoidable React work; it does not change server ordering, publication, pricing, or the need for device performance measurement.
+
 The mobile header's public search opens one hidden Expo Router screen for Services, Doctors, and Articles. `usePublicSearch` reads the bounded route term and owns category selection; the global header observes that committed route term so both visible search fields agree after an edit or clear. Draft input remains local until submission. `normalizePublicSearch` is a pure model rule shared with the existing resolver inquiry builder. Each category reuses `useCatalogList` and its existing anonymous GraphQL adapter. Changing term or category remounts the result view so its pages, error, and retry state cannot mix with the previous search. No patient session or private cache participates.
 
 The public catalog hook keeps request sequencing in a small feature-owned guard. It decides whether a next page or reload may start and invalidates a delayed page as soon as refresh is queued. The hook still owns React state and the adapter still owns network transport; the guard makes same-tick behavior testable without a device or backend.
