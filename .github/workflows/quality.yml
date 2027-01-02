@@ -23,5 +23,6 @@ jobs:
       - run: node scripts/verify-doctor-directory.cjs
       - run: node scripts/verify-booking-submit.cjs
       - run: node scripts/verify-dark-contrast.cjs
+      - run: node scripts/verify-demo-notice.cjs
       - run: node scripts/verify-repository-security.cjs
       - run: npm audit --omit=dev --audit-level=high
