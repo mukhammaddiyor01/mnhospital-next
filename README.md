@@ -1,41 +1,42 @@
-# MN Hospital Next
+# MN Hospital web
 
-MN Hospital frontend built with Next.js Pages Router and TypeScript.
+The website for MN Hospital: a public catalog and booking for patients, plus separate workspaces for doctors, receptionists and admins. Korean, English and Uzbek, light and dark.
 
-## Structure
+[Live site](https://mnhospital.uz/) · [API](https://github.com/mukhammaddiyor01/mnhospital) · [Case study](https://mukhammaddiyor01.github.io/portfolio/#mn-hospital)
 
-- `pages/` contains route-level screens, following the Nestar Next setup.
-- `libs/components/` contains UI and domain components.
-- Domain `types/` and `enums/` live inside their component domain, matching the backend shape:
-  `components/<domain>/{dto,enums,schema,types}`.
-- `apollo/` contains GraphQL client setup and domain queries for the MN Hospital API.
-- `scss/` contains the global clinical design system based on the Stitch palette.
+This is my own 2026 project, based on what I learned building a hospital system at Quantum Labs. No company code is used. It is a demo: the data is for demonstration and payments run in the Eximbay sandbox.
 
-## Run locally
+![Home page](docs/images/home.jpg)
+
+![Doctor search](docs/images/doctors.jpg)
+
+## What's inside
+
+- Booking: pick a service, a doctor and a free time, check the price, then pay by cash or test card
+- Doctor panel with the appointment queue, reports and working hours
+- Reception panel with check-in and tasks
+- Admin panel for accounts, services, promo codes and articles
+- Chat between patients and staff over WebSocket
+- An assistant that answers from the public doctor and service lists
+
+The React Native app lives on the [`mobile`](https://github.com/mukhammaddiyor01/mnhospital-next/tree/mobile) branch and talks to the same API.
+
+## Stack
+
+Next.js (Pages Router), TypeScript, Apollo Client, React Query, Sass.
+
+## Running it
+
+Start the [API](https://github.com/mukhammaddiyor01/mnhospital) first. It listens on port 2001.
 
 ```bash
 npm ci
 cp .env.example .env.local
-npm run dev
+npm run dev                 # http://localhost:2002
 ```
 
-The GraphQL API defaults to `http://localhost:2001/graphql`.
+Use `PORT=4005 npm run dev` for another port. In Docker Compose the container listens on 4002 and is mapped to 2002.
 
-The frontend defaults to `http://localhost:2002`. To use a different local port:
+## Checks
 
-```bash
-PORT=4005 npm run dev
-```
-
-Both `dev` and `start` respect the `PORT` environment variable. With the current
-Docker Compose configuration, Next.js listens on port 4002 inside the container
-and is available at `http://localhost:2002` on the host (`2002:4002`).
-
-## Release and portfolio
-
-- [Production release, HTTPS and rollback](docs/PRODUCTION_RELEASE.md)
-- [Portfolio walkthrough and technical evidence](docs/PORTFOLIO.md)
-- [Auth/session guarantees](docs/AUTH_SESSIONS.md)
-- Visit preparation: `/visit-guide` in EN/KR/UZ.
-
-Docker/CI use `package-lock.json`. Preserve local `.env` files; copy their public settings into the Compose `.env` before building. Production refresh sessions require HTTPS.
+GitHub Actions runs the type check, the build and a set of scripts in `scripts/verify-*.cjs` on every push. The longer notes are in `docs/`: [sessions](docs/AUTH_SESSIONS.md), [release, HTTPS and rollback](docs/PRODUCTION_RELEASE.md), [walkthrough](docs/PORTFOLIO.md).

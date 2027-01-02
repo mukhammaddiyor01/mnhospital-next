@@ -3,15 +3,15 @@
 ## Current boundary
 The public HTTP IP cannot carry the production Secure refresh cookie. Reloading an unexpired access token is supported; renewing an expired session requires HTTPS. Do not disable Secure, HttpOnly, role/session checks or cookie rotation. This repository change does not install TLS on the remote server.
 
-Use an owned domain pointing to 76.13.242.85. Open 80/443 for Caddy. The existing frontend/API listen on 2002/2001. After verified HTTPS, restrict those direct ports to trusted/local access. The proxy retains GraphQL uploads, backend assets and WebSocket upgrades under `/backend`, with GraphQL at `/graphql` so the existing refresh-cookie path remains valid.
+Use an owned domain pointing to SERVER_IP. Open 80/443 for Caddy. The existing frontend/API listen on 2002/2001. After verified HTTPS, restrict those direct ports to trusted/local access. The proxy retains GraphQL uploads, backend assets and WebSocket upgrades under `/backend`, with GraphQL at `/graphql` so the existing refresh-cookie path remains valid.
 
 ## Configuration
 Copy `.env.example` to `.env`; transfer existing public OAuth IDs, API URLs and verified phone. Keep private provider keys exclusively on the backend. Compose reads `.env`; Next's old `.env.local` is excluded from Docker builds. Public values are compiled at build time, so changing them requires rebuilding.
 
 For the existing HTTP preview:
 ```ini
-NEXT_PUBLIC_API_URL=http://76.13.242.85:2001
-NEXT_PUBLIC_API_GRAPHQL_URL=http://76.13.242.85:2001/graphql
+NEXT_PUBLIC_API_URL=http://SERVER_IP:2001
+NEXT_PUBLIC_API_GRAPHQL_URL=http://SERVER_IP:2001/graphql
 NEXT_PUBLIC_CLINIC_TIME_ZONE=Asia/Seoul
 NEXT_PUBLIC_CLINIC_CURRENCY=KRW
 ```

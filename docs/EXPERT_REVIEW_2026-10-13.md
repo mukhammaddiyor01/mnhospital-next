@@ -1,6 +1,6 @@
 # MN Hospital expert review — 2026-10-13
 
-Reviewed the deployed HTTP website at `http://76.13.242.85:2002/` (release 28d130d), public desktop homepage/services/visit guide and the repository's current implementation and verification evidence. Scores are professional judgement, not a certification, hiring guarantee or measured performance benchmark. This review does not claim a fresh end-to-end test of every private role or a penetration/load test.
+Reviewed the deployed HTTP website at `http://SERVER_IP:2002/` (release 28d130d), public desktop homepage/services/visit guide and the repository's current implementation and verification evidence. Scores are professional judgement, not a certification, hiring guarantee or measured performance benchmark. This review does not claim a fresh end-to-end test of every private role or a penetration/load test.
 
 | Area | Score / 10 | Evidence and remaining issue |
 | --- | --- | --- |

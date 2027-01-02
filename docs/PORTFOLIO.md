@@ -1,4 +1,4 @@
-# MN Hospital portfolio walkthrough
+# MN Hospital walkthrough
 
 A multilingual hospital booking application using Next.js Pages Router, React, TypeScript, Apollo GraphQL, NestJS and MongoDB. The existing clinical design and role boundaries are retained.
 
@@ -29,8 +29,6 @@ flowchart LR
 | Theme/localization | `verify-dark-contrast.cjs`, EN/KR/UZ dictionaries, visit guide |
 | Deployment | Docker standalone image, CI quality gates, commit-aware health endpoint, TLS proxy configuration |
 
-## Limits to state honestly
-The deployed HTTP IP still requires a configured HTTPS domain for durable refresh sessions. The AI provider and payment production activation must be verified separately. Do not claim medical accreditation, insurance acceptance, accessibility certification or complete production readiness based on UI screenshots. The public clinic address and legal/privacy/refund text require verification by the clinic before a commercial launch. Avoid invented patient testimonials or treatment claims in the portfolio presentation.
+## Limits
 
-## Korean presentation
-프로젝트 소개: 다국어 병원 예약 및 역할별 업무 관리 시스템입니다. 예약 가능 시간, 진료실 배정, 점심시간, 결제 상태와 인증 세션을 기존 업무 규칙에 따라 처리합니다. 프론트엔드 디자인 개선과 백엔드 권한 검증을 구분해 시연하고, 운영 환경의 HTTPS 및 결제 연동 검증 상태를 명확히 설명합니다.
+This is a demo, not a clinic. Payments run in the Eximbay sandbox, the clinic address and contact details are placeholders, and the legal and refund texts have not been reviewed for real use.
